@@ -1203,7 +1203,7 @@ test('v55 revision display never accepts or rejects a pending replacement',()=>{
 });
 test('v55 protects v54 semantic links and all other Word cards while fully rendering new prose',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/word-v54-protection.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter3.json'),'utf8')),e=env(3);
- for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.equal(hash([n.id,n.points.slice(0,row.count),n.sources,n.keys]),row.prefix,row.id);if(row.unchanged){const historical=projectV61(n);if(n.id==='syllabus-office-exchange'){assert.equal(historical.pointGroups[0].title,'文件格式与跨软件交换');historical.pointGroups[0].title='已有知识';}assert.equal(hash(historical),row.unchanged,row.id);}else for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i]);}}
+ for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.equal(hash([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys]),row.prefix,row.id);if(row.unchanged){const historical=projectV61(n);if(n.id==='syllabus-office-exchange'){assert.equal(historical.pointGroups[0].title,'文件格式与跨软件交换');historical.pointGroups[0].title='已有知识';}assert.equal(hash(historical),row.unchanged,row.id);}else for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i]);}}
  // v62 adds full v61 note hashes below; only explicitly approved display fields are projected.
  for(const [file,digest] of Object.entries(expected.otherChapters))if(!reviewedChapterFile(file))assert.equal(require('node:crypto').createHash('sha256').update(historicalFile(file)).digest('hex'),digest,file);e.dom.window.close();
 });
@@ -1225,7 +1225,7 @@ test('v55 revision toolbar commits a complete typed phrase before deciding witho
 test('v56 preserves every v55 chapter1 semantic paragraph and the entire Word body while applying one named display change',()=>{
  const baseline=JSON.parse(fs.readFileSync(path.join(root,'tests/chapter1-word-v55-protection.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter1.json'),'utf8')),e=env(1);
  assert.deepEqual(notes.map(n=>n.id).sort(),baseline.chapter1.map(n=>n.id).sort());
- for(const row of baseline.chapter1){const n=notes.find(n=>n.id===row.id);assert.equal(hash([n.id,n.points.slice(0,row.count),n.sources,n.keys]),row.prefix,row.id);for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(el=>el.textContent).join(''),n.points[i]);}}
+ for(const row of baseline.chapter1){const n=notes.find(n=>n.id===row.id);assert.equal(hash([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys]),row.prefix,row.id);for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(el=>el.textContent).join(''),n.points[i]);}}
  const word=v61Chapter(JSON.parse(fs.readFileSync(path.join(root,'content/chapter3.json'),'utf8')),3),n=word.find(n=>n.id===baseline.wordDisplayOnlyChange.id);assert.equal(n.pointGroups[0].title,baseline.wordDisplayOnlyChange.after);n.pointGroups[0].title=baseline.wordDisplayOnlyChange.before;assert.equal(hash(word),baseline.word);e.dom.window.close();
 });
 test('v56 chapter1 search and directory resolve separate canonical explanations without losing the active character model',()=>{
@@ -1240,7 +1240,7 @@ test('v56 chapter1 search and directory resolve separate canonical explanations 
 test('v57 preserves every Excel historical point and all ten other canonical chapters',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/excel-v56-protection.json'),'utf8')),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
  assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());
- for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);}
+ for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);}
  for(const [file,digest] of Object.entries(expected.otherChapters))if(!reviewedChapterFile(file))assert.equal(hash(historicalFile(file)),digest,file);
  const e=env();for(const n of notes)for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal(p.closest('details'),null);const decoded=e.d.createElement('textarea');decoded.innerHTML=n.points[i];assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(el=>el.textContent).join(''),decoded.value);}e.dom.window.close();
 });
@@ -1328,7 +1328,7 @@ test('v58 lookup rejects unmodeled wildcard and invalid price without destroying
 test('v58 preserves v57 points sources keys and every out of scope chapter',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/excel-v57-protection.json'),'utf8')),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
  assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());
- for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);}
+ for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);}
  for(const [file,digest] of Object.entries(expected.otherChapters))if(!reviewedChapterFile(file))assert.equal(hash(historicalFile(file)),digest,file);
 });
 
@@ -1369,7 +1369,7 @@ test('v59 pivot source edits commit separately from refresh and reject invalid d
 });
 test('v59 keeps all historical Excel identities and protects every out-of-scope note and chapter',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/excel-v58-protection.json'),'utf8')),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
- assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged&&n.section!=='4.6'){const old=projectV61(n);if(n.id==='y2020q8')old.related=old.related.slice(0,2);assert.equal(hash(JSON.stringify(old)),row.unchanged,row.id);}}
+ assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged&&n.section!=='4.6'){const old=projectV61(n);if(n.id==='y2020q8')old.related=old.related.slice(0,2);assert.equal(hash(JSON.stringify(old)),row.unchanged,row.id);}}
  for(const [file,digest] of Object.entries(expected.otherChapters))if(!reviewedChapterFile(file))assert.equal(hash(historicalFile(file)),digest,file);
 });
 test('v59 search distinguishes new subtopics and navigation retains the live analysis state',()=>{
@@ -1423,7 +1423,7 @@ test('v60 sparkline source rows map to destination cells and cancelled ranges ne
 });
 test('v60 preserves v59 identities all old paragraphs and every unmodified note and chapter',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/excel-v59-protection.json'),'utf8')),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
- assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged){const old=projectV61(n);if(n.id==='y2020q8'){assert.equal(n.related[2].id,'syllabus-office-exchange');old.related=old.related.slice(0,2);}assert.equal(hash(JSON.stringify(old)),row.unchanged,row.id);}}
+ assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged){const old=projectV61(n);if(n.id==='y2020q8'){assert.equal(n.related[2].id,'syllabus-office-exchange');old.related=old.related.slice(0,2);}assert.equal(hash(JSON.stringify(old)),row.unchanged,row.id);}}
  for(const [file,digest] of Object.entries(expected.otherChapters))if(!reviewedChapterFile(file))assert.equal(hash(historicalFile(file)),digest,file);
 });
 test('v60 search locates new chart and print paragraphs without losing the active chart on return',()=>{
@@ -1435,7 +1435,7 @@ test('v60 search locates new chart and print paragraphs without losing the activ
 // v62 owns authorized presentation changes in Chapters 1–4; historical semantic hashes above remain active.
 test('v61 preserves all old Windows points and identities plus 2.3 and ten other chapters',()=>{
  const expected=JSON.parse(fs.readFileSync(path.join(root,'tests/windows-v60-protection.json'),'utf8')),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter2.json'),'utf8')),hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
- assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged)assert.equal(hash(JSON.stringify(projectV61(n))),row.unchanged,row.id);if(n.section==='2.3')assert.ok(row.unchanged);}
+ assert.deepEqual(notes.map(n=>n.id).sort(),expected.notes.map(n=>n.id).sort());for(const row of expected.notes){const n=notes.find(n=>n.id===row.id);assert.equal(hash(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys??null])),row.prefix,row.id);if(row.unchanged)assert.equal(hash(JSON.stringify(projectV61(n))),row.unchanged,row.id);if(n.section==='2.3')assert.ok(row.unchanged);}
  for(const [file,digest] of Object.entries(expected.otherFiles))if(!reviewedChapterFile(file))assert.equal(hash(historicalFile(file)),digest,file);
 });
 test('v61 minimize retains text and restores the preceding maximized state',()=>{
@@ -1525,7 +1525,7 @@ test('v62 old and new deep links search focus and expanded return preserve four 
 test('v62 preserves later chapters models references and search records beyond its four chapter scope',()=>{
  const hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');for(const [file,digest] of Object.entries(v61Protection.protectedFiles)){if(v70Transferred(file)||v69Transferred(file)||v68Transferred(file)||['content/chapter5.json','src/labs/chapter5/editing.js','src/labs/shared/syllabus.js','src/labs/manifest.json','content/chapter6.json','src/labs/chapter6/network.js','content/chapter7.json','content/chapter8.json','src/labs/chapter8/security.js'].includes(file))continue;assert.equal(hash(historicalFile(file)),digest,file);}
  const index=historicalSearch().filter(r=>r.chapter!==11);assert.equal(hash(JSON.stringify(index)),thinkingV69.searchHashes.other);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const id of Object.keys(v61Protection.referenceRows))assert.ok(refs[id],id);for(const id of Object.keys(refs))assert.ok(v61Protection.referenceRows[id]||pptIds.has(id)||networkIds.has(id)||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);for(const [id,row] of Object.entries(v61Protection.referenceRows)){assert.equal(hash(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!pptIds.has(id)&&!networkIds.has(id)&&!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count+row.appendCount,id);}
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const id of Object.keys(v61Protection.referenceRows))assert.ok(refs[id],id);for(const id of Object.keys(refs))assert.ok(v61Protection.referenceRows[id]||pptIds.has(id)||networkIds.has(id)||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);for(const [id,row] of Object.entries(v61Protection.referenceRows)){assert.equal(hash(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!pptIds.has(id)&&!networkIds.has(id)&&!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count+row.appendCount,id);}
  for(let chapter=5;chapter<=11;chapter++){const e=env(chapter),canonical=JSON.parse(fs.readFileSync(path.join(root,`content/chapter${chapter}.json`))),sections=e.w.NOTES.chapters.find(c=>c.number===chapter).sections,expected=Array.from(sections).flatMap(s=>canonical.filter(n=>n.section===s.id).map(n=>n.id));assert.deepEqual([...e.d.querySelectorAll('#notes-root article')].map(n=>n.id),expected);assert.deepEqual([...e.d.querySelectorAll('#note-list .note-list > li > a')].map(a=>a.hash.slice(1)),expected);e.dom.window.close();}
 });
 test('v62 every listed section in the first four chapters has a visible canonical entrance',()=>{
@@ -1572,7 +1572,7 @@ test('v64 preserves every old PowerPoint point identity and its rendered semanti
  assert.deepEqual(Array.from(notes,n=>n.id).sort(),[...pptIds].sort());assert.equal(notes.length,22);
  for(const row of pptV63.chapter5){
   const n=notes.find(n=>n.id===row.id);
-  assert.equal(digest(JSON.stringify([n.id,n.points.slice(0,row.count),n.sources,n.keys])),row.prefixHash,n.id);
+  assert.equal(digest(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys])),row.prefixHash,n.id);
   assert.deepEqual(JSON.parse(JSON.stringify(n.searchAliases||[])),row.searchAliases,n.id);
   for(const link of row.related)assert.ok(n.related?.some(x=>JSON.stringify(x)===JSON.stringify(link)),n.id+' related');
   const order=Array.from(e.w.NOTE_PRESENTATION.pointOrder(n));assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:n.points.length},(_,i)=>i));
@@ -1598,7 +1598,7 @@ test('v64 formal v63 protection freezes other chapters search and the visual sys
  const shared=fs.readFileSync(path.join(root,'src/labs/shared/syllabus.js'),'utf8').replace(frontierV67.sharedTextCorrection.after,frontierV67.sharedTextCorrection.before);assert.ok(!shared.includes("'syllabus-ppt-output':"));const anchor="    'syllabus-quantum-basics':";assert.equal(shared.split(anchor).length,2);assert.equal(digest(shared.replace(anchor,pptV63.sharedSyllabusRemovedBlock+anchor)),pptV63.sharedSyllabusHash);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(pptV63.manifest);assert.deepEqual(manifest.chapters[5].ids,base.chapters[5].ids);assert.equal(manifest.chapters[5].models,20);delete manifest.chapters[5];delete base.chapters[5];delete manifest.chapters[6];delete base.chapters[6];delete manifest.chapters[7];delete base.chapters[7];delete manifest.chapters[8];delete base.chapters[8];delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
  const index=historicalSearch().filter(r=>r.chapter!==5&&r.chapter!==6&&r.chapter!==7&&r.chapter!==8&&r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except567891011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));
+ const refs=JSON.parse(historicalFile('content/references.json'));
  for(const [id,row] of Object.entries(pptV63.referenceRows)){assert.ok(refs[id],id);assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!pptIds.has(id)&&!networkIds.has(id)&&!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}
  for(const id of Object.keys(refs))assert.ok(pptV63.referenceRows[id]||pptIds.has(id)||networkIds.has(id)||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),'reference belongs to authorized Chapter5/6 card: '+id);
 });
@@ -1671,7 +1671,7 @@ test('v65 freezes other ten chapters labs shared UX and non-network search recor
  for(const [file,hash] of Object.entries(networkV64.protectedFiles))if(!v70Transferred(file)&&!v69Transferred(file)&&!v68Transferred(file)&&!['content/chapter7.json','content/chapter8.json','src/labs/chapter8/security.js'].includes(file))assert.equal(digest(historicalFile(file)),hash,file);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(networkV64.manifest);delete manifest.chapters[6];delete base.chapters[6];delete manifest.chapters[7];delete base.chapters[7];delete manifest.chapters[8];delete base.chapters[8];delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
  const index=historicalSearch().filter(r=>r.chapter!==6&&r.chapter!==7&&r.chapter!==8&&r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except67891011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row] of Object.entries(networkV64.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!networkIds.has(id)&&!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(networkV64.referenceRows[id]||networkIds.has(id)||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row] of Object.entries(networkV64.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!networkIds.has(id)&&!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(networkV64.referenceRows[id]||networkIds.has(id)||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
 });
 test('v65 topology failure changes reachability and scope selection does not repair a broken link',()=>{
  const e=env(6),c=open(e,'y2020q15'),route=id=>c.querySelector(`[data-route="${id}"]`).textContent;
@@ -1740,7 +1740,7 @@ test('v66 freezes other ten chapters existing models references and v63 visual b
  for(const [file,hash] of Object.entries(multimediaV65.protectedFiles))if(!v70Transferred(file)&&!v69Transferred(file)&&!v68Transferred(file)&&!['content/chapter8.json','src/labs/chapter8/security.js'].includes(file))assert.equal(digest(historicalFile(file)),hash,file);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(multimediaV65.manifest);assert.deepEqual(manifest.chapters[7].ids.slice(0,base.chapters[7].ids.length),base.chapters[7].ids);delete manifest.chapters[7];delete base.chapters[7];delete manifest.chapters[8];delete base.chapters[8];delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
  const index=historicalSearch().filter(r=>r.chapter!==7&&r.chapter!==8&&r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except7891011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row] of Object.entries(multimediaV65.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(multimediaV65.referenceRows[id]||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row] of Object.entries(multimediaV65.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!multimediaIds.has(id)&&!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(multimediaV65.referenceRows[id]||multimediaIds.has(id)||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
 });
 test('v66 independently computed image quantities distinguish pixel count alpha and PPI',()=>{
  const e=env(7),c=open(e,'y2020q27'),metric=()=>c.querySelector('[data-image-size]');assert.equal(metric().dataset.bytes,'1440000');assert.equal(metric().dataset.bits,'11520000');assert.match(c.querySelector('.note-lab table').textContent,/1.440000 MB；1.373291 MiB/);
@@ -1809,7 +1809,7 @@ test('v67 formal v66 protection freezes other ten chapters labs search reference
  }
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(securityV66.manifest);assert.deepEqual(manifest.chapters[8].ids.slice(0,base.chapters[8].ids.length),base.chapters[8].ids);delete manifest.chapters[8];delete base.chapters[8];delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
  const index=historicalSearch().filter(r=>r.chapter!==8&&r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except891011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row]of Object.entries(securityV66.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(securityV66.referenceRows[id]||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(securityV66.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!securityIds.has(id)&&!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(securityV66.referenceRows[id]||securityIds.has(id)||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
 });
 test('v67 standard user credentials gate elevation and permission alone does not commit a clock change',()=>{
  const e=env(8),c=open(e,'syllabus-windows-security'),clock=()=>c.querySelector('[data-security-clock]').textContent;assert.equal(clock(),'09:00');click(c,'request');assert.ok(c.querySelector('[data-uac-prompt]'));assert.equal(c.querySelector('[data-security-editor]'),null);
@@ -1881,7 +1881,7 @@ test('v68 formal v67 protection freezes other ten chapters all old models search
  for(const [file,expected]of Object.entries(frontierV67.protectedFiles))if(!v70Transferred(file)&&!v69Transferred(file))assert.equal(digest(historicalFile(file)),expected,file);
  const fix=frontierV67.sharedTextCorrection,shared=fs.readFileSync(path.join(root,fix.file),'utf8');assert.equal(shared.split(fix.after).length,2);assert.ok(!shared.includes(fix.before));assert.equal(digest(shared.replace(fix.after,fix.before)),fix.hash);
  const index=historicalSearch().filter(r=>r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except91011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row]of Object.entries(frontierV67.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(frontierV67.referenceRows[id]||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(frontierV67.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(frontierV67.referenceRows[id]||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
  const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json'))),removed=['y2026q39','merged-19','y2025q24'];assert.deepEqual(Object.keys(legacy),Object.keys(frontierV67.legacyRows).filter(id=>!removed.includes(id)));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),frontierV67.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(frontierV67.manifest);assert.deepEqual(manifest.chapters[9].ids.slice(0,2),base.chapters[9].ids);delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
@@ -1960,7 +1960,7 @@ test('v69 formal v68 protection freezes Chapters1-9 and11 old search manifest an
  const update=fs.readFileSync(path.join(root,'src/labs/chapter10/update.js'),'utf8'),u=databaseV68.updateDescription;assert.equal(digest(update.replace(u.after,u.before)),u.hash,'UPDATE logic retained');
  const db=fs.readFileSync(path.join(root,'src/labs/chapter10/database.js'),'utf8'),start=db.indexOf("register(['y2020q14']"),end=db.indexOf('\n})();',start);assert.equal(digest(db.slice(start,end)),databaseV68.retainedERHash);
  const index=historicalSearch().filter(r=>r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except1011);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row]of Object.entries(databaseV68.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(databaseV68.referenceRows[id]||databaseIds.has(id)||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(databaseV68.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(databaseV68.referenceRows[id]||databaseIds.has(id)||thinkingIds.has(id),id);
  const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json')));assert.deepEqual(Object.keys(legacy),Object.keys(databaseV68.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),databaseV68.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(databaseV68.manifest);delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
@@ -2037,7 +2037,7 @@ test('v70 actual body directory and subtopics establish algorithm and control pr
 test('v70 formal v69 protection freezes Chapters1-10 search all shared UX and other model registrations',()=>{
  for(const [file,expected]of Object.entries(thinkingV69.protectedFiles))assert.equal(digest(historicalFile(file)),expected,file);
  const index=historicalSearch().filter(r=>r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.other);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));for(const [id,row]of Object.entries(thinkingV69.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(thinkingV69.referenceRows[id]||thinkingIds.has(id),id);
+ const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(thinkingV69.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(thinkingV69.referenceRows[id]||thinkingIds.has(id),id);
  const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json')));assert.deepEqual(Object.keys(legacy),Object.keys(thinkingV69.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),thinkingV69.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(thinkingV69.manifest);assert.deepEqual(manifest.chapters[11].ids.slice(0,8),base.chapters[11].ids);assert.deepEqual(manifest.chapters[11].files.slice(0,1),base.chapters[11].files);delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
@@ -2204,4 +2204,61 @@ test('v71 task manager service state is distinct from startup type without movin
  const e=env(2),n=e.w.NOTES.notes.find(n=>n.id==='y2026q34');assert.equal(n.points.length,5);assert.match(n.points[4],/停止当前运行不等于.*启动类型/);assert.match(n.points[4],/服务.*管理.*权限/);
  const p=e.d.getElementById('y2026q34--point-4');assert.ok(p);assert.match(p.textContent,/不能说任务管理器可以禁用所有服务/);
  assert.deepEqual(Array.from(e.w.NOTE_PRESENTATION.pointOrder(n)),[0,1,2,3,4]);const q=e.d.getElementById('search-input');q.value='启动行为';q.dispatchEvent(new e.w.Event('input',{bubbles:true}));assert.ok(!e.d.getElementById(n.id).classList.contains('hidden'));e.dom.window.close();
+});
+
+// v72 new classroom delta: no exemptions from earlier historical assertions.
+const excelV71=require('./v72-protection.cjs');
+test('v72 exact incremental delta preserves formal v71 and all other chapters plus shared visuals',()=>{
+ for(const [file,expected]of Object.entries(excelV71.base.protectedFiles))assert.equal(digest(excelV71.fileToV71(file)),expected,file);
+ const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json')));
+ assert.equal(notes.length,46);assert.equal(notes.reduce((n,x)=>n+x.points.length,0),369);
+ assert.deepEqual(notes.map(n=>n.id),excelV71.base.chapter4.map(n=>n.id));
+ for(const [i,n]of notes.entries()){
+  const old=excelV71.noteToV71(n),row=excelV71.base.chapter4[i];assert.equal(digest(JSON.stringify(old)),row.hash,n.id);
+  assert.deepEqual(old.points.map(digest),row.pointHashes,n.id+' historical semantic identity');
+  const indices=n.pointGroups?n.pointGroups.flatMap(g=>g.indices):n.points.map((_,i)=>i);assert.deepEqual(indices.slice().sort((a,b)=>a-b),n.points.map((_,i)=>i),n.id+' exact point coverage');
+ }
+ assert.equal(digest(JSON.stringify(excelV71.searchToV71())),excelV71.base.searchHash);
+ const tampered=structuredClone(notes.find(n=>n.id==='y2020q58'));tampered.points[0]+='changed';assert.throws(()=>excelV71.noteToV71(tampered),/y2020q58\/points/);
+ const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));
+ for(const [id,change]of Object.entries(excelV71.base.references))assert.equal(digest(JSON.stringify(refs[id])),change.afterHash,id+' current evidence');
+});
+test('v72 added subtopics search and navigate to original-index anchors without losing live state',()=>{
+ const e=env(4),index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),c=open(e,'y2021q58');click(c,'open');change(e,c,'target','20000');click(c,'solve');click(c,'keep');
+ const lab=c.querySelector('[data-lab]'),cases=[['从已有一列文本分列','y2021q47',5],['分列前核对类型','y2021q47',6],['空交集与无效数值','merged-10',18],['重叠参数与平均值','y2021q51',13],['跨越合并与取消合并','y2020q47',7],['保留外层的嵌套','y2020q58',9],['结果值与显示名称','y2024q67',11],['方案管理器与另两种','syllabus-excel-whatif-table',6]];
+ for(const [query,id,i]of cases){
+  const anchor=id+'--point-'+i,input=e.d.getElementById('search-input');input.value=query;input.dispatchEvent(new e.w.Event('input',{bubbles:true}));
+  assert.ok(e.w.NOTE_SEARCH.search(index,query).find(n=>n.id===id)?.matches.some(m=>m.anchor===anchor),query);
+  e.d.getElementById('open-drawer').click();const link=e.d.querySelector(`#drawer a[href="#${anchor}"]`);assert.ok(link,anchor);link.click();assert.equal(e.d.activeElement.id,anchor);
+ }
+ e.d.getElementById('clear-search').click();assert.deepEqual([...e.d.querySelectorAll('.note-item:not(.hidden)')].map(n=>n.id),Array.from(e.w.NOTES.notes,n=>n.id));
+ assert.equal(c.querySelector('[data-lab]'),lab);assert.equal(c.querySelector('[data-field="quantity"]').value,'1000');
+ for(const [id,i]of [['y2020q58',7],['y2020q59',8],['y2021q51',9]])assert.ok(e.d.getElementById(id+'--point-'+i));
+ e.dom.window.close();
+});
+test('v72 pure numeric classroom examples use participation counts and original weighted totals',()=>{
+ const n=allNotes().find(n=>n.id==='y2021q51');
+ // Independent arithmetic: inputs 2,4,12; two groups with unequal sizes.
+ assert.equal((2+4+4)/3,10/3);assert.equal(((2+4)/2+12)/2,7.5);assert.equal((2+4+12)/3,6);
+ assert.match(n.points[13],/SUM\(A1:A2,A2\).*10/);assert.match(n.points[13],/\(2\+4\+4\)\/3=10\/3/);assert.match(n.points[13],/7\.5/);assert.match(n.points[13],/18\/3=6/);
+ assert.match(n.points[9],/原生Excel2016未实测/);assert.match(allNotes().find(n=>n.id==='y2020q58').points[7],/只有一层/);
+ assert.match(allNotes().find(n=>n.id==='syllabus-excel-whatif-table').points[6],/并非必须三个及以上/);
+});
+test('v72 Goal Seek distinguishes blank input from zero and retains cancel reset and repeat behavior',()=>{
+ const e=env(4),c=open(e,'y2021q58'),value=k=>c.querySelector(`[data-field="${k}"]`).value;
+ for(const k of ['cost','price','quantity','target']){
+  c.querySelector('[data-sim-reset]').click();if(k==='target')click(c,'open');change(e,c,k,'');if(k!=='target'){assert.match(c.textContent,/待填写完整输入/);click(c,'open');}
+  click(c,'solve');assert.ok(c.querySelector('[data-field="target"]'));assert.equal(c.querySelector('[data-lab-act="keep"]'),null);assert.match(c.textContent,/本演示不把空白当作0/);assert.equal(value('quantity'),k==='quantity'?'':'1000');click(c,'cancel');
+ }
+ c.querySelector('[data-sim-reset]').click();click(c,'open');change(e,c,'target','0');click(c,'solve');assert.equal(value('quantity'),'0');click(c,'discard');assert.equal(value('quantity'),'1000');
+ click(c,'open');change(e,c,'target','-20');click(c,'solve');assert.equal(value('quantity'),'-1');assert.match(c.textContent,/不是自动证明其符合现实限制/);click(c,'discard');assert.equal(value('quantity'),'1000');
+ click(c,'open');change(e,c,'target','40000');click(c,'solve');assert.equal(value('quantity'),'2000');click(c,'keep');click(c,'open');click(c,'solve');assert.equal(value('quantity'),'2000');click(c,'discard');assert.equal(value('quantity'),'2000');
+ c.querySelector('[data-sim-reset]').click();assert.equal(value('quantity'),'1000');assert.equal(value('cost'),'100');e.dom.window.close();
+});
+test('v72 Goal Seek rejects non-finite model inputs without a candidate or committed mutation',()=>{
+ const e=env(4),c=open(e,'y2021q58'),key=c.querySelector('[data-lab]').dataset.lab,model=e.w.NOTE_LABS.registry[key];
+ for(const field of ['cost','price','quantity','target'])for(const bad of ['   ','invalid',Infinity,NaN]){
+  const s=structuredClone(model.initial);s[field]=bad;const before=structuredClone(s);model.action(s,'open');model.action(s,'solve');assert.equal(s.candidate,null);assert.equal(s.pane,true);assert.equal(s.quantity,before.quantity);assert.equal(s.cost,before.cost);assert.match(s.message,/有限数值/);
+ }
+ e.dom.window.close();
 });

@@ -899,6 +899,14 @@
     [
       "RANK.EQ function",
       "https://support.microsoft.com/en-us/excel/functions/rank-eq-function"
+    ],
+    [
+      "微软：检测公式错误（含Excel 2016）",
+      "https://support.microsoft.com/en-us/excel/detect-formula-errors-in-excel"
+    ],
+    [
+      "微软：SQRT与负数参数（含Excel 2016）",
+      "https://support.microsoft.com/en-us/excel/functions/sqrt-function"
     ]
   ],
   "y2020q56": [
@@ -965,6 +973,10 @@
     [
       "Merge and unmerge",
       "https://support.microsoft.com/en-us/excel/get-started/merge-and-unmerge-cells-in-excel"
+    ],
+    [
+      "微软对象模型：Across表示逐行合并",
+      "https://learn.microsoft.com/en-us/office/vba/api/excel.range.merge"
     ]
   ],
   "y2020q52": [
@@ -1025,6 +1037,14 @@
     [
       "Microsoft：透视表值区域、默认计数与同字段重复汇总",
       "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+    ],
+    [
+      "微软：重命名透视表字段或项目（含Excel 2016）",
+      "https://support.microsoft.com/en-us/excel/rename-a-field-or-item-in-a-pivottable-or-pivotchart"
+    ],
+    [
+      "微软：透视表结果值与编辑限制",
+      "https://support.microsoft.com/en-us/excel/pivottable-insert-delete-error-message"
     ]
   ],
   "y2026q51": [
@@ -2497,6 +2517,10 @@
     [
       "Microsoft：用模拟运算表计算多个结果",
       "https://support.microsoft.com/en-us/excel/calculate-multiple-results-by-using-a-data-table"
+    ],
+    [
+      "微软：方案切换机制与两输入示例（当前页面标注2021及以后；沿用传统桌面机制）",
+      "https://support.microsoft.com/en-us/excel/switch-between-various-sets-of-values-by-using-scenarios"
     ]
   ],
   "syllabus-media-edit-export": [
@@ -3509,6 +3533,12 @@
     [
       "NIST DADS：递归",
       "https://xlinux.nist.gov/dads/HTML/recursion.html"
+    ]
+  ],
+  "y2021q47": [
+    [
+      "微软：文本分列向导（含Excel 2016）",
+      "https://support.microsoft.com/en-us/excel/get-started/split-text-into-different-columns-with-the-convert-text-to-columns-wizard"
     ]
   ]
 }

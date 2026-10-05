@@ -1,0 +1,2439 @@
+{
+  "baseCommit": "1568a47fe2a9624586ad5abbc8bbe83d0c43d08f",
+  "baseTree": "76c3f305272f0aee4cde8bd7095f4406517cc319",
+  "notes": {
+    "y2021q47": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "选择导入入口、分隔符与预览",
+            "indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "title": "在导入前保护编号精度",
+            "indices": [
+              2,
+              3
+            ]
+          },
+          {
+            "title": "CSV能保存和不能保存的内容",
+            "indices": [
+              4
+            ]
+          }
+        ],
+        "afterHash": "859ed8c6bee0e3d3463be6939e22f4c8efd027a8eea4c35306ec00669efead0b"
+      },
+      "pointPresentation": {
+        "had": false,
+        "before": null,
+        "afterHash": "326d83fd1b580835b00678533b7b008d985bf1489b2a4b4fa510a9dab0f79038"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "Excel 2016可从“数据→获取外部数据→自文本”启动文本导入向导，部分更新版本也提供“从文本/CSV”。",
+          "分隔符应与文件实际结构一致；选择逗号后先检查预览是否正确分列。",
+          "身份证号、学号和有前导0的编号应把对应列指定为文本，再完成导入。",
+          "Excel数值有效精度为15位；把已经失真的长数字事后改成文本不能恢复原数字。",
+          "CSV不保存多工作表、公式逻辑、颜色或合并格式；双击打开时可能采用默认推断。"
+        ],
+        "afterHash": "97755459b1188c3b7a54987da99d862c18ddd8129c3b98c6d049a657ad9dd7e1"
+      },
+      "searchAliases": {
+        "had": false,
+        "before": null,
+        "afterHash": "9fb72d75825b1a86195b437fd217d32c81db5a93123ceb16b7ca85fe88638de3"
+      }
+    },
+    "merged-10": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "先写出可计算的公式",
+            "indices": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "title": "按复制方向确定锁行、锁列",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              15
+            ]
+          },
+          {
+            "title": "按目标位置推导，再反查",
+            "indices": [
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "title": "固定排名范围并理解并列名次",
+            "indices": [
+              4
+            ]
+          },
+          {
+            "title": "复制以外的引用边界",
+            "indices": [
+              16,
+              17
+            ]
+          }
+        ],
+        "afterHash": "c73bb118800f77fccea7de7185306ecaae96b6fbabb9ef9c91c0439107144fb2"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "5": {
+            "title": "从任务到公式",
+            "navigationLabel": "从任务到公式"
+          },
+          "6": {
+            "title": "公式输入、修改与参数",
+            "navigationLabel": "公式输入、修改与参数"
+          },
+          "7": {
+            "title": "四类运算符与结果类型",
+            "navigationLabel": "四类运算符与结果类型"
+          },
+          "8": {
+            "title": "Excel优先级不能照搬数学负号",
+            "navigationLabel": "Excel优先级不能照搬数学负号"
+          },
+          "9": {
+            "title": "逐步核算百分号、乘方和连接",
+            "navigationLabel": "逐步核算百分号、乘方和连接"
+          },
+          "10": {
+            "title": "公式文本、缓存结果与重算",
+            "navigationLabel": "公式文本、缓存结果与重算"
+          },
+          "11": {
+            "title": "先诊断错误再修改公式",
+            "navigationLabel": "先诊断错误再修改公式"
+          },
+          "12": {
+            "title": "完整跨行跨列复制",
+            "navigationLabel": "完整跨行跨列复制"
+          },
+          "13": {
+            "title": "用同一位移反查",
+            "navigationLabel": "用同一位移反查"
+          },
+          "14": {
+            "title": "固定税率与固定比较区域",
+            "navigationLabel": "固定税率与固定比较区域"
+          },
+          "15": {
+            "title": "F4只切换当前正在编辑的引用",
+            "navigationLabel": "F4只切换当前正在编辑的引用"
+          },
+          "16": {
+            "title": "复制公式与剪切移动公式",
+            "navigationLabel": "复制公式与剪切移动公式"
+          },
+          "17": {
+            "title": "移动源数据、插入与删除",
+            "navigationLabel": "移动源数据、插入与删除"
+          }
+        },
+        "afterHash": "a8b69bafa5d9849b4ebf0e17d7c0dc0e334fd43199e706d744d3e05934bd84ea"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "先问：向右复制时要不要换列？向下复制时要不要换行？只锁不应改变的方向。",
+          "例如税率在F1，金额在B2：=B2*$F$1向下填充时金额变为B3，税率仍取F1。",
+          "区域两端分别应用引用规则：B2:B7向下一行变成B3:B8，$B$2:$B$7保持不变。",
+          "编辑公式并选中某个引用时，按F4可切换相对、绝对和两种混合引用。",
+          "排名示例=RANK.EQ(B2,$B$2:$B$7,0)：B2逐行变化，比较范围保持完整。order为0或省略时降序，非0时升序；90、90、80的降序名次为1、1、3。",
+          "先写清要算什么、结果放哪里。例：B4为数量12，C4为单价25，D4求金额。选D4，输入 =B4*C4，按Enter得到数值300；改B4为13，自动计算时变为325。公式以=开头，可含常量、引用、运算符与函数；不要把结果再输入到它依赖的源格。",
+          "选结果格后可直接输入公式，或用编辑栏旁fx/“公式→插入函数”选择函数、逐项填参数；参数框里填实际引用或值，不输入说明中的方括号。F2或编辑栏进入修改，Enter确认，Esc取消本次编辑。本文公式使用英文半角括号、逗号、引号；地区列表分隔符不同时按当地Excel设置调整。输入与显示的完整区别见关联卡。",
+          "算术 + - * / ^ % 产生数值；比较 = > < >= <= <> 通常产生TRUE/FALSE；&连接产生文本。例如 =2+3 为数值5，=2<3 为逻辑TRUE，=2&3 为文本\"23\"，不能把&当加号。引用运算符冒号表示连续区域，逗号表示联合，空格表示交集；如 =SUM(B2:C4 B3:D3) 只求交集B3:C3。函数参数之间的逗号还承担参数分隔作用。",
+          "括号先明确子表达式。常用优先级由高到低为：引用运算（:、空格、逗号）→负号取反→%→^→*和/→+和-→&→比较；同级从左向右。负号取反与二元减法不同：=-2^2 先取负数-2再平方，得到4；=0-2^2 先平方再减，得到-4。这里不引入新版动态数组的@与#运算符。",
+          "=2^3^2 按同级从左向右，先8再平方，得到64；=2^(3^2) 得512。=200*10% 先把10%解释为0.1，再乘200得20。=1+2&\"月\" 先算3，再连接为文本\"3月\"。拿不准时写括号，如 =(1+2)&\"月\"，不要依赖读者猜测。",
+          "编辑栏看公式，普通单元格通常显示结果；“公式→显示公式”只是切换显示。选“公式→计算选项→自动”时，相关输入变化会重算；手动模式可用“开始计算/F9”重新计算。文本格式或英文单引号使公式成为文本时，F9不会把它变成公式，应先改常规再重新确认。TODAY也依赖重新计算，并非网页时钟。",
+          "数值、文本、逻辑值和错误值有不同用途。#DIV/0!先查除数或平均值分母；#VALUE!先查参数类型；#REF!查无效地址或返回列越界；#N/A查找键未匹配；#NAME?查函数名、名称或文本引号。不能把错误直接替成0冒充正确结果。先核源数据，再拆开嵌套的每一层，最后核复制后的地址。网页提示“演示未支持”只说明模型范围，不能据此断言Excel公式错误。",
+          "D4中的 =B4*$F$1+SUM(C$2:D3) 复制到F7：先用公式位置算位移，列F-D=+2，行7-4=+3；再逐个处理引用。B4→D7，$F$1不变，C$2→E$2，D3→F6，所以新公式为 =D7*$F$1+SUM(E$2:F6)。区域两端各自调整，不能把整个区域当作一个锁定对象。原区域到第3行结束，避开D4这个公式结果格。",
+          "同一练习只向右复制D4→F4时，得到 =D4*$F$1+SUM(E$2:F3)；只向下D4→D7时，得到 =B7*$F$1+SUM(C$2:D6)。反查F7的新引用D7：减去2列、3行回到B4；固定维度不逆移。若结果超出A1:XFD1048576，应检查#REF!，不能把列号绕回或把行号截成1。",
+          "实际计算例：B2、B3为100和200，F1为5%税率，在C2输入 =B2*$F$1 得5，向下复制C3得10。改F1为6%会得6、12；$不是冻结源值。排名则固定完整比较区域，RANK.EQ(待排名数,比较区域,[顺序])与旧RANK口径衔接；只向下复制时锁行已足够，同时向右时还要考虑锁列。",
+          "在公式编辑状态中选中B2这段引用，再反复按F4，可在B2、$B$2、B$2、$B2之间切换；确认前检查美元符号究竟在谁前面。没有进入公式引用编辑时，不能把F4当作全表锁定命令。",
+          "本段限定同一张工作表，目标为空、只移动公式格而不移动它的源数据：D2含 =B2*C2，复制到D3会成为 =B3*C3；剪切D2粘到D3仍引用B2、C2。它与把公式文本复制到编辑栏又不同。跨表移动、移动整个包含源数据的块应重新核实际引用，不机械套用这个最小例子。",
+          "若公式引用B2，剪切B2到另一空格，相关引用可能跟踪源格的新位置，连$B$2也不是“永远不变”。插入相关行列通常会调整地址；直接删除被引用格可能产生#REF!。SUM(B2:B5)与逐项B2+B3+B4+B5遇到结构删除也不能等同。这里仅提示复制以外的边界，复杂结构编辑留待对应专项。"
+        ],
+        "afterHash": "1db179ea24f1a10b8b0db6168c6719bced7fc236f36f9412a5f39ae17640dce0"
+      },
+      "searchAliases": {
+        "had": false,
+        "before": null,
+        "afterHash": "20c0f05b8d4538da9f4c8eee840556ad335c72f049a6dabc5b57351ae3cdb873"
+      }
+    },
+    "y2021q51": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "基础统计先确定参与计算的值",
+            "indices": [
+              7,
+              8,
+              10
+            ]
+          },
+          {
+            "title": "按题意选择条件函数",
+            "indices": [
+              0,
+              1,
+              2,
+              12
+            ]
+          },
+          {
+            "title": "固定同行区域并核对有效分母",
+            "indices": [
+              3,
+              4,
+              5,
+              11
+            ]
+          },
+          {
+            "title": "空字符串与直接参数的边界",
+            "indices": [
+              6,
+              9
+            ]
+          }
+        ],
+        "afterHash": "4a3c5f95d21339b6fae61a1a57a2e3ecc4146c233dbc7c105d3e2aedaf5538e0"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "7": {
+            "title": "SUM、AVERAGE、MAX与MIN的选择",
+            "navigationLabel": "SUM、AVERAGE、MAX与MIN的选择"
+          },
+          "8": {
+            "title": "COUNT与COUNTA不能互换",
+            "navigationLabel": "COUNT与COUNTA不能互换"
+          },
+          "9": {
+            "title": "引用传入与直接参数不是同一规则",
+            "navigationLabel": "引用传入与直接参数不是同一规则"
+          },
+          "10": {
+            "title": "空白、空字符串、0与错误",
+            "navigationLabel": "空白、空字符串、0与错误"
+          },
+          "11": {
+            "title": "单条件、两条件与平均的完整链",
+            "navigationLabel": "单条件、两条件与平均的完整链"
+          },
+          "12": {
+            "title": "条件参数的顺序与省略",
+            "navigationLabel": "条件参数的顺序与省略"
+          }
+        },
+        "afterHash": "a9f88a7efc488f36ada4015db657c7329e301454fc57915ba0b5bab5501b77b7"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "假设B2:B20为部门、C2:C20为性别、D2:D20为年龄，F2是汇总表部门名。",
+          "部门人数：=COUNTIF($B$2:$B$20,F2)。部门女职工人数：=COUNTIFS($B$2:$B$20,F2,$C$2:$C$20,&quot;女&quot;)。",
+          "部门平均年龄：=AVERAGEIF($B$2:$B$20,F2,$D$2:$D$20)。年龄中的文本和空单元格不作为数值年龄参与平均。",
+          "向下填充时，F2变F3，三个源区域仍固定；各区域的相同行必须代表同一个人。",
+          "没有符合条件的数值可求平均时返回#DIV/0!；平均年龄的分母是有效数值年龄个数，未必等于部门总人数。",
+          "用成绩说明分母：同组记录为数值80、数值0、空白、文本“缺考”时，条件平均为(80+0)/2=40；若把0也清为空白，就只剩80参与平均。",
+          "COUNTA还会计入公式返回的空字符串和错误值；所以“数已填写姓名”成立的前提是姓名列确实只含姓名或真正空单元格，不能只按屏幕上看起来有几个名字判断。",
+          "总量用SUM，算术平均用AVERAGE，最大/最小用MAX/MIN，形式都是 函数(数值1,[数值2],...)，数值参数可由区域提供；不需要把区域拆成每格。B2:B5为80、60、0、空白时，=SUM(B2:B5) 得140，=AVERAGE(B2:B5) 得140/3，MAX得80，MIN得0。平均分母数有效数值，不是固定除以四行。",
+          "=COUNT(区域)数数值单元格，包含数值0及作为数值存储的日期/时间；=COUNTA(区域)数非空单元格，文本数字、逻辑值、错误值和公式返回的空字符串也计数，真正空格不计数。两者都可继续追加参数，不把可选参数的方括号写进公式。数成绩参加计算的人数用COUNT，比直接按总行数更可靠。",
+          "A1存文本型数字\"2\"、A2存TRUE时，=COUNT(A1:A2) 得0；=COUNT(\"2\",TRUE) 得2。MAX/MIN也会接受直接写入参数的逻辑值与可转换数字文本，但在引用区域中忽略它们。不能由一个函数推断所有函数都这样转换。微软标注适用Excel 2016的AVERAGE支持页写明：直接参数列表中的逻辑值、文本形式数字不计入；引用中的文本、逻辑值、空白忽略，数值0计入。另一个微软Learn页面描述VBA的WorksheetFunction.Average方法，却写直接参数计入。两个页面的对象与措辞差异保留，不用COUNT或网页模型替AVERAGE裁决；本演示仅计算区域参数。微软Excel 2016适用文档已核，原生Excel2016未实测。",
+          "区域A1:A6依次为数值10、数值0、文本\"20\"、TRUE、真正空白、公式 =\"\"：SUM得10，COUNT得2，COUNTA得5，AVERAGE得5，MAX得10，MIN得0。若把空白格改成#N/A，SUM/AVERAGE/MAX/MIN会传播错误，COUNT仍只数两格数值，COUNTA变6；不能把错误值当0。区域无任何数值时，SUM/MAX/MIN得0，AVERAGE为#DIV/0!。",
+          "A2:A5为甲、甲、乙、甲，B2:B5为60、59、80、0。先明确任务：甲组人数 =COUNTIF(A2:A5,\"甲\") 得3；甲组且成绩至少60 =COUNTIFS(A2:A5,\"甲\",B2:B5,\">=60\") 得1；甲组平均 =AVERAGEIF(A2:A5,\"甲\",B2:B5) 得119/3。改阈值为59时合格人数2；改0为空白，平均变119/2，组人数仍3。",
+          "COUNTIF(条件区域,条件)没有省略条件的写法；COUNTIFS(区域1,条件1,区域2,条件2,...)的各组为“并且”。AVERAGEIF(条件区域,条件,[平均区域])省略平均区域时就在条件区域内取平均，例如 =AVERAGEIF(B2:B5,\">=60\") 得70。平均区域与条件区域应同行同尺寸；没找到可平均的数值为#DIV/0!，不是0。"
+        ],
+        "afterHash": "9bdd5c1b522025e1449195c03e4ba1acaaa1cd1ad7f14b5fa9bbd6bfd0955c6f"
+      },
+      "searchAliases": {
+        "had": false,
+        "before": null,
+        "afterHash": "69ebe9de94297af8b07bc5773e5cd70050e1b73bd642c13572cfd1213ffde85d"
+      }
+    },
+    "y2020q47": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "普通格式：先选对象，再核对显示",
+            "indices": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "title": "跨列居中与合并的对象区别",
+            "indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "afterHash": "1ce68711707404250bfe2282fcbda36077bc9c0ffdca54df28f06e01fae4b90e"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "4": {
+            "title": "设置单元格格式的完整入口",
+            "navigationLabel": "设置单元格格式的完整入口"
+          },
+          "5": {
+            "title": "小数位与行高列宽作用不同",
+            "navigationLabel": "小数位与行高列宽作用不同"
+          },
+          "6": {
+            "title": "清除外观后数据仍在",
+            "navigationLabel": "清除外观后数据仍在"
+          }
+        },
+        "afterHash": "82816048a8b929002948f945ceeeacf31da09ff9c47ef7c01591c20198c2f1dd"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "选中A1:G1，打开“设置单元格格式→对齐→水平对齐→跨列居中”；同一行的标题通常放在最左单元格，其他格留空。",
+          "跨列居中保留各单元格及地址，只让标题在选定范围中居中显示。",
+          "合并后居中会把选区合成一个单元格；有多格内容时，合并可能丢弃非左上角内容，需先核对。",
+          "合并区域可能妨碍排序、筛选和区域操作；只是要制作横跨多列的标题时，可优先考虑跨列居中。",
+          "选中要处理的单元格区域，按Ctrl+1打开“设置单元格格式”。在数字、对齐、字体、边框、填充等选项中设置并确认；操作前后核对选区，避免只改了活动单元格。单元格样式是预设格式组合，适合统一外观。",
+          "例如原数值82.36设置为1位小数后显示82.4，编辑栏仍可查看82.36，后续计算使用原数值。选行或列后，可从“开始→格式”设置行高、列宽或自动调整；这改变显示空间，不把内容变成另一种数据类型。",
+          "只想恢复外观时使用“清除格式”，不要选择“清除内容”。只粘贴格式或用格式刷也不应当作复制原数据；批注有独立的粘贴选项。长编号的文本输入与数据转换按4.2处理，改成文本格式不能恢复已经丢失的数字。"
+        ],
+        "afterHash": "4b41ed350ab8f7252c7b79c8e89c3866364595328eb00b9b0c904fa7fa020f1a"
+      },
+      "searchAliases": {
+        "had": true,
+        "before": [
+          "普通单元格格式",
+          "行高列宽"
+        ],
+        "afterHash": "085cb2f0600a045a6abf05374e9046b060e9b9d6d31c5ce845f8bdc317e5606e"
+      }
+    },
+    "y2020q49": {
+      "points": {
+        "had": true,
+        "before": [
+          "先选包含完整记录的数据区域，再用“数据→删除重复项”；对话框里勾选的列决定重复判断，未勾选列仍可能随整条记录一起被删除。",
+          "勾选所有列，只合并所有字段均相同的记录；只勾学号，则相同学号会被视为重复，即使其他字段不同。",
+          "删除重复项保留当前列表中最先出现的一条。若题目明确“同一学号只保留最新记录”，先核对日期类型，再将完整记录按日期降序排序，最后只勾学号判重；日期相同仍需按题意确定保留规则。",
+          "执行后核对删除数量、剩余数量和代表记录；需要保留原数据时先复制数据区域。",
+          "数据→高级→选择不重复的记录：列表区域须包含字段标题。在原区域显示只隐藏重复行，清除筛选可恢复；复制到其他位置得到独立唯一列表，源记录仍保留。判重依据是所选列表区域的各列组合。",
+          "删除作用于所选表格或区域内的记录；选区外的旁列不会替你同步移动。姓名、学号、日期等属于同一条记录时应一并框入，否则可能破坏左右对应关系。",
+          "记录甲/一班、甲/二班、甲/一班，勾选姓名和班级作为判重列时，前两条都保留，第三条与第一条组合相同才删除。只勾姓名会把后两条都判为重复。先选包含全部字段的记录范围，再决定其中哪些列作为键。",
+          "高级筛选勾选“选择不重复的记录”可原地查看或输出副本，清除原地筛选能恢复显示；删除重复项真正移除范围内的记录。重复值条件格式是在所选单元格中找重复值，不自动按“姓名+班级”整条记录判重。判重前统一核对类型和显示格式；微软文档特别提示，唯一值比较还可能受显示形式影响。"
+        ],
+        "afterHash": "cc3f40df514ff0a6577c9fdfb096b36d245b58a56e05e37366306c7c39fc32f2"
+      }
+    },
+    "y2020q58": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "排序准备与分级显示",
+            "indices": [
+              0,
+              4
+            ]
+          },
+          {
+            "title": "计数、平均和总平均的统计口径",
+            "indices": [
+              1,
+              2,
+              3,
+              5
+            ]
+          },
+          {
+            "title": "从前提到分级显示",
+            "indices": [
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "afterHash": "e0dccf349599e467568727c4206966e45fcb0e89addb55747ef0528a2b3969fc"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "6": {
+            "title": "为什么先排序，何时不能直接汇总",
+            "navigationLabel": "为什么先排序，何时不能直接汇总"
+          },
+          "7": {
+            "title": "选择函数与汇总项后复核",
+            "navigationLabel": "选择函数与汇总项后复核"
+          },
+          "8": {
+            "title": "变更分类方式与透视表区别",
+            "navigationLabel": "变更分类方式与透视表区别"
+          }
+        },
+        "afterHash": "44245d603b4e562af46a94b0a591c3c416e90e235e36c8b88880bee4164ee9d1"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "先按分类字段排序，让同类记录连续，再执行“数据→分类汇总”；分类字段、汇总方式、汇总项必须分别设置。",
+          "按班级计人数：2023年第62题要求分类字段选班级、汇总方式选计数、汇总项也选班级。计数统计每条非空班级文本，重复班级名逐条计入；选择每人都有的学号或姓名也可计人数，空值会使结果偏少。",
+          "按班级同时求数学、英语、计算机平均值：分类字段仍是班级，汇总方式选平均值，汇总项勾选三门课。",
+          "比较不同职称平均工资：先按职称排序，再按职称分组对工资求平均；作图时选择各职称平均值，排除总计。",
+          "左侧分级显示用于展开明细、只看分组汇总或只看总计；折叠不会删除明细。",
+          "总平均应根据全部有效明细计算；当各组人数不同时，不能把各组平均值再简单平均。",
+          "分类汇总在分类字段变化的位置插入小计。同类记录不连续时，一班、二班、一班会产生两个一班小计；先按班级排序才能获得每班一组。传统“数据→分类汇总”不能直接用于Excel表格对象；先在表格设计中转换为区域，确认仍保留完整明细。",
+          "排序后选择数据清单，打开分类汇总，分类字段选班级，汇总方式按题意选最大值、平均值或计数，汇总项选对应学科并确定。大纲1级看总计，2级看各组小计，3级看明细。若要仅复制小计到别处，折叠后还要选择可见单元格，不能把隐藏等同于未选中。",
+          "改按性别汇总时，先在分类汇总对话框“全部删除”原小计，再按性别排序并建立新汇总，避免把旧小计混成明细。透视表在独立报表中按字段分组，不要求事先让同类记录相邻；两种工具的前提不同。"
+        ],
+        "afterHash": "913d0adfe7098c591570352cbaf3a48f3633e5ab484e0855bc94f5e3e7629071"
+      },
+      "searchAliases": {
+        "had": true,
+        "before": [
+          "按班统计人数",
+          "每班有几个人",
+          "平均工资"
+        ],
+        "afterHash": "6102c9a68f8aef52981c4c5c55fdd40123116b1d08df95a29b08084b28fc6a90"
+      }
+    },
+    "y2024q67": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "从源数据建立可复查报表",
+            "indices": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "title": "行列层级与报表筛选范围",
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "title": "检查类型并选择值的汇总方式",
+            "indices": [
+              3,
+              6,
+              7
+            ]
+          },
+          {
+            "title": "日期分组、刷新与新增源记录",
+            "indices": [
+              4,
+              5
+            ]
+          }
+        ],
+        "afterHash": "d44cd8bb7d26f2001e1383176b983751f3f24e0e89d11371b3c365e665df85b6"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "8": {
+            "title": "创建透视表的起点与目标",
+            "navigationLabel": "创建透视表的起点与目标"
+          },
+          "9": {
+            "title": "四个区域如何决定结果",
+            "navigationLabel": "四个区域如何决定结果"
+          },
+          "10": {
+            "title": "修改源值后为什么还要刷新",
+            "navigationLabel": "修改源值后为什么还要刷新"
+          }
+        },
+        "afterHash": "5b2233f0f4b92d6a260f8e3fca608dbba3350f53f44f193ac7f310a17d0aeb6f"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "在字段列表中把分类拖入“行/列”，把要计算的字段拖入“值”，把控制整个报表范围的字段拖入“筛选器”。",
+          "例如按班级切换整张报表，班级放筛选器；查看各班并排结果，则班级应放行或列。",
+          "“产品→分部”依次放入行区域，表示先按产品分组，再在每个产品下细分分部；交换顺序会改变层级。",
+          "销量放入值区域后核对“值字段设置”：数值通常默认求和，字段被识别为文本时会默认计数。若题目要求销量总和却出现“计数项：销量”，应先查源列是否含文本型数字，再修正类型、刷新并选正确汇总方式。",
+          "日期可右击分组，跨多年数据应同时按年、月分组，避免把不同年份的同月合到一起。",
+          "修改源数据后应刷新透视表；新增记录超出原数据源范围时，还要调整源范围或使用能扩展的Excel表格。",
+          "文本字段也可放入值区域做计数，例如对完整的姓名列计人数；“值区域”不等于“只能放数值字段”。计数结果是否等于人数，还取决于姓名是否缺失和一人是否有多条记录。",
+          "同一成绩字段可以多次放入值区域，分别设为平均值、最高值或计数；“值显示方式”中的百分比与“汇总方式”中的平均值是不同设置，按题目要求选择。",
+          "源数据应是一行一记录、各列标题非空且唯一，不夹杂合并标题或旧小计。选源区域，点“插入→数据透视表”，核对表/区域，再选新工作表或现有工作表的空白目标位置，确定后放置字段。只有报表样式没有正确来源与字段，不能算完成汇总。",
+          "自编三条源记录：甲商品/一部/1月/10，甲商品/二部/1月/20，乙商品/一部/2月/5。产品放行、月份放列、销量放值并求和，甲商品1月=30，乙商品2月=5；分部放筛选器选一部后，甲商品1月变为10。把分部放行则显示分部层级，不再是仅控制全表范围的筛选项。",
+          "普通透视表按取得的源数据汇总。将上述第一条10改为12后，应对透视表右击“刷新”，再核对一部甲商品1月为12。若新增行超出原固定区域，先更改数据源；源为已扩展的Excel表格时，刷新可纳入表格的新行。重新摆字段与读取最新源数据是两件事。"
+        ],
+        "afterHash": "97de34a5fe0bbabcb2a8fa0726872091847e469faa2389b7cdd19284c33bec50"
+      },
+      "searchAliases": {
+        "had": true,
+        "before": [
+          "透视表刷新",
+          "字段区域"
+        ],
+        "afterHash": "511e95bae1b0a4646d52785ea65a8c92f004ca3bf5ab348877dbdb886de691e6"
+      }
+    },
+    "syllabus-excel-whatif-table": {
+      "pointGroups": {
+        "had": true,
+        "before": [
+          {
+            "title": "原有判断与操作",
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "title": "从候选输入解释分析结果",
+            "indices": [
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "afterHash": "3334128e6f237db07141c45c21dcede7dfd31b8d79c6e667d0e88c3d58f9ed9b"
+      },
+      "pointPresentation": {
+        "had": true,
+        "before": {
+          "3": {
+            "title": "模拟运算表与表格对象不同",
+            "navigationLabel": "模拟运算表与表格对象不同"
+          },
+          "4": {
+            "title": "列候选与行候选的核对方法",
+            "navigationLabel": "列候选与行候选的核对方法"
+          },
+          "5": {
+            "title": "结果检查与反求方向",
+            "navigationLabel": "结果检查与反求方向"
+          }
+        },
+        "afterHash": "b4291a4d6bc5bfa752a9bcfd48282356aee73027e65ab2dbae0145887ecf36ce"
+      },
+      "points": {
+        "had": true,
+        "before": [
+          "教学模型：B2是单价50，B3是销量100，B4公式为=B2*B3。单变量示例中，在D2:D4填销量80、100、120，在E1输入=B4，D1留空；选D1:E4→数据→模拟分析→模拟运算表，将“列输入单元格”设为B3，“行输入单元格”留空。结果为4000、5000、6000。",
+          "双变量示例：H1输入=B4，I1:K1填单价40、50、60，H2:H4填销量80、100、120；选H1:K4，将“行输入单元格”设B2，“列输入单元格”设B3。单价50、销量100的交点结果为5000。",
+          "“行输入”指横向候选值要代入原模型的哪一格；“列输入”指纵向候选值要代入哪一格。这里应填写B2/B3这种模型输入地址，而不是候选区域或结果格。",
+          "这里的“表”是集中显示候选输入及公式结果的计算区域，不是4.4“套用表格格式”创建的Excel表格对象。一个变量可比较依赖同一输入的多个公式，两个变量比较同一公式；数据表最多处理两个输入变量。",
+          "沿用B2单价50、B3数量100、B4=B2*B3的模型：数量80、100、120纵向排列，列输入单元格填原模型B3，结果4000、5000、6000。若价格40、50、60横向排列，行输入单元格填原模型B2；两变量交叉时价格60、数量120的交点应为7200。不是把候选列表的第一格填进输入单元格框。",
+          "模拟运算表把候选数值代入模型以查看结果，不需要预先给目标值，也不是把原输入永久改成最后一项。单变量求解反过来给定目标结果只反求一个输入。若工作簿设置不自动计算数据表，应检查计算选项，必要时选结果公式后F9更新。"
+        ],
+        "afterHash": "2e3b1f6d7456a54f445f90fe45fe3e5322f0677652e011bc0ba9e30d86202b2d"
+      },
+      "searchAliases": {
+        "had": false,
+        "before": null,
+        "afterHash": "defc6388d7e46b08e369b5b0c475504db0cc591823a608c47f21429fbc52a75b"
+      }
+    },
+    "y2020q59": {
+      "points": {
+        "had": true,
+        "before": [
+          "切换行列不改变源数据，只改变图表如何解释行和列。",
+          "例如源表的行是“一部、二部”，列是“一月、二月、三月”：按列作系列时，横轴是两个部门、图例是三个月份；切换后，横轴变三个月份、图例变两个部门。",
+          "若源区域选择错误，才需要重新选择数据；不要把两类问题混淆。",
+          "先选中图表，再执行“图表工具→设计→切换行/列”，最后同时核对横轴标签、图例名称及系列数。它不等于选择性粘贴“转置”，后者会在单元格中重新排列数据。",
+          "图表区是整个图表对象；绘图区是系列实际绘制的内部区域。以班级成绩为例：类别轴标签来自班级名称，语文、数学、英语分别是一组数据系列，图例通常显示系列名称；数值轴表示分数大小。图表标题说明整幅图，轴标题说明维度或单位，数据标签说明某个数据点，网格线辅助读刻度，彼此不能替代。",
+          "假设A2:D6首行为班级、语文、数学、英语，下面四行为四个班：先选A2:D6，再从“插入→图表”选择二维折线图或簇状柱形图。将A列作为类别、三科作为系列时，应有四个类别、三个系列；不要把A1总标题或合计行混进明细。插入后先读横轴和图例，再决定是否切换行/列。",
+          "选中图表，打开“图表工具→设计→选择数据”。在“图例项（系列）”中添加、删除或编辑系列，分别核对系列名称和系列值；在“水平（分类）轴标签”中编辑类别标签。每个系列的第一个值必须对应第一个类别，后续逐行对应；只改图例文字不会修正选错的数值区域。删除系列只改变图表，不是删除源单元格。",
+          "要跳过中间列，先选类别列，再按Ctrl选择同一批记录行的数值列；不要选成行数不同的两段。新增一列不等于图表必然自动包含它，应到“选择数据”检查范围或添加系列。原区域内改数值可更新图形；对整条记录排序会改变类别顺序，详见源数据联动卡。",
+          "“图表工具→设计→更改图表类型”改变表现形式，不把源表转置；“添加图表元素”分别设置标题、轴标题、图例及数据标签，标签位置随图型而异。选中图表边框可调整对象大小；“移动图表”可放入已有工作表作为对象，或放到新的图表工作表。移动图表不等于把它的源数据搬到新表。"
+        ],
+        "afterHash": "15045e25eb7dfe66f068e04137b4269f7ff3407b989846c8f7af669e62019e8b"
+      }
+    }
+  },
+  "references": {
+    "merged-10": {
+      "had": true,
+      "before": [
+        [
+          "Relative absolute mixed references",
+          "https://support.microsoft.com/zh-cn/Excel/switch-between-relative-absolute-and-mixed-references"
+        ],
+        [
+          "RANK.EQ function",
+          "https://support.microsoft.com/en-us/excel/functions/rank-eq-function"
+        ]
+      ],
+      "afterHash": "b5f916d947c08d21988238e070258798e6076bbe6db3089aae10b468f31b398f"
+    },
+    "y2020q47": {
+      "had": true,
+      "before": [
+        [
+          "Merge and unmerge",
+          "https://support.microsoft.com/en-us/excel/get-started/merge-and-unmerge-cells-in-excel"
+        ]
+      ],
+      "afterHash": "ac825f4bbfdb62d9e2db594a9641673fa3e3503876a57b7f024dbec74932cf90"
+    },
+    "y2024q67": {
+      "had": true,
+      "before": [
+        [
+          "PivotTable grouping",
+          "https://support.microsoft.com/en-us/excel/get-started/group-or-ungroup-data-in-a-pivottable"
+        ],
+        [
+          "Microsoft：透视表值区域、默认计数与同字段重复汇总",
+          "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+        ]
+      ],
+      "afterHash": "9a3954d22d969e5e3b8b7fecaba6bda6dbf8b8a24a8b211eeea0811958b12de9"
+    },
+    "syllabus-excel-whatif-table": {
+      "had": true,
+      "before": [
+        [
+          "Microsoft：用模拟运算表计算多个结果",
+          "https://support.microsoft.com/en-us/excel/calculate-multiple-results-by-using-a-data-table"
+        ]
+      ],
+      "afterHash": "f75133a4c81926305ec0d12406cf1f009449022421c359e6cd61aa2d29ae6fc7"
+    },
+    "y2021q47": {
+      "had": false,
+      "before": null,
+      "afterHash": "9b61a0dd312946321ba16cb5793a80379d75f8cab1a630c991fe716664ff5341"
+    }
+  },
+  "modelFragments": [
+    {
+      "before": "    office('Excel','数据',btn('模拟分析 → 单变量求解','open'),`${table(['G2 进价','H2 售价','I2 销量','J2 利润'],[[field('cost','进价',s.cost,'number',s.pane||s.candidate!==null?'disabled':''),field('price','售价',s.price,'number',s.pane||s.candidate!==null?'disabled':''),field('quantity','销量',s.quantity,'number',s.pane||s.candidate!==null?'disabled':''),money((s.price-s.cost)*s.quantity)]])}<code>J2 =(H2-G2)*I2</code>${s.pane?dialog('单变量求解',select('setCell','目标单元格',s.setCell,[['J2','J2（利润公式）'],['I2','I2（销量数值）']])+field('target','目标值',s.target,'number')+select('changeCell','可变单元格',s.changeCell,[['I2','I2（销量）'],['G2','G2（进价）'],['J2','J2（公式本身）']]),btn('确定','solve')+btn('取消','cancel')):''}${s.candidate!==null?dialog('单变量求解状态',`<p>找到输入：${money(s.candidate)}，公式目标：${money(s.target)}</p>`,btn('确定并保留结果','keep')+btn('取消并恢复','discard')):''}`)+output(s.message),",
+      "after": "    office('Excel','数据',btn('模拟分析 → 单变量求解','open'),`${table(['G2 进价','H2 售价','I2 销量','J2 利润'],[[field('cost','进价',s.cost,'number',s.pane||s.candidate!==null?'disabled':''),field('price','售价',s.price,'number',s.pane||s.candidate!==null?'disabled':''),field('quantity','销量',s.quantity,'number',s.pane||s.candidate!==null?'disabled':''),(['cost','price','quantity'].every(k=>String(s[k]).trim()&&Number.isFinite(Number(s[k])))?money((s.price-s.cost)*s.quantity):'待填写完整输入')]])}<code>J2 =(H2-G2)*I2</code>${s.pane?dialog('单变量求解',select('setCell','目标单元格',s.setCell,[['J2','J2（利润公式）'],['I2','I2（销量数值）']])+field('target','目标值',s.target,'number')+select('changeCell','可变单元格',s.changeCell,[['I2','I2（销量）'],['G2','G2（进价）'],['J2','J2（公式本身）']]),btn('确定','solve')+btn('取消','cancel')):''}${s.candidate!==null?dialog('单变量求解状态',`<p>找到输入：${money(s.candidate)}，公式目标：${money(s.target)}</p>`,btn('确定并保留结果','keep')+btn('取消并恢复','discard')):''}`)+output(s.message),"
+    },
+    {
+      "before": "    (s,a)=>{if(a==='open'){if(s.candidate!==null){s.message='请先保留或取消当前求解结果。';return;}s.pane=true;}if(a==='cancel')s.pane=false;if(a==='solve'){if(s.setCell!=='J2'||s.changeCell==='J2'){s.message='目标格必须含公式，可变格应是公式依赖的输入，不能设为公式本身。';return;}const divisor=s.changeCell==='I2'?s.price-s.cost:Number(s.quantity);if(divisor===0){if((s.price-s.cost)*s.quantity===Number(s.target)){s.message='当前公式已等于目标值，无需改变输入；满足条件的解不唯一。';s.pane=false;}else s.message='当前可变输入无法改变利润到指定目标，请检查价格差或销量。';return;}const result=s.changeCell==='I2'?Number(s.target)/divisor:Number(s.price)-Number(s.target)/divisor;if(!Number.isFinite(result)){s.message='请输入有限数值。';return;}s.previous=s.changeCell==='I2'?s.quantity:s.cost;s.candidate=result;s.pane=false;s.message=`求得${s.changeCell==='I2'?'销量':'进价'}，不是自动证明其符合现实限制。`;if(s.changeCell==='I2')s.quantity=result;else s.cost=result;}if(a==='keep'){s.candidate=null;s.message='已保留结果；如销量必须为整数，应按目标条件取整后代回检查。';}if(a==='discard'){if(s.changeCell==='I2')s.quantity=s.previous;else s.cost=s.previous;s.candidate=null;s.message='已恢复求解前的输入。';}});",
+      "after": "    (s,a)=>{if(a==='open'){if(s.candidate!==null){s.message='请先保留或取消当前求解结果。';return;}s.pane=true;}if(a==='cancel')s.pane=false;if(a==='solve'){if(['cost','price','quantity','target'].some(k=>!String(s[k]).trim()||!Number.isFinite(Number(s[k])))){s.message='请填写完整的有限数值；本演示不把空白当作0。';return;}if(s.setCell!=='J2'||s.changeCell==='J2'){s.message='目标格必须含公式，可变格应是公式依赖的输入，不能设为公式本身。';return;}const divisor=s.changeCell==='I2'?s.price-s.cost:Number(s.quantity);if(divisor===0){if((s.price-s.cost)*s.quantity===Number(s.target)){s.message='当前公式已等于目标值，无需改变输入；满足条件的解不唯一。';s.pane=false;}else s.message='当前可变输入无法改变利润到指定目标，请检查价格差或销量。';return;}const result=s.changeCell==='I2'?Number(s.target)/divisor:Number(s.price)-Number(s.target)/divisor;if(!Number.isFinite(result)){s.message='请输入有限数值。';return;}s.previous=s.changeCell==='I2'?s.quantity:s.cost;s.candidate=result;s.pane=false;s.message=`求得${s.changeCell==='I2'?'销量':'进价'}，不是自动证明其符合现实限制。`;if(s.changeCell==='I2')s.quantity=result;else s.cost=result;}if(a==='keep'){s.candidate=null;s.message='已保留结果；如销量必须为整数，应按目标条件取整后代回检查。';}if(a==='discard'){if(s.changeCell==='I2')s.quantity=s.previous;else s.cost=s.previous;s.candidate=null;s.message='已恢复求解前的输入。';}});"
+    },
+    {
+      "before": "        table(['班级'],u.filtered?uniqueRows(uniqueSource,[0]):uniqueSource)+(u.copy?'<h4>复制出的唯一列表</h4>'+table(['班级'],u.copy):''))+output(u.message)+coach('本例只选择班级一列，因此按班级判重；选择多列时按完整列组合判断。清除筛选恢复隐藏行，已复制的列表仍保留。');",
+      "after": "        table(['班级'],u.filtered?uniqueRows(uniqueSource,[0]):uniqueSource)+(u.copy?'<h4>复制出的唯一列表</h4>'+table(['班级'],u.copy):''))+output(u.message)+coach('本例只选择并输出班级一列，因此按班级判重。清除筛选恢复隐藏行，已复制的列表仍保留。');"
+    }
+  ],
+  "protectedFiles": {
+    "content/chapter1.json": "0e7a8a030418d7a93e9ef9ec61737c5ce28a7b8e2935f08326985965ddeb15c1",
+    "content/chapter10.json": "da810b042b996d16078f2235b59857d301fcd842f77c1a63c935f835eb70367a",
+    "content/chapter11.json": "7562fa965a8f388829d6ffc048b631919f90489c9db74808f623ef36b2376da9",
+    "content/chapter2.json": "359cbbe55a2ebdb951a80ac5f4c5d4a36acbce8a1e6a5060dc083e8251ecf1ad",
+    "content/chapter3.json": "8cff793a7f4996d663ab32f614d0196e2a63220af4e2ff3fb2ab855f0c428cc3",
+    "content/chapter4.json": "3078b089239b04c95298a3d240131b7db305b37d0bea8373f4b3572d4e384925",
+    "content/chapter5.json": "29418c16c5f3f55efedf6f10ac79364ad8f16f63fd846bf38a88f437885a5fa7",
+    "content/chapter6.json": "ca7895dc8b9f5be918239757b7cdf6b5962c6739c0785ba8539fc49d38f7de35",
+    "content/chapter7.json": "0508bdcab16472bf3302e1b3d562c24a20a0f38449870d9c5aa42c8a6f89c8da",
+    "content/chapter8.json": "2f0ba759e0a056c2b2c24cd0c900cbcc2cd4dff41251945df5edb03cd18ee4b1",
+    "content/chapter9.json": "e7038764a41390c682af1f4f1d02d2550a0218b4fc46ec45274d4d549b9c5a91",
+    "content/chapters.json": "9923097b205ebaf691838d9033699893263133769987389a408fbbed392f3c4c",
+    "content/comparisons.json": "d574832b570361fa633fea1eca64b0f7e57310c455a81fb1ff1bb227cf95eec6",
+    "content/legacy-demos.json": "6ec907067d8abd1b8a7ac763441eb4518f27ca43c7f862cb993d38bb9c1c5b36",
+    "content/references.json": "2558a899a9338f28c8da722a877aa6eeeea448167ee411ff020400e44e097b22",
+    "content/syllabus-audit.json": "0f946ea2fb6c35b928494c432163107ae46a6de07e25cc6e207ef2dd2cc4b631",
+    "note-labs-runtime.js": "c6a4ba5857bb747d4c8b180624ad07252341a926dc51947a4c0e63496434a71e",
+    "note-labs.css": "8d282af8dd7ce763f4d9e6a7b224fedec4c134cfbf4fc88c5fe69915692cf0ed",
+    "notes-2020.css": "d3457f81ccf3273526b933df2a3bb9c13a68428f2176cde8364511d9d9e8d214",
+    "notes-app.js": "5cab63578aad2ef22617260da97b606ed4445d43388dc871a23dfb39729c660c",
+    "notes-chapter-search.js": "0956d7ac1207c58e05dd6d3a4a32a72e58442f6637a4c9fa6bee20bacc873444",
+    "notes-choices.css": "d000ce9b35910abb4cb896da1e3f3bbc68fc63a25bedfc22d068d3dfc597e2b0",
+    "notes-choices.js": "a996debd6424dae1fa7b1b94d896caad798ce801adcbbb7dc2d95a65d23ec69e",
+    "notes-core.css": "e5fd521b339a12911cf3c58a26839e02c7bda5128a442fa38cccfb2926f23941",
+    "notes-demo-view.css": "81b48801ab045712dea5070c539386fd4638409acb63f18a7b519ff3a1c02437",
+    "notes-demo-view.js": "7dbb0a8a4732969306ad04c16861d27489b3564bb8902bf4f1f2471dec77f059",
+    "notes-directory.js": "8fb23d92e0d2355f09bdbdffa06d90723a6b53ff6d39719781d3eac3c3c73a14",
+    "notes-extended.css": "a05a0943569ec2fb563c237cf9a2f920ac86a85fd0b301e9b6f4df68f18cf68a",
+    "notes-home.js": "894059aedc7912107cec88d5b2f2aa66028fab4f974a982664c914e058e66f4b",
+    "notes-learning.css": "840c813e1d34478e289044e4ebaae6108724355f1a5b1a1632d8b8c9c6c39cf1",
+    "notes-presentation.js": "57bd7f2f016dccd20042a24c4a8add18a3ca34407db25ec99051327cef1a798d",
+    "notes-search.js": "40b4ca2e8a557164b563312751cd7e5edd3c9efc83396974dceed783ef28fdfb",
+    "notes-study.css": "152c019b8a7b73220273e92e758956c75aef92577195e33586d6ad53cb4cb496",
+    "package-lock.json": "20f64df9e169f4955bf247d4573844587ea88d4f9c5a3b5713ede6c7d99db372",
+    "package.json": "621a1c66e5342198480b9678f8b88b63928896ad697c53d38a46e33dd103bd85",
+    "scripts/build.cjs": "970f5548bf0812ce23816fe94f261b927882f65f2c7179c6e68b57040da8ac82",
+    "scripts/discovery.cjs": "448fe2d8a664ef3336923002d672849a4d5ce7c6d43f3495489cd172e763a40d",
+    "simulations.css": "26b19b9c77c8b9b8698e9b7f73c892111da6e5b15e2da2a9639dd07253c8f35c",
+    "simulations.js": "baa8a1e25deb209b16f8ef12b30ff64dfb0ff6be9901e16f228b04d2f8ab89d1",
+    "site.config.json": "60237550f7376af17b9064b656c13e1c1998d10ac313c30500797f6f89243bc3",
+    "src/labs/chapter1/arithmetic.js": "f3e0c75ae57755a387e833f7a6a56270219c72c1055c199052364e2ed52e45f8",
+    "src/labs/chapter1/foundations.js": "21d91badbccd10521beaee342a2984d268d52c4c0a92e34994d5d997f2c65cdc",
+    "src/labs/chapter10/database.js": "abaaf59d96f69f5f6fdf385bbc3f34bfa2c7ab9cfaffd5644e2b706c7bc92bce",
+    "src/labs/chapter10/update.js": "19245f1ef696da0df13d0cc7d217568e71d78aac533bdeb15f45fd6996e21dff",
+    "src/labs/chapter11/algorithms.js": "6d9ea300a2f1177b397458bf689ef8022f658bba75ffee04a364e96737cd4412",
+    "src/labs/chapter11/practice.js": "8df58b7d7a5188f7592e0cf467f8ac7394ddb2931f63975ce31f2002b1bf2a91",
+    "src/labs/chapter2/file-management.js": "a759e6d7fe9cb38c494a4e1c03a2d07ab100e4912a78df377697f2cff64a3ae5",
+    "src/labs/chapter2/maintenance.js": "45bf7eab1d916e2cf8ea67e6b3110c9777d6978c56b79972f260b57758c2fcd1",
+    "src/labs/chapter2/settings.js": "62765911aecb53a9189fac27bdb004391d51ea49a6a506037618a52473f0fcb1",
+    "src/labs/chapter2/windows.js": "1361697f292333d74193388266bd0ab4a5ab6ce5820de74c0e94327da4a6c48e",
+    "src/labs/chapter3/columns.js": "a4bbf74188d84c21d1084c306daca8a8dcb9574735de81a55baa262e1f109da1",
+    "src/labs/chapter3/paragraph-spacing.js": "a622ca25377f70bf62e13e918f95fca49722d9e60bb70782f99086267e20f180",
+    "src/labs/chapter3/printing.js": "0f65f78b1808e4dcbd0b54c2f7fd47971d3ff9988ebd3f430b6309a48ba1d427",
+    "src/labs/chapter3/text-editing.js": "8091850d53aa2693c65f928db9e0fdaa932c235e70ae06d05dc584ff76f90547",
+    "src/labs/chapter3/word.js": "075ef5130c4ceecf26c75171acec3829a20803778cf020e16092836c2abed778",
+    "src/labs/chapter4/analysis.js": "546b40aedc2767a99d33d44748be0bc48eb5a3f689fb6f4f1125c00b960066bc",
+    "src/labs/chapter4/excel.js": "bcc1a736dd03ba5fa54a5f01b8958ee31e66e40944ccf1d37f9cf9567851062d",
+    "src/labs/chapter4/syllabus.js": "9276947875d77a5adb453a76026507ad7599d0db41f66359cd376e61c1261d57",
+    "src/labs/chapter4/workbook.js": "1ead5ef14df9c3e406558bd390f9042a387dac96bdb05af2fffbc2c6326c895f",
+    "src/labs/chapter5/editing.js": "564a9b26c46253f0b92887496cac7edb1a194c40d8916b5fa3f8290d9fca96b0",
+    "src/labs/chapter5/output.js": "bf689a0586b527ec069c389dd277d0a411627c0a5117b8de8d513416c8dd8cec",
+    "src/labs/chapter5/presentation.js": "70364482a9cb7f9be9f9618cc5263556fc9aceb2d3788416dbb2f12029e0e027",
+    "src/labs/chapter6/network.js": "b0b75ba543f1c74737b294046878bc34d16ed140c8ba3580a9bade2148dc2a4e",
+    "src/labs/chapter6/printing.js": "645ed3ab7d5cc1c68cd6e8d6cddafb86a7b1d683bd3d86183f056a52dd2102ca",
+    "src/labs/chapter6/topology.js": "875e3d8fe65e03305a403e6fb1e5bc0f4c163b844c4b5831521b001ed4a16b9a",
+    "src/labs/chapter7/image-tools.js": "a17540eb9ac93aed0862efbb7938e08977c4aec240fc95d90dd297b7d7c18fa6",
+    "src/labs/chapter7/media.js": "806e6bb8292a2bd68e3919f53cdf7f93aa5ebd22c9934c7ecaf6a24f394adc1d",
+    "src/labs/chapter7/playback.js": "a0176c615afab7bed2ff132f7c571a016bc6dda4ecb758e90f120c2d46287da6",
+    "src/labs/chapter8/security.js": "264f57a59007e7fc601b6e71a34befff8d6458a1f3ede5e45418effb0977aec9",
+    "src/labs/chapter8/windows-security.js": "4e8ca5912f2cd2da2051d59ff6dc9557b1d6c1e8edcf5b1cea70d99efe3fcb9d",
+    "src/labs/chapter9/chain.js": "9b66be45ac640295cff318956830d6929ae9ea4acca80a1863592c341f26c6f3",
+    "src/labs/chapter9/frontier.js": "ae1d5ec417aaa6fdb13b317b9be201858ad168fd4d656d951a5688acb22f9cb6",
+    "src/labs/manifest.json": "7df77f8447cbbfc135d27a172b3c7e274139f8eb197b34e42b44aeb9c6682207",
+    "src/labs/shared/math.js": "95c609b399be3f807ab685272fea197e01b314b6440107add2b53167a4042718",
+    "src/labs/shared/syllabus.js": "096c1a77bea9fb9ba05b45c6fa7debb7da025391a29df6ef3de4d379e7389131",
+    "templates/chapter.html": "df7ad90261ea1c00c30c2832a9c6651c03a8f047fa3d909fdabb8fa5b92ca1cb",
+    "templates/index.html": "d6fb3f7e54c6587c58ac2a325924cdfa014b7fb29422fe32737c058152937896"
+  },
+  "search": {
+    "y2021q47": {
+      "before": {
+        "id": "y2021q47",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "导入CSV时明确分隔符和列类型，保住长编号",
+        "aliases": [],
+        "fields": [
+          {
+            "anchor": "y2021q47--conclusion",
+            "title": "核心结论",
+            "text": "CSV是文本数据交换格式；通过文本导入可控制分隔符、编码和列的数据类型。"
+          },
+          {
+            "anchor": "y2021q47--point-0",
+            "title": "选择导入入口、分隔符与预览",
+            "aliases": [
+              "选择导入入口、分隔符与预览"
+            ],
+            "text": "Excel 2016可从“数据→获取外部数据→自文本”启动文本导入向导，部分更新版本也提供“从文本/CSV”。"
+          },
+          {
+            "anchor": "y2021q47--point-1",
+            "title": "选择导入入口、分隔符与预览",
+            "aliases": [
+              "选择导入入口、分隔符与预览"
+            ],
+            "text": "分隔符应与文件实际结构一致；选择逗号后先检查预览是否正确分列。"
+          },
+          {
+            "anchor": "y2021q47--point-2",
+            "title": "在导入前保护编号精度",
+            "aliases": [
+              "在导入前保护编号精度"
+            ],
+            "text": "身份证号、学号和有前导0的编号应把对应列指定为文本，再完成导入。"
+          },
+          {
+            "anchor": "y2021q47--point-3",
+            "title": "在导入前保护编号精度",
+            "aliases": [
+              "在导入前保护编号精度"
+            ],
+            "text": "Excel数值有效精度为15位；把已经失真的长数字事后改成文本不能恢复原数字。"
+          },
+          {
+            "anchor": "y2021q47--point-4",
+            "title": "CSV能保存和不能保存的内容",
+            "aliases": [
+              "CSV能保存和不能保存的内容"
+            ],
+            "text": "CSV不保存多工作表、公式逻辑、颜色或合并格式；双击打开时可能采用默认推断。"
+          },
+          {
+            "anchor": "y2021q47--boundary",
+            "title": "易错边界",
+            "text": "不要用插入对象代替数据导入；不要把逗号、引号包围字段与简单手工分割混为一谈。"
+          },
+          {
+            "anchor": "y2021q47--sources",
+            "title": "来源与核验记录",
+            "text": "围绕CSV导入的识别、应用与易错边界整理。 2021 第47题 "
+          },
+          {
+            "anchor": "y2021q47--demo",
+            "title": "导入向导：先分列，再把长编号设为文本",
+            "text": "原样显示CSV，再逐页检查分隔符与列类型。"
+          }
+        ]
+      },
+      "afterHash": "414eb411b333f4986864825b2d2d63b2ebf5529aa0222d00d08b4b35a6c80254"
+    },
+    "merged-10": {
+      "before": {
+        "id": "merged-10",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "公式结构、运算顺序与相对/绝对/混合引用",
+        "aliases": [],
+        "fields": [
+          {
+            "anchor": "merged-10--conclusion",
+            "title": "核心结论",
+            "text": "复制或填充公式时，没有$的维度随位置偏移；$写在列字母前锁列，写在行号前锁行。"
+          },
+          {
+            "anchor": "merged-10--point-0",
+            "title": "按复制方向确定锁行、锁列",
+            "aliases": [
+              "按复制方向确定锁行、锁列"
+            ],
+            "text": "先问：向右复制时要不要换列？向下复制时要不要换行？只锁不应改变的方向。"
+          },
+          {
+            "anchor": "merged-10--point-1",
+            "title": "按复制方向确定锁行、锁列",
+            "aliases": [
+              "按复制方向确定锁行、锁列"
+            ],
+            "text": "例如税率在F1，金额在B2：=B2*$F$1向下填充时金额变为B3，税率仍取F1。"
+          },
+          {
+            "anchor": "merged-10--point-2",
+            "title": "按复制方向确定锁行、锁列",
+            "aliases": [
+              "按复制方向确定锁行、锁列"
+            ],
+            "text": "区域两端分别应用引用规则：B2:B7向下一行变成B3:B8，$B$2:$B$7保持不变。"
+          },
+          {
+            "anchor": "merged-10--point-3",
+            "title": "按复制方向确定锁行、锁列",
+            "aliases": [
+              "按复制方向确定锁行、锁列"
+            ],
+            "text": "编辑公式并选中某个引用时，按F4可切换相对、绝对和两种混合引用。"
+          },
+          {
+            "anchor": "merged-10--point-4",
+            "title": "固定排名范围并理解并列名次",
+            "aliases": [
+              "固定排名范围并理解并列名次"
+            ],
+            "text": "排名示例=RANK.EQ(B2,$B$2:$B$7,0)：B2逐行变化，比较范围保持完整。order为0或省略时降序，非0时升序；90、90、80的降序名次为1、1、3。"
+          },
+          {
+            "anchor": "merged-10--point-5",
+            "title": "从任务到公式",
+            "aliases": [
+              "从任务到公式",
+              "先写出可计算的公式"
+            ],
+            "text": "先写清要算什么、结果放哪里。例：B4为数量12，C4为单价25，D4求金额。选D4，输入 =B4*C4，按Enter得到数值300；改B4为13，自动计算时变为325。公式以=开头，可含常量、引用、运算符与函数；不要把结果再输入到它依赖的源格。"
+          },
+          {
+            "anchor": "merged-10--point-6",
+            "title": "公式输入、修改与参数",
+            "aliases": [
+              "公式输入、修改与参数",
+              "先写出可计算的公式"
+            ],
+            "text": "选结果格后可直接输入公式，或用编辑栏旁fx/“公式→插入函数”选择函数、逐项填参数；参数框里填实际引用或值，不输入说明中的方括号。F2或编辑栏进入修改，Enter确认，Esc取消本次编辑。本文公式使用英文半角括号、逗号、引号；地区列表分隔符不同时按当地Excel设置调整。输入与显示的完整区别见关联卡。"
+          },
+          {
+            "anchor": "merged-10--point-7",
+            "title": "四类运算符与结果类型",
+            "aliases": [
+              "四类运算符与结果类型",
+              "先写出可计算的公式"
+            ],
+            "text": "算术 + - * / ^ % 产生数值；比较 = > = 通常产生TRUE/FALSE；&连接产生文本。例如 =2+3 为数值5，=2<3 为逻辑TRUE，=2&3 为文本\"23\"，不能把&当加号。引用运算符冒号表示连续区域，逗号表示联合，空格表示交集；如 =SUM(B2:C4 B3:D3) 只求交集B3:C3。函数参数之间的逗号还承担参数分隔作用。"
+          },
+          {
+            "anchor": "merged-10--point-8",
+            "title": "Excel优先级不能照搬数学负号",
+            "aliases": [
+              "Excel优先级不能照搬数学负号",
+              "先写出可计算的公式"
+            ],
+            "text": "括号先明确子表达式。常用优先级由高到低为：引用运算（:、空格、逗号）→负号取反→%→^→*和/→+和-→&→比较；同级从左向右。负号取反与二元减法不同：=-2^2 先取负数-2再平方，得到4；=0-2^2 先平方再减，得到-4。这里不引入新版动态数组的@与#运算符。"
+          },
+          {
+            "anchor": "merged-10--point-9",
+            "title": "逐步核算百分号、乘方和连接",
+            "aliases": [
+              "逐步核算百分号、乘方和连接",
+              "先写出可计算的公式"
+            ],
+            "text": "=2^3^2 按同级从左向右，先8再平方，得到64；=2^(3^2) 得512。=200*10% 先把10%解释为0.1，再乘200得20。=1+2&\"月\" 先算3，再连接为文本\"3月\"。拿不准时写括号，如 =(1+2)&\"月\"，不要依赖读者猜测。"
+          },
+          {
+            "anchor": "merged-10--point-10",
+            "title": "公式文本、缓存结果与重算",
+            "aliases": [
+              "公式文本、缓存结果与重算",
+              "先写出可计算的公式"
+            ],
+            "text": "编辑栏看公式，普通单元格通常显示结果；“公式→显示公式”只是切换显示。选“公式→计算选项→自动”时，相关输入变化会重算；手动模式可用“开始计算/F9”重新计算。文本格式或英文单引号使公式成为文本时，F9不会把它变成公式，应先改常规再重新确认。TODAY也依赖重新计算，并非网页时钟。"
+          },
+          {
+            "anchor": "merged-10--point-11",
+            "title": "先诊断错误再修改公式",
+            "aliases": [
+              "先诊断错误再修改公式",
+              "先写出可计算的公式"
+            ],
+            "text": "数值、文本、逻辑值和错误值有不同用途。#DIV/0!先查除数或平均值分母；#VALUE!先查参数类型；#REF!查无效地址或返回列越界；#N/A查找键未匹配；#NAME?查函数名、名称或文本引号。不能把错误直接替成0冒充正确结果。先核源数据，再拆开嵌套的每一层，最后核复制后的地址。网页提示“演示未支持”只说明模型范围，不能据此断言Excel公式错误。"
+          },
+          {
+            "anchor": "merged-10--point-12",
+            "title": "完整跨行跨列复制",
+            "aliases": [
+              "完整跨行跨列复制",
+              "按目标位置推导，再反查"
+            ],
+            "text": "D4中的 =B4*$F$1+SUM(C$2:D3) 复制到F7：先用公式位置算位移，列F-D=+2，行7-4=+3；再逐个处理引用。B4→D7，$F$1不变，C$2→E$2，D3→F6，所以新公式为 =D7*$F$1+SUM(E$2:F6)。区域两端各自调整，不能把整个区域当作一个锁定对象。原区域到第3行结束，避开D4这个公式结果格。"
+          },
+          {
+            "anchor": "merged-10--point-13",
+            "title": "用同一位移反查",
+            "aliases": [
+              "用同一位移反查",
+              "按目标位置推导，再反查"
+            ],
+            "text": "同一练习只向右复制D4→F4时，得到 =D4*$F$1+SUM(E$2:F3)；只向下D4→D7时，得到 =B7*$F$1+SUM(C$2:D6)。反查F7的新引用D7：减去2列、3行回到B4；固定维度不逆移。若结果超出A1:XFD1048576，应检查#REF!，不能把列号绕回或把行号截成1。"
+          },
+          {
+            "anchor": "merged-10--point-14",
+            "title": "固定税率与固定比较区域",
+            "aliases": [
+              "固定税率与固定比较区域",
+              "按目标位置推导，再反查"
+            ],
+            "text": "实际计算例：B2、B3为100和200，F1为5%税率，在C2输入 =B2*$F$1 得5，向下复制C3得10。改F1为6%会得6、12；$不是冻结源值。排名则固定完整比较区域，RANK.EQ(待排名数,比较区域,[顺序])与旧RANK口径衔接；只向下复制时锁行已足够，同时向右时还要考虑锁列。"
+          },
+          {
+            "anchor": "merged-10--point-15",
+            "title": "F4只切换当前正在编辑的引用",
+            "aliases": [
+              "F4只切换当前正在编辑的引用",
+              "按复制方向确定锁行、锁列"
+            ],
+            "text": "在公式编辑状态中选中B2这段引用，再反复按F4，可在B2、$B$2、B$2、$B2之间切换；确认前检查美元符号究竟在谁前面。没有进入公式引用编辑时，不能把F4当作全表锁定命令。"
+          },
+          {
+            "anchor": "merged-10--point-16",
+            "title": "复制公式与剪切移动公式",
+            "aliases": [
+              "复制公式与剪切移动公式",
+              "复制以外的引用边界"
+            ],
+            "text": "本段限定同一张工作表，目标为空、只移动公式格而不移动它的源数据：D2含 =B2*C2，复制到D3会成为 =B3*C3；剪切D2粘到D3仍引用B2、C2。它与把公式文本复制到编辑栏又不同。跨表移动、移动整个包含源数据的块应重新核实际引用，不机械套用这个最小例子。"
+          },
+          {
+            "anchor": "merged-10--point-17",
+            "title": "移动源数据、插入与删除",
+            "aliases": [
+              "移动源数据、插入与删除",
+              "复制以外的引用边界"
+            ],
+            "text": "若公式引用B2，剪切B2到另一空格，相关引用可能跟踪源格的新位置，连$B$2也不是“永远不变”。插入相关行列通常会调整地址；直接删除被引用格可能产生#REF!。SUM(B2:B5)与逐项B2+B3+B4+B5遇到结构删除也不能等同。这里仅提示复制以外的边界，复杂结构编辑留待对应专项。"
+          },
+          {
+            "anchor": "merged-10--boundary",
+            "title": "易错边界",
+            "text": "这里讨论复制和填充公式；剪切移动、插入或删除行列有自己的引用调整规则，不能仅凭$推断全部情况。"
+          },
+          {
+            "anchor": "merged-10--comparison",
+            "title": "知识点对照",
+            "text": " 原引用 向右复制一列 向下复制一行 B2 C2 B3 $B$2 $B$2 $B$2 $B2 $B2 $B3 B$2 C$2 B$2"
+          },
+          {
+            "anchor": "merged-10--sources",
+            "title": "来源与核验记录",
+            "text": "四道题从排名公式和纵横填充考查引用地址如何随复制变化。 2020 第50题 2020 第51题 2026 第59题 2026 第60题 Relative absolute mixed references RANK.EQ function"
+          },
+          {
+            "anchor": "merged-10--demo",
+            "title": "复制公式，查看地址与排名怎样变化",
+            "text": "在复制方向和锁定方式之间切换；相同分数也参与实际排名。"
+          }
+        ]
+      },
+      "afterHash": "4adf7df8cccf70b1ead647564d57340a082ff82356fbb14dd04fec489f26e124"
+    },
+    "y2021q51": {
+      "before": {
+        "id": "y2021q51",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "基础统计与条件统计：SUM、AVERAGE、COUNT及条件参数",
+        "aliases": [],
+        "fields": [
+          {
+            "anchor": "y2021q51--conclusion",
+            "title": "核心结论",
+            "text": "先确定要数记录还是求平均，再确定条件是一项还是多项；多条件COUNTIFS要求同一条记录同时符合全部条件。"
+          },
+          {
+            "anchor": "y2021q51--point-0",
+            "title": "按题意选择条件函数",
+            "aliases": [
+              "按题意选择条件函数"
+            ],
+            "text": "假设B2:B20为部门、C2:C20为性别、D2:D20为年龄，F2是汇总表部门名。"
+          },
+          {
+            "anchor": "y2021q51--point-1",
+            "title": "按题意选择条件函数",
+            "aliases": [
+              "按题意选择条件函数"
+            ],
+            "text": "部门人数：=COUNTIF($B$2:$B$20,F2)。部门女职工人数：=COUNTIFS($B$2:$B$20,F2,$C$2:$C$20,\"女\")。"
+          },
+          {
+            "anchor": "y2021q51--point-2",
+            "title": "按题意选择条件函数",
+            "aliases": [
+              "按题意选择条件函数"
+            ],
+            "text": "部门平均年龄：=AVERAGEIF($B$2:$B$20,F2,$D$2:$D$20)。年龄中的文本和空单元格不作为数值年龄参与平均。"
+          },
+          {
+            "anchor": "y2021q51--point-3",
+            "title": "固定同行区域并核对有效分母",
+            "aliases": [
+              "固定同行区域并核对有效分母"
+            ],
+            "text": "向下填充时，F2变F3，三个源区域仍固定；各区域的相同行必须代表同一个人。"
+          },
+          {
+            "anchor": "y2021q51--point-4",
+            "title": "固定同行区域并核对有效分母",
+            "aliases": [
+              "固定同行区域并核对有效分母"
+            ],
+            "text": "没有符合条件的数值可求平均时返回#DIV/0!；平均年龄的分母是有效数值年龄个数，未必等于部门总人数。"
+          },
+          {
+            "anchor": "y2021q51--point-5",
+            "title": "固定同行区域并核对有效分母",
+            "aliases": [
+              "固定同行区域并核对有效分母"
+            ],
+            "text": "用成绩说明分母：同组记录为数值80、数值0、空白、文本“缺考”时，条件平均为(80+0)/2=40；若把0也清为空白，就只剩80参与平均。"
+          },
+          {
+            "anchor": "y2021q51--point-6",
+            "title": "空字符串与直接参数的边界",
+            "aliases": [
+              "空字符串与直接参数的边界"
+            ],
+            "text": "COUNTA还会计入公式返回的空字符串和错误值；所以“数已填写姓名”成立的前提是姓名列确实只含姓名或真正空单元格，不能只按屏幕上看起来有几个名字判断。"
+          },
+          {
+            "anchor": "y2021q51--point-7",
+            "title": "SUM、AVERAGE、MAX与MIN的选择",
+            "aliases": [
+              "SUM、AVERAGE、MAX与MIN的选择",
+              "基础统计先确定参与计算的值"
+            ],
+            "text": "总量用SUM，算术平均用AVERAGE，最大/最小用MAX/MIN，形式都是 函数(数值1,[数值2],...)，数值参数可由区域提供；不需要把区域拆成每格。B2:B5为80、60、0、空白时，=SUM(B2:B5) 得140，=AVERAGE(B2:B5) 得140/3，MAX得80，MIN得0。平均分母数有效数值，不是固定除以四行。"
+          },
+          {
+            "anchor": "y2021q51--point-8",
+            "title": "COUNT与COUNTA不能互换",
+            "aliases": [
+              "COUNT与COUNTA不能互换",
+              "基础统计先确定参与计算的值"
+            ],
+            "text": "=COUNT(区域)数数值单元格，包含数值0及作为数值存储的日期/时间；=COUNTA(区域)数非空单元格，文本数字、逻辑值、错误值和公式返回的空字符串也计数，真正空格不计数。两者都可继续追加参数，不把可选参数的方括号写进公式。数成绩参加计算的人数用COUNT，比直接按总行数更可靠。"
+          },
+          {
+            "anchor": "y2021q51--point-9",
+            "title": "引用传入与直接参数不是同一规则",
+            "aliases": [
+              "引用传入与直接参数不是同一规则",
+              "空字符串与直接参数的边界"
+            ],
+            "text": "A1存文本型数字\"2\"、A2存TRUE时，=COUNT(A1:A2) 得0；=COUNT(\"2\",TRUE) 得2。MAX/MIN也会接受直接写入参数的逻辑值与可转换数字文本，但在引用区域中忽略它们。不能由一个函数推断所有函数都这样转换。微软标注适用Excel 2016的AVERAGE支持页写明：直接参数列表中的逻辑值、文本形式数字不计入；引用中的文本、逻辑值、空白忽略，数值0计入。另一个微软Learn页面描述VBA的WorksheetFunction.Average方法，却写直接参数计入。两个页面的对象与措辞差异保留，不用COUNT或网页模型替AVERAGE裁决；本演示仅计算区域参数。微软Excel 2016适用文档已核，原生Excel2016未实测。"
+          },
+          {
+            "anchor": "y2021q51--point-10",
+            "title": "空白、空字符串、0与错误",
+            "aliases": [
+              "空白、空字符串、0与错误",
+              "基础统计先确定参与计算的值"
+            ],
+            "text": "区域A1:A6依次为数值10、数值0、文本\"20\"、TRUE、真正空白、公式 =\"\"：SUM得10，COUNT得2，COUNTA得5，AVERAGE得5，MAX得10，MIN得0。若把空白格改成#N/A，SUM/AVERAGE/MAX/MIN会传播错误，COUNT仍只数两格数值，COUNTA变6；不能把错误值当0。区域无任何数值时，SUM/MAX/MIN得0，AVERAGE为#DIV/0!。"
+          },
+          {
+            "anchor": "y2021q51--point-11",
+            "title": "单条件、两条件与平均的完整链",
+            "aliases": [
+              "单条件、两条件与平均的完整链",
+              "固定同行区域并核对有效分母"
+            ],
+            "text": "A2:A5为甲、甲、乙、甲，B2:B5为60、59、80、0。先明确任务：甲组人数 =COUNTIF(A2:A5,\"甲\") 得3；甲组且成绩至少60 =COUNTIFS(A2:A5,\"甲\",B2:B5,\">=60\") 得1；甲组平均 =AVERAGEIF(A2:A5,\"甲\",B2:B5) 得119/3。改阈值为59时合格人数2；改0为空白，平均变119/2，组人数仍3。"
+          },
+          {
+            "anchor": "y2021q51--point-12",
+            "title": "条件参数的顺序与省略",
+            "aliases": [
+              "条件参数的顺序与省略",
+              "按题意选择条件函数"
+            ],
+            "text": "COUNTIF(条件区域,条件)没有省略条件的写法；COUNTIFS(区域1,条件1,区域2,条件2,...)的各组为“并且”。AVERAGEIF(条件区域,条件,[平均区域])省略平均区域时就在条件区域内取平均，例如 =AVERAGEIF(B2:B5,\">=60\") 得70。平均区域与条件区域应同行同尺寸；没找到可平均的数值为#DIV/0!，不是0。"
+          },
+          {
+            "anchor": "y2021q51--boundary",
+            "title": "易错边界",
+            "text": "COUNTIFS的条件区域必须同尺寸。AVERAGEIF应按同尺寸、同行对齐编写，不能把区域错位导致的结果当成数据本身的差异。"
+          },
+          {
+            "anchor": "y2021q51--comparison",
+            "title": "知识点对照",
+            "text": " 函数 处理对象 本例用途 COUNT 范围中的数值 数有效数值年龄 COUNTA 非空单元格 数已填写姓名，含文本 COUNTIF 满足一个条件的单元格 数指定部门人数 COUNTIFS 同时满足多条件的记录 数指定部门女职工 AVERAGEIF 命中条件的数值 求指定部门平均年龄"
+          },
+          {
+            "anchor": "y2021q51--sources",
+            "title": "来源与核验记录",
+            "text": "围绕条件计数与平均的识别、应用与易错边界整理。 2021 第51题 Microsoft：AVERAGEIF的条件与平均区域 Microsoft：平均值忽略空白但计入数值0 Microsoft：COUNTA计入空字符串与错误值"
+          },
+          {
+            "anchor": "y2021q51--demo",
+            "title": "让同一张名单回答三个统计问题",
+            "text": "改部门、年龄和条件，命中的行与计数、平均值一起变化。"
+          }
+        ]
+      },
+      "afterHash": "cba3457a5ca591e2e2fba827ced472229092bd55ee17b1a99698e4f7b5256961"
+    },
+    "y2020q47": {
+      "before": {
+        "id": "y2020q47",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "跨列居中与合并后居中",
+        "aliases": [
+          "普通单元格格式",
+          "行高列宽"
+        ],
+        "fields": [
+          {
+            "anchor": "y2020q47--conclusion",
+            "title": "核心结论",
+            "text": "设置“跨列居中”时应选中A1:G1区域，而不是只选A1。"
+          },
+          {
+            "anchor": "y2020q47--point-0",
+            "title": "跨列居中与合并的对象区别",
+            "aliases": [
+              "跨列居中与合并的对象区别"
+            ],
+            "text": "选中A1:G1，打开“设置单元格格式→对齐→水平对齐→跨列居中”；同一行的标题通常放在最左单元格，其他格留空。"
+          },
+          {
+            "anchor": "y2020q47--point-1",
+            "title": "跨列居中与合并的对象区别",
+            "aliases": [
+              "跨列居中与合并的对象区别"
+            ],
+            "text": "跨列居中保留各单元格及地址，只让标题在选定范围中居中显示。"
+          },
+          {
+            "anchor": "y2020q47--point-2",
+            "title": "跨列居中与合并的对象区别",
+            "aliases": [
+              "跨列居中与合并的对象区别"
+            ],
+            "text": "合并后居中会把选区合成一个单元格；有多格内容时，合并可能丢弃非左上角内容，需先核对。"
+          },
+          {
+            "anchor": "y2020q47--point-3",
+            "title": "跨列居中与合并的对象区别",
+            "aliases": [
+              "跨列居中与合并的对象区别"
+            ],
+            "text": "合并区域可能妨碍排序、筛选和区域操作；只是要制作横跨多列的标题时，可优先考虑跨列居中。"
+          },
+          {
+            "anchor": "y2020q47--point-4",
+            "title": "设置单元格格式的完整入口",
+            "aliases": [
+              "设置单元格格式的完整入口",
+              "普通格式：先选对象，再核对显示"
+            ],
+            "text": "选中要处理的单元格区域，按Ctrl+1打开“设置单元格格式”。在数字、对齐、字体、边框、填充等选项中设置并确认；操作前后核对选区，避免只改了活动单元格。单元格样式是预设格式组合，适合统一外观。"
+          },
+          {
+            "anchor": "y2020q47--point-5",
+            "title": "小数位与行高列宽作用不同",
+            "aliases": [
+              "小数位与行高列宽作用不同",
+              "普通格式：先选对象，再核对显示"
+            ],
+            "text": "例如原数值82.36设置为1位小数后显示82.4，编辑栏仍可查看82.36，后续计算使用原数值。选行或列后，可从“开始→格式”设置行高、列宽或自动调整；这改变显示空间，不把内容变成另一种数据类型。"
+          },
+          {
+            "anchor": "y2020q47--point-6",
+            "title": "清除外观后数据仍在",
+            "aliases": [
+              "清除外观后数据仍在",
+              "普通格式：先选对象，再核对显示"
+            ],
+            "text": "只想恢复外观时使用“清除格式”，不要选择“清除内容”。只粘贴格式或用格式刷也不应当作复制原数据；批注有独立的粘贴选项。长编号的文本输入与数据转换按4.2处理，改成文本格式不能恢复已经丢失的数字。"
+          },
+          {
+            "anchor": "y2020q47--boundary",
+            "title": "易错边界",
+            "text": "必须选定要跨越的完整横向区域；只选A1没有可跨的范围，分散对齐也不是跨列居中。"
+          },
+          {
+            "anchor": "y2020q47--sources",
+            "title": "来源与核验记录",
+            "text": "题目要求标题在A1:G1范围内水平居中。 2020 第47题 Merge and unmerge"
+          },
+          {
+            "anchor": "y2020q47--demo",
+            "title": "居中的标题下面，到底还有几个单元格",
+            "text": "对同一段标题分别使用跨列居中和合并后居中，再点击 B1，检查名称框和编辑栏。"
+          }
+        ]
+      },
+      "afterHash": "ec5a753e3a2d45556a7ef98b0451ed19e9548d326fbd65b5c58f24cc12bda3d8"
+    },
+    "y2020q49": {
+      "before": {
+        "id": "y2020q49",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "筛选不重复记录与删除重复项",
+        "aliases": [
+          "去重",
+          "重复数据",
+          "保留第一条",
+          "只看不重复",
+          "唯一值"
+        ],
+        "fields": [
+          {
+            "anchor": "y2020q49--conclusion",
+            "title": "核心结论",
+            "text": "先分清任务：高级筛选隐藏重复行或复制唯一列表，删除重复项则按指定列判重并真实移除记录。"
+          },
+          {
+            "anchor": "y2020q49--point-0",
+            "title": "确定整条记录范围与判重字段",
+            "aliases": [
+              "确定整条记录范围与判重字段"
+            ],
+            "text": "先选包含完整记录的数据区域，再用“数据→删除重复项”；对话框里勾选的列决定重复判断，未勾选列仍可能随整条记录一起被删除。"
+          },
+          {
+            "anchor": "y2020q49--point-1",
+            "title": "确定整条记录范围与判重字段",
+            "aliases": [
+              "确定整条记录范围与判重字段"
+            ],
+            "text": "勾选所有列，只合并所有字段均相同的记录；只勾学号，则相同学号会被视为重复，即使其他字段不同。"
+          },
+          {
+            "anchor": "y2020q49--point-2",
+            "title": "按题意决定保留哪条并核对",
+            "aliases": [
+              "按题意决定保留哪条并核对"
+            ],
+            "text": "删除重复项保留当前列表中最先出现的一条。若题目明确“同一学号只保留最新记录”，先核对日期类型，再将完整记录按日期降序排序，最后只勾学号判重；日期相同仍需按题意确定保留规则。"
+          },
+          {
+            "anchor": "y2020q49--point-3",
+            "title": "按题意决定保留哪条并核对",
+            "aliases": [
+              "按题意决定保留哪条并核对"
+            ],
+            "text": "执行后核对删除数量、剩余数量和代表记录；需要保留原数据时先复制数据区域。"
+          },
+          {
+            "anchor": "y2020q49--point-4",
+            "title": "需要保留源表时使用高级筛选",
+            "aliases": [
+              "需要保留源表时使用高级筛选"
+            ],
+            "text": "数据→高级→选择不重复的记录：列表区域须包含字段标题。在原区域显示只隐藏重复行，清除筛选可恢复；复制到其他位置得到独立唯一列表，源记录仍保留。判重依据是所选列表区域的各列组合。"
+          },
+          {
+            "anchor": "y2020q49--point-5",
+            "title": "确定整条记录范围与判重字段",
+            "aliases": [
+              "确定整条记录范围与判重字段"
+            ],
+            "text": "删除作用于所选表格或区域内的记录；选区外的旁列不会替你同步移动。姓名、学号、日期等属于同一条记录时应一并框入，否则可能破坏左右对应关系。"
+          },
+          {
+            "anchor": "y2020q49--point-6",
+            "title": "复合键不是分别删除每列重复",
+            "aliases": [
+              "复合键不是分别删除每列重复",
+              "按字段组合核对去重结果"
+            ],
+            "text": "记录甲/一班、甲/二班、甲/一班，勾选姓名和班级作为判重列时，前两条都保留，第三条与第一条组合相同才删除。只勾姓名会把后两条都判为重复。先选包含全部字段的记录范围，再决定其中哪些列作为键。"
+          },
+          {
+            "anchor": "y2020q49--point-7",
+            "title": "唯一记录与重复值着色的边界",
+            "aliases": [
+              "唯一记录与重复值着色的边界",
+              "按字段组合核对去重结果"
+            ],
+            "text": "高级筛选勾选“选择不重复的记录”可原地查看或输出副本，清除原地筛选能恢复显示；删除重复项真正移除范围内的记录。重复值条件格式是在所选单元格中找重复值，不自动按“姓名+班级”整条记录判重。判重前统一核对类型和显示格式；微软文档特别提示，唯一值比较还可能受显示形式影响。"
+          },
+          {
+            "anchor": "y2020q49--boundary",
+            "title": "易错边界",
+            "text": "条件格式的重复值只高亮；删除重复项真实改变数据；高级筛选可将不重复记录输出到另一位置。"
+          },
+          {
+            "anchor": "y2020q49--sources",
+            "title": "来源与核验记录",
+            "text": "真题分别考查按关键字段删除重复记录，以及用高级筛选取得不重复记录。 2020 第49题 2025 第49题 Microsoft：删除重复项保留首条且只影响选区"
+          },
+          {
+            "anchor": "y2020q49--demo",
+            "title": "先确定判重范围，再比较筛选与删除",
+            "text": "删除会改动原记录；高级筛选可保留源数据，显示或复制唯一列表。"
+          }
+        ]
+      },
+      "afterHash": "39586e0447f4b99d3229a907689ff26fadabefe3d017e2aa75ad3ef86afe4c5e"
+    },
+    "y2020q58": {
+      "before": {
+        "id": "y2020q58",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "分类汇总前先按分类字段排序",
+        "aliases": [
+          "按班统计人数",
+          "每班有几个人",
+          "平均工资"
+        ],
+        "fields": [
+          {
+            "anchor": "y2020q58--conclusion",
+            "title": "核心结论",
+            "text": "先按分类字段排序，使同类记录连续，再设置分类字段、汇总方式和汇总项。"
+          },
+          {
+            "anchor": "y2020q58--point-0",
+            "title": "排序准备与分级显示",
+            "aliases": [
+              "排序准备与分级显示"
+            ],
+            "text": "先按分类字段排序，让同类记录连续，再执行“数据→分类汇总”；分类字段、汇总方式、汇总项必须分别设置。"
+          },
+          {
+            "anchor": "y2020q58--point-1",
+            "title": "计数、平均和总平均的统计口径",
+            "aliases": [
+              "计数、平均和总平均的统计口径"
+            ],
+            "text": "按班级计人数：2023年第62题要求分类字段选班级、汇总方式选计数、汇总项也选班级。计数统计每条非空班级文本，重复班级名逐条计入；选择每人都有的学号或姓名也可计人数，空值会使结果偏少。"
+          },
+          {
+            "anchor": "y2020q58--point-2",
+            "title": "计数、平均和总平均的统计口径",
+            "aliases": [
+              "计数、平均和总平均的统计口径"
+            ],
+            "text": "按班级同时求数学、英语、计算机平均值：分类字段仍是班级，汇总方式选平均值，汇总项勾选三门课。"
+          },
+          {
+            "anchor": "y2020q58--point-3",
+            "title": "计数、平均和总平均的统计口径",
+            "aliases": [
+              "计数、平均和总平均的统计口径"
+            ],
+            "text": "比较不同职称平均工资：先按职称排序，再按职称分组对工资求平均；作图时选择各职称平均值，排除总计。"
+          },
+          {
+            "anchor": "y2020q58--point-4",
+            "title": "排序准备与分级显示",
+            "aliases": [
+              "排序准备与分级显示"
+            ],
+            "text": "左侧分级显示用于展开明细、只看分组汇总或只看总计；折叠不会删除明细。"
+          },
+          {
+            "anchor": "y2020q58--point-5",
+            "title": "计数、平均和总平均的统计口径",
+            "aliases": [
+              "计数、平均和总平均的统计口径"
+            ],
+            "text": "总平均应根据全部有效明细计算；当各组人数不同时，不能把各组平均值再简单平均。"
+          },
+          {
+            "anchor": "y2020q58--point-6",
+            "title": "为什么先排序，何时不能直接汇总",
+            "aliases": [
+              "为什么先排序，何时不能直接汇总",
+              "从前提到分级显示"
+            ],
+            "text": "分类汇总在分类字段变化的位置插入小计。同类记录不连续时，一班、二班、一班会产生两个一班小计；先按班级排序才能获得每班一组。传统“数据→分类汇总”不能直接用于Excel表格对象；先在表格设计中转换为区域，确认仍保留完整明细。"
+          },
+          {
+            "anchor": "y2020q58--point-7",
+            "title": "选择函数与汇总项后复核",
+            "aliases": [
+              "选择函数与汇总项后复核",
+              "从前提到分级显示"
+            ],
+            "text": "排序后选择数据清单，打开分类汇总，分类字段选班级，汇总方式按题意选最大值、平均值或计数，汇总项选对应学科并确定。大纲1级看总计，2级看各组小计，3级看明细。若要仅复制小计到别处，折叠后还要选择可见单元格，不能把隐藏等同于未选中。"
+          },
+          {
+            "anchor": "y2020q58--point-8",
+            "title": "变更分类方式与透视表区别",
+            "aliases": [
+              "变更分类方式与透视表区别",
+              "从前提到分级显示"
+            ],
+            "text": "改按性别汇总时，先在分类汇总对话框“全部删除”原小计，再按性别排序并建立新汇总，避免把旧小计混成明细。透视表在独立报表中按字段分组，不要求事先让同类记录相邻；两种工具的前提不同。"
+          },
+          {
+            "anchor": "y2020q58--boundary",
+            "title": "易错边界",
+            "text": "分类汇总要求同类连续；若对象是Excel表格，通常要先转换为普通区域，或改用数据透视表完成分组汇总。"
+          },
+          {
+            "anchor": "y2020q58--sources",
+            "title": "来源与核验记录",
+            "text": "真题从按商品类别求平均和按班级计数考查分类汇总的真实顺序。 2020 第58题 2023 第62题 2022 第62题 SUBTOTAL Insert subtotals"
+          },
+          {
+            "anchor": "y2020q58--demo",
+            "title": "相邻记录分组，再汇总三门课",
+            "text": "先看未排序的小计，再移除汇总并按班级排序，对照分组结果。"
+          }
+        ]
+      },
+      "afterHash": "2eb856e3941f62355d2e339f5128a893e4345f17c7ea05d10ee7aac12b282f6d"
+    },
+    "y2024q67": {
+      "before": {
+        "id": "y2024q67",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "数据透视表用筛选器切范围、值区域做汇总",
+        "aliases": [
+          "透视表刷新",
+          "字段区域"
+        ],
+        "fields": [
+          {
+            "anchor": "y2024q67--conclusion",
+            "title": "核心结论",
+            "text": "用于切换整体报表范围的班级放入筛选器；成绩等度量放入值区域；日期可在透视表中按年、月分组。"
+          },
+          {
+            "anchor": "y2024q67--point-0",
+            "title": "行列层级与报表筛选范围",
+            "aliases": [
+              "行列层级与报表筛选范围"
+            ],
+            "text": "在字段列表中把分类拖入“行/列”，把要计算的字段拖入“值”，把控制整个报表范围的字段拖入“筛选器”。"
+          },
+          {
+            "anchor": "y2024q67--point-1",
+            "title": "行列层级与报表筛选范围",
+            "aliases": [
+              "行列层级与报表筛选范围"
+            ],
+            "text": "例如按班级切换整张报表，班级放筛选器；查看各班并排结果，则班级应放行或列。"
+          },
+          {
+            "anchor": "y2024q67--point-2",
+            "title": "行列层级与报表筛选范围",
+            "aliases": [
+              "行列层级与报表筛选范围"
+            ],
+            "text": "“产品→分部”依次放入行区域，表示先按产品分组，再在每个产品下细分分部；交换顺序会改变层级。"
+          },
+          {
+            "anchor": "y2024q67--point-3",
+            "title": "检查类型并选择值的汇总方式",
+            "aliases": [
+              "检查类型并选择值的汇总方式"
+            ],
+            "text": "销量放入值区域后核对“值字段设置”：数值通常默认求和，字段被识别为文本时会默认计数。若题目要求销量总和却出现“计数项：销量”，应先查源列是否含文本型数字，再修正类型、刷新并选正确汇总方式。"
+          },
+          {
+            "anchor": "y2024q67--point-4",
+            "title": "日期分组、刷新与新增源记录",
+            "aliases": [
+              "日期分组、刷新与新增源记录"
+            ],
+            "text": "日期可右击分组，跨多年数据应同时按年、月分组，避免把不同年份的同月合到一起。"
+          },
+          {
+            "anchor": "y2024q67--point-5",
+            "title": "日期分组、刷新与新增源记录",
+            "aliases": [
+              "日期分组、刷新与新增源记录"
+            ],
+            "text": "修改源数据后应刷新透视表；新增记录超出原数据源范围时，还要调整源范围或使用能扩展的Excel表格。"
+          },
+          {
+            "anchor": "y2024q67--point-6",
+            "title": "检查类型并选择值的汇总方式",
+            "aliases": [
+              "检查类型并选择值的汇总方式"
+            ],
+            "text": "文本字段也可放入值区域做计数，例如对完整的姓名列计人数；“值区域”不等于“只能放数值字段”。计数结果是否等于人数，还取决于姓名是否缺失和一人是否有多条记录。"
+          },
+          {
+            "anchor": "y2024q67--point-7",
+            "title": "检查类型并选择值的汇总方式",
+            "aliases": [
+              "检查类型并选择值的汇总方式"
+            ],
+            "text": "同一成绩字段可以多次放入值区域，分别设为平均值、最高值或计数；“值显示方式”中的百分比与“汇总方式”中的平均值是不同设置，按题目要求选择。"
+          },
+          {
+            "anchor": "y2024q67--point-8",
+            "title": "创建透视表的起点与目标",
+            "aliases": [
+              "创建透视表的起点与目标",
+              "从源数据建立可复查报表"
+            ],
+            "text": "源数据应是一行一记录、各列标题非空且唯一，不夹杂合并标题或旧小计。选源区域，点“插入→数据透视表”，核对表/区域，再选新工作表或现有工作表的空白目标位置，确定后放置字段。只有报表样式没有正确来源与字段，不能算完成汇总。"
+          },
+          {
+            "anchor": "y2024q67--point-9",
+            "title": "四个区域如何决定结果",
+            "aliases": [
+              "四个区域如何决定结果",
+              "从源数据建立可复查报表"
+            ],
+            "text": "自编三条源记录：甲商品/一部/1月/10，甲商品/二部/1月/20，乙商品/一部/2月/5。产品放行、月份放列、销量放值并求和，甲商品1月=30，乙商品2月=5；分部放筛选器选一部后，甲商品1月变为10。把分部放行则显示分部层级，不再是仅控制全表范围的筛选项。"
+          },
+          {
+            "anchor": "y2024q67--point-10",
+            "title": "修改源值后为什么还要刷新",
+            "aliases": [
+              "修改源值后为什么还要刷新",
+              "从源数据建立可复查报表"
+            ],
+            "text": "普通透视表按取得的源数据汇总。将上述第一条10改为12后，应对透视表右击“刷新”，再核对一部甲商品1月为12。若新增行超出原固定区域，先更改数据源；源为已扩展的Excel表格时，刷新可纳入表格的新行。重新摆字段与读取最新源数据是两件事。"
+          },
+          {
+            "anchor": "y2024q67--boundary",
+            "title": "易错边界",
+            "text": "日期列混有文本、空白或错误值可能导致分组失败；数值外观不代表数据类型正确。"
+          },
+          {
+            "anchor": "y2024q67--sources",
+            "title": "来源与核验记录",
+            "text": "真题从班级筛选、成绩汇总和日期按月组合考查字段区域与分组。 2023 第67题 2023 第68题 2024 第67题 2022 第68题 PivotTable grouping Microsoft：透视表值区域、默认计数与同字段重复汇总"
+          },
+          {
+            "anchor": "y2024q67--demo",
+            "title": "拖动多个字段，建立交叉汇总报表",
+            "text": "行、列决定分组；多个成绩字段可并排留在值区域，结果从原始记录计算。"
+          }
+        ]
+      },
+      "afterHash": "1b85bc710ab399129f6498cc732a33365049341921aa261e7aae3af141f2270b"
+    },
+    "syllabus-excel-whatif-table": {
+      "before": {
+        "id": "syllabus-excel-whatif-table",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "模拟运算表批量试代一个或两个输入量",
+        "aliases": [],
+        "fields": [
+          {
+            "anchor": "syllabus-excel-whatif-table--conclusion",
+            "title": "核心结论",
+            "text": "模拟运算表把候选值代入公式，比较多个结果；单变量求解从一个目标结果反求一个输入。先建可计算模型，再选择分析工具。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-0",
+            "title": "原有判断与操作",
+            "aliases": [
+              "原有判断与操作"
+            ],
+            "text": "教学模型：B2是单价50，B3是销量100，B4公式为=B2*B3。单变量示例中，在D2:D4填销量80、100、120，在E1输入=B4，D1留空；选D1:E4→数据→模拟分析→模拟运算表，将“列输入单元格”设为B3，“行输入单元格”留空。结果为4000、5000、6000。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-1",
+            "title": "原有判断与操作",
+            "aliases": [
+              "原有判断与操作"
+            ],
+            "text": "双变量示例：H1输入=B4，I1:K1填单价40、50、60，H2:H4填销量80、100、120；选H1:K4，将“行输入单元格”设B2，“列输入单元格”设B3。单价50、销量100的交点结果为5000。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-2",
+            "title": "原有判断与操作",
+            "aliases": [
+              "原有判断与操作"
+            ],
+            "text": "“行输入”指横向候选值要代入原模型的哪一格；“列输入”指纵向候选值要代入哪一格。这里应填写B2/B3这种模型输入地址，而不是候选区域或结果格。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-3",
+            "title": "模拟运算表与表格对象不同",
+            "aliases": [
+              "模拟运算表与表格对象不同",
+              "从候选输入解释分析结果"
+            ],
+            "text": "这里的“表”是集中显示候选输入及公式结果的计算区域，不是4.4“套用表格格式”创建的Excel表格对象。一个变量可比较依赖同一输入的多个公式，两个变量比较同一公式；数据表最多处理两个输入变量。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-4",
+            "title": "列候选与行候选的核对方法",
+            "aliases": [
+              "列候选与行候选的核对方法",
+              "从候选输入解释分析结果"
+            ],
+            "text": "沿用B2单价50、B3数量100、B4=B2*B3的模型：数量80、100、120纵向排列，列输入单元格填原模型B3，结果4000、5000、6000。若价格40、50、60横向排列，行输入单元格填原模型B2；两变量交叉时价格60、数量120的交点应为7200。不是把候选列表的第一格填进输入单元格框。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--point-5",
+            "title": "结果检查与反求方向",
+            "aliases": [
+              "结果检查与反求方向",
+              "从候选输入解释分析结果"
+            ],
+            "text": "模拟运算表把候选数值代入模型以查看结果，不需要预先给目标值，也不是把原输入永久改成最后一项。单变量求解反过来给定目标结果只反求一个输入。若工作簿设置不自动计算数据表，应检查计算选项，必要时选结果公式后F9更新。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--boundary",
+            "title": "易错边界",
+            "text": "模拟运算表最多同时试代两个输入变量；这里的单变量公式放在候选输入列的右上方，双变量公式放在候选值行列的左上角。"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--sources",
+            "title": "来源与核验记录",
+            "text": "依据2026年官方考试要求补充；示例用于解释操作与原理，不标为历史原题。  Microsoft：用模拟运算表计算多个结果"
+          },
+          {
+            "anchor": "syllabus-excel-whatif-table--demo",
+            "title": "试代销量与单价，计算一组结果",
+            "text": "B4=B2×B3；单变量只改变销量，双变量同时比较单价和销量。"
+          }
+        ]
+      },
+      "afterHash": "88a5b5fd6ae8740408fbc658b7c5db1beefbdd37926e5027f3e911ef74dd51c9"
+    },
+    "y2020q59": {
+      "before": {
+        "id": "y2020q59",
+        "kind": "note",
+        "chapter": 4,
+        "chapterTitle": "电子表格系统 Excel 2016",
+        "title": "切换图表的行与列",
+        "aliases": [],
+        "fields": [
+          {
+            "anchor": "y2020q59--conclusion",
+            "title": "核心结论",
+            "text": "使用“图表工具—设计—切换行/列”交换分类轴与数据系列。"
+          },
+          {
+            "anchor": "y2020q59--point-0",
+            "title": "判断类别与系列是否符合比较目标",
+            "aliases": [
+              "判断类别与系列是否符合比较目标"
+            ],
+            "text": "切换行列不改变源数据，只改变图表如何解释行和列。"
+          },
+          {
+            "anchor": "y2020q59--point-1",
+            "title": "判断类别与系列是否符合比较目标",
+            "aliases": [
+              "判断类别与系列是否符合比较目标"
+            ],
+            "text": "例如源表的行是“一部、二部”，列是“一月、二月、三月”：按列作系列时，横轴是两个部门、图例是三个月份；切换后，横轴变三个月份、图例变两个部门。"
+          },
+          {
+            "anchor": "y2020q59--point-2",
+            "title": "执行切换并区别源区域错误",
+            "aliases": [
+              "执行切换并区别源区域错误"
+            ],
+            "text": "若源区域选择错误，才需要重新选择数据；不要把两类问题混淆。"
+          },
+          {
+            "anchor": "y2020q59--point-3",
+            "title": "执行切换并区别源区域错误",
+            "aliases": [
+              "执行切换并区别源区域错误"
+            ],
+            "text": "先选中图表，再执行“图表工具→设计→切换行/列”，最后同时核对横轴标签、图例名称及系列数。它不等于选择性粘贴“转置”，后者会在单元格中重新排列数据。"
+          },
+          {
+            "anchor": "y2020q59--point-4",
+            "title": "图表区、绘图区与系列身份",
+            "aliases": [
+              "图表区、绘图区与系列身份",
+              "从源数据建立图表并核对对象"
+            ],
+            "text": "图表区是整个图表对象；绘图区是系列实际绘制的内部区域。以班级成绩为例：类别轴标签来自班级名称，语文、数学、英语分别是一组数据系列，图例通常显示系列名称；数值轴表示分数大小。图表标题说明整幅图，轴标题说明维度或单位，数据标签说明某个数据点，网格线辅助读刻度，彼此不能替代。"
+          },
+          {
+            "anchor": "y2020q59--point-5",
+            "title": "先选数据，再创建图表",
+            "aliases": [
+              "先选数据，再创建图表",
+              "从源数据建立图表并核对对象"
+            ],
+            "text": "假设A2:D6首行为班级、语文、数学、英语，下面四行为四个班：先选A2:D6，再从“插入→图表”选择二维折线图或簇状柱形图。将A列作为类别、三科作为系列时，应有四个类别、三个系列；不要把A1总标题或合计行混进明细。插入后先读横轴和图例，再决定是否切换行/列。"
+          },
+          {
+            "anchor": "y2020q59--point-6",
+            "title": "选择数据：名称、数值和类别分开改",
+            "aliases": [
+              "选择数据：名称、数值和类别分开改",
+              "调整数据源与图表对象"
+            ],
+            "text": "选中图表，打开“图表工具→设计→选择数据”。在“图例项（系列）”中添加、删除或编辑系列，分别核对系列名称和系列值；在“水平（分类）轴标签”中编辑类别标签。每个系列的第一个值必须对应第一个类别，后续逐行对应；只改图例文字不会修正选错的数值区域。删除系列只改变图表，不是删除源单元格。"
+          },
+          {
+            "anchor": "y2020q59--point-7",
+            "title": "不连续列与新增系列",
+            "aliases": [
+              "不连续列与新增系列",
+              "调整数据源与图表对象"
+            ],
+            "text": "要跳过中间列，先选类别列，再按Ctrl选择同一批记录行的数值列；不要选成行数不同的两段。新增一列不等于图表必然自动包含它，应到“选择数据”检查范围或添加系列。原区域内改数值可更新图形；对整条记录排序会改变类别顺序，详见源数据联动卡。"
+          },
+          {
+            "anchor": "y2020q59--point-8",
+            "title": "改类型、元素与图表位置",
+            "aliases": [
+              "改类型、元素与图表位置",
+              "调整数据源与图表对象"
+            ],
+            "text": "“图表工具→设计→更改图表类型”改变表现形式，不把源表转置；“添加图表元素”分别设置标题、轴标题、图例及数据标签，标签位置随图型而异。选中图表边框可调整对象大小；“移动图表”可放入已有工作表作为对象，或放到新的图表工作表。移动图表不等于把它的源数据搬到新表。"
+          },
+          {
+            "anchor": "y2020q59--boundary",
+            "title": "易错边界",
+            "text": "坐标轴格式和图表类型不能解决系列方向颠倒的问题。"
+          },
+          {
+            "anchor": "y2020q59--sources",
+            "title": "来源与核验记录",
+            "text": "题目中图表把课程和班级的系列方向弄反，要求调整。 2020 第59题 Microsoft：切换图表中行列的绘制方式 Microsoft：转置会重排工作表数据 Microsoft：图表选区与系列/类别组织（含2016） Microsoft：源数据、数据标签与行列解释（含2016） Microsoft：编辑/增删系列；当前页版本列表不含2016，结合操作素材使用"
+          },
+          {
+            "anchor": "y2020q59--demo",
+            "title": "选择数据、换图型，再核对类别和系列",
+            "text": "保留源表，对比改变选择范围、切换行列和修改源值的不同结果。"
+          }
+        ]
+      },
+      "afterHash": "8f4f203d22169458ccda8b92ce06fa2a374ed7e5417f24124fc4e77ee0d5f79f"
+    }
+  },
+  "searchHash": "fc2da690e7df275117584fe6f9ef226d04ab35459f15d4e2552c224ba8e2f4ae",
+  "chapter4": [
+    {
+      "id": "y2020q8",
+      "hash": "59eaf311dcb0ec2af8b801bfe580defc6f9becce4320b7d7763c3d1efcdf3eb6",
+      "pointHashes": [
+        "78e372738d5b7e17d6b14c5ff6de8b5fd7e6ae1d50883060336891fa0f8e506e",
+        "60d6ca0030c4acabce29f63a2160f289463d63d76bcad07be587772c3604bfb3",
+        "5c30fdb61dcdd31a99688541cd5ae9d1a81209f33b4ab1d5e911fbabf9488d57",
+        "ef0492f7d62d1820778d57f4d28d35d22cedf7d7239e2c974af318840b93c274",
+        "9ff1ad00c7a7053daf3f14ef7c93536b44dbeb6e98bae1d7dbaca8a748f28149",
+        "89aa893828c7d6c8b7d8a2462d7e8fa9d36b9fd51b6216d79fb6cdbe835acbad",
+        "c262e4b1eda2f225db753cad0228e819a645fa311e9ffee8b734cc7b1b36b8ed",
+        "e6678410d8c5d7555e7a991f3796a8a95b6caf5d9bbdbdf813bf355f3f80cb2a",
+        "9182216cc26e677099c0ee63e96f106ea65502e92c8b9a54db84b764c2d29738",
+        "b5cc8040b718b407383dfb2706efd3446b188e81a6669b65f186432f7ab6eac3",
+        "3f21d0486c09346c2cfe50afe8ee7fe00d1fcb6e8a8fd356dd83b972e8151f2a",
+        "c1a0dbc57e5ad6938fe5c161a15e15cf4b5ac945fce817f23bb95a64b0903c8a",
+        "ffd99b510dc9be5bde6eb07491aedb46ffef0f7a88375bc5ff74a1bcc3e5f82b"
+      ]
+    },
+    {
+      "id": "y2024q11",
+      "hash": "0a028064a36eaa6c477bcdc546630f7b38d029dd56f74efeca7f6ddc58a28f9f",
+      "pointHashes": [
+        "7eeb197f82d9df6c981a1c0e4b1d3f258b40601ebe39c88588d60e9762adf23e",
+        "c8de99d001787687a5b854048b45573a45e13cb38058b5a3169dff987528d56d",
+        "52427069659cad697e8457a6d9d4fd85471a29aad6a7f5d609f32f255035db11",
+        "5c48334323aa52bf144e21140be2d3cdb9481254057abccb5cb3b4d0d307ac04",
+        "bd1970665bb6b8e266cab82a47099f9f961afbfe155add5fa9bc461d1c681ab8",
+        "40a7528c16d8f5a22368274b10a5e2f584ea1805fe7b479aab559f29482d9a35",
+        "f473f770c58770e996f149e7cc98afd96898070b8a1de18d8f5b5778be46a2d8",
+        "20197ce7a951b6c0a78d50ebfac58caf20fa999ee61d02374ef076608f7558bc",
+        "5cb57cb30c5e231b18daf9ce5a3b479ad8727f972ae285b6aa1ee15ffa8d977f",
+        "64f00c958766e438558e824f43a86074d4626206d9c509d5c437e337b8b938b4",
+        "4ce48e90049795926aadb5522f279ad81d8f382a7dd5dc08cf104b84eca480e7",
+        "b017bd806d2d715cba66abc098ce91c4f3cbe64dfe94f9b640cbd4c52eb45aa9",
+        "d24654595d65a45f12bb1744f7de22b055108eefa85515361797af011beb6f5a",
+        "87fcdec10349f376264b57d9bb49c5021efd6c787164a0ca40939d232e21b266"
+      ]
+    },
+    {
+      "id": "y2023q11",
+      "hash": "46ba64cf1a2858266fc526ba06aa1d93b99e83eed07776aa73fc20ede449af49",
+      "pointHashes": [
+        "b514d25dd01755c329c46dd5f4801c81b8c0b55c9517e9b0305140008f15a723",
+        "790e82e3b86f6ef411c61273378b482590194da3d70efd0033002f19ac37dd88",
+        "4931a9e7efff3fe006fd321897d4eacacc7ec9784706ae0b30c15e0fa32f0cdc",
+        "fbae7980beabc432d0d8c27ecb0fc6a609ef0bfc39b140e97e3fed73ad7f7013",
+        "47ab30f4bcdd4e640367fd987b2f78bf0e24acbb526ef98ea0e2514250b9e3d5",
+        "85067c62cd86704ec3597d6c4202e9fc53ef28816e2657f14ef8f3a60337dd40"
+      ]
+    },
+    {
+      "id": "y2020q48",
+      "hash": "7116d91c36386d73f03c6faede41119108da281a4af036b738a76be1ba453305",
+      "pointHashes": [
+        "cd21239e2d2e7d2836c707848948b6d2dbc8b9fec935298f51b33737e5ac3d2e",
+        "53a3d118e2f318c01848e54d8c62b78d0497f44d5ec0fc3b843460ab10fb2605",
+        "3c7184bf41051aa76bde79009f17670860eb4d81ebd16ce26dbc1393a7e3c2b3",
+        "da103042fa3593948d6d7fc19022e8ff798e8979d8f4e22243873fd44735df13",
+        "efa4bb408a267728f78c6d2f1cb581b2cfdb2a858bf33d0e150a48b00a954af0",
+        "29145de265535577f45a3c7b1e4f11f5cd90da39d5f816a5fc8640a7f16fcc6b",
+        "402dd9bc81fda0c60d36ad56915631e9c219e98f1b6b38b58be020cd36739009",
+        "c7fc0d4b2a5c49ed3c9cb792669f00cee928fcf5596dcfa11c9939006e95290c",
+        "3bdc52bffcdd47a7818bd4bb2765c24f5002b5151a990cb39602db23bf339789",
+        "53852dc1efbb7cea4abdd420dfb3c6ca214ac8aa68efd05c487314a2938b84a7"
+      ]
+    },
+    {
+      "id": "y2021q47",
+      "hash": "e8c2346c1ce7bdbb8e06014bc0af947e7f839768f57f0446cae90b6196156853",
+      "pointHashes": [
+        "095752296da26c3357273ec8ef025181b1313e52768a9d0b4b5afb5664aab755",
+        "4140d980efd7c1b403b2bbbe7941ecedb789381a2ac83ae73fb64e7f992cbc4a",
+        "4d2c0ac368c1372d3b797c4368ec53648005486000415794a58cb771ebf3b14f",
+        "e742218e928a28fc7d554e7b58aa2208f90c157016b10c879909c1462abcb173",
+        "a317bc5fa863e7cc69f1ca08096b110cfe8ee7e0e9a495e19f53537cb1e03834"
+      ]
+    },
+    {
+      "id": "y2022q58",
+      "hash": "0b3659b1e97f718c049b523996dd1b580b597eb1e5e8d94c347c3185f2116618",
+      "pointHashes": [
+        "dfdf056f70378e7082132622e10a825fd432659bca08cbffbc450b75c5301ff8",
+        "d6ee8717ddca1e8f7ad43bb992f97fe7cf932864552fb28f8c5d2a2b6d640386",
+        "5a651d6279c9fb189cdcb76875d85cf8fc2b7f008f504a45f83e6e086f46cc38",
+        "455fefa90d986e1bbaaf2c85be1819726384bee11b048f5b5b3de3ee7988ab42",
+        "3cbee0135dca726d7dcf0bc7f472e213ea8c550540d9919101569ed5252aa9ea",
+        "7d5871bc0343fdbdfb6050c7301ab63ea5e627bcc35856a0b9724c25f0fd59f5",
+        "74de37bebde9775fa2531a344730ffa695e7baa7c57286079d2b67d2e6c27687",
+        "bab634669a47843b9f3177837d5995e02396659c222db818b35e9d7ecf71ccdd",
+        "70ebfc0e90cdaed2d0bf25b8b559ff619cdd82f6a98ac1be3d42b260272d1375"
+      ]
+    },
+    {
+      "id": "y2024q10",
+      "hash": "479d1c90e161982893fdcb9e9e1e12f579b69cca0caffa2771b4c67052bed169",
+      "pointHashes": [
+        "b297dc1d4fe1e16dfe177e139c0f7da3e92068d18f08796f5cadffeb64772ea9",
+        "53081716f6baea25e6e36826e99afbd2448fa7063ddfecade75c8ae932cb4151",
+        "06c67b631a6b40d708bcf9bc218ca8fd781f2b093b3d477476633a7447fe77e2",
+        "4af0f49ccc5fac922cca0c4f03a05749676f4112270b590afe8b9b59d067f720",
+        "686d433c46cbb21a88c156ab8ce2d747a00f90a0e3eb491c8a2ab58b6a77a7f5",
+        "0d6c9f065637988110537c9ec1934dc27d2415c9ae8a97423fab2f01b980d204"
+      ]
+    },
+    {
+      "id": "y2023q60",
+      "hash": "1fa8424d0d18f0e8881b4625f0b666d9a2d21d6331b98b95f1632547acfed6e9",
+      "pointHashes": [
+        "5ffa723f7edb5b6e25e33d115e296faa64f3e3cf2fa88c94b365a33bcd5d05d5",
+        "70be75ea2b4a55f577e98c0702fe67aca7a9537b6e4679faa77fd027a76df457",
+        "1d86d72830db1b4ca0a548ddf970278da656fba74bdfdd602fdfdf171f9f4914",
+        "c05eb11bd06643191d6d8afe671f0240b52f4312cacb4851e730fed9390214e5"
+      ]
+    },
+    {
+      "id": "y2024q57",
+      "hash": "a2a3844d10a469a3e546ddf6dd64b07861f262b4709fa985fbf9be39a3ad13cf",
+      "pointHashes": [
+        "040b264c621d9a1915c6a9ddc5426d9d92ca93f2b70f295e5d254c91b01b777f",
+        "2a1a40cb473e7d00b8fc2955f9a6dc57b1ae2e26177d0f6a5f0911e02ebe20f3",
+        "3543865fc95392947de2fcf45ad1a95b5676a204c0c505c072face4083f4134d",
+        "cbfa6390a66dca03d741a52abcdc11e00307117cebe4c76668e6ea67de0873cb"
+      ]
+    },
+    {
+      "id": "y2020q7",
+      "hash": "6612e4bb008e89206a4ef69de3d4ccc32fefbe41367f6a4ee528e3845078f14c",
+      "pointHashes": [
+        "7ba3ef4378bb74d20f31cb3553ff2c5272fbea1809dd80dac39ed38d3f59da4b",
+        "a989d5e079e031c2671974cb7ec09b9d6b827c2667b6d4c50ada45994642744f",
+        "9e40c190bc090da666b9185ef6ea8affaeaaff765e5155379749bebc0183ac01"
+      ]
+    },
+    {
+      "id": "y2022q66",
+      "hash": "355e075018332a5057d6ebe1a3562bc5ae4d462ae709a1914c7aca00ac9f4813",
+      "pointHashes": [
+        "487ae1103567bfc481778e871fcea90aab7d1ecb52ff5dc608f25c93d4aa69c6",
+        "5900d5facee95213e032041da2465746b96a3be387b4e99dba9e200876a4a7ac",
+        "7773a8bf5e09bd555e4ae15616d88edac9c99e729d6180fc941c15f0072cb5d7"
+      ]
+    },
+    {
+      "id": "y2024q58",
+      "hash": "6a2d3b3f602d108edbbb7e09f4eeb8d7aee238e98ff36d29fdc9c9926d9a4644",
+      "pointHashes": [
+        "4ec6c7e441bd7a1ac2ed2e6363b0e2bb4997a22f9552ff986711cb9c9af8265b",
+        "e31439cb03c084c3dfee9df348adebdd281fdbfccd21b4949b515c666ba6f9f1",
+        "0c2b2619845419b9c74bbce5a041dc2d5b97b2baa26868de6bf234017ca1d30a",
+        "e9440ab0caa2fa05da78992de980f7d0121f047bb7df8185f70c052603bb725a"
+      ]
+    },
+    {
+      "id": "syllabus-worksheet-protection",
+      "hash": "5df83b5c950204106a3e60bda540990f4bf1fded4baf20fa29fde846d389c626",
+      "pointHashes": [
+        "3d40f82f65175f419af645a9fceb59bf0b31e92b3738b3d265b24d1afd14e353",
+        "151fd484f489142579c7a91a19a865a7e3626c1506b922b30dce03e7cd13eebb",
+        "cae8f87b45a1c0f758511f8e3984fd4ae505bb296e2ed9649b43755ac4f366ea",
+        "d75055747f4a27e79549477926882963f18e84fb8c797c8f4ca08d72e8799946"
+      ]
+    },
+    {
+      "id": "merged-10",
+      "hash": "7ba8ba907d9f2a5212262e8855541dee6b633733483123175ad9f7868b161cc6",
+      "pointHashes": [
+        "a42eead917f4110920f3b274d9d4eca6872df2ee4b4ac695275d410676cd5803",
+        "3302650e6b17dfa953a8d59647241c066bb2d9c5fdc882e74af20e1067d9beb7",
+        "09265167bf882a278822a2583d512bcf27a3c02bae8dcb467dca8b848b40e158",
+        "85b1e71c569cafb6e0e804d89beee4bbbbe479b55a1a6d4465e3b79b9dc5ac80",
+        "3587cf24f9e7350c2c6b9259a399197d30da4e78d0c760bf1b30622025828f03",
+        "73e426a2262c41eb827580f13e11b6036d36a0a35e40614199dfeec8007b8bf2",
+        "c0ef6fcdbf0e4f6077811b6463214bbd77da655920d45dea26714344675fa9e8",
+        "5a131f59623412ca88788125729524508c88da3f86e9be127c21cf3998ac9709",
+        "0183f43c4aea00d238b3f50baa4f2c7e060696c43e8d77b1dbc39138eede2103",
+        "da59c42a4839871a0c373f28418a9fe6375689d97a84bcd9c696df16358b6abf",
+        "83619cf179d0da1d4479f8fa55fcb12583567512f258106f183036b2e98294ec",
+        "38372feb2b7ff2f8e7de8ab8c0de4663668f741ef07d6d80a9872a8ce7f44686",
+        "83d5709e00eff63577d122b9034ccea593def01a8a712d2c8a4bb462eaad41f5",
+        "713d8216849a2271f860306d4cd5074e51875997f8c3564f53dcdd8a7075eb5f",
+        "ae4c985d8c036bea0a45ee46f472ed1e9fa80a81cd137498833dec0faae1b506",
+        "f48ef56e73ecd30f65d893c54485cb0dc005c7b0559c397444385814b1bbde88",
+        "de3ba150ed7637fbf434408bcf061d497642ed26e70e1275dd241c14e8f55c9f",
+        "9e67924cd7d16d79e6b22bf4fcf2a1cfef79a921ed18360ad77057fd0aa16429"
+      ]
+    },
+    {
+      "id": "y2021q9",
+      "hash": "c5adc0344ad2d7a95090ebc96d8fcba57e6dc0867e0ced1d493bf44909a30319",
+      "pointHashes": [
+        "ed83349ad610d56f64f9280e100b02365959024c3a7586553740cd468ced047e",
+        "d2f400d7554f7b136714eb29349ae0dcc6196ec29d2e346f74ed5b5ddde9d514",
+        "bf136b625b6d8f0ab1d82f2be784ddacc7235118fe4b737ca8d9e95d676d71dd",
+        "e66b569c4ce156d52254fb59c5a2cfdd82d4e3ca0bf8467ce5e04a9b5d891dfb",
+        "df52daff56b8741181c605d2eff9f4fc1e8a4943adab5e7bdfbdff5be7a140d6",
+        "eacb126c3d69a5fa7ff5c2afee9f1c3f43025941efa388fc1ebd8c8afc4464fc",
+        "1007e4df89561b1d59ae471151d64d24d479b88d163b712ac00363ee24d0aba6",
+        "f607a973caa4079d90d6d78d087138e94116b781da197215f8f5c2b3d2258f42",
+        "62d4f90e4054bd81c7269cef01b0043557f8b216841f56ede50b99cb17566f30"
+      ]
+    },
+    {
+      "id": "y2021q51",
+      "hash": "e0eae0be41f7803c65d9d39af7cbc4089e6694f7035d19b49ace0703ea1a786e",
+      "pointHashes": [
+        "37dacd1ec1069b6b436cbebb14b8a8ce9da840eb4d47757e36bec1ab48dbdf08",
+        "1c32d77cefc5e291aa8ade0fbee5b35f082a203a40554938310a076a9164a9bb",
+        "6905558cae4655c37a45353b99303c4b3f1e6e17969a5185fb69237a0ea8326b",
+        "f67f18d2fcb9bb3ea12184aabd377caa77045b64d48df14a33e04e37c5de0a31",
+        "a03a608fb97f9b5164052e8b4bb567ecb017e18172638075129c38b12607f5d0",
+        "c40a55cf76f618e0cc46fe6eb81e095dbb80684b64cd63d0ad23c31fec31afd6",
+        "8ec4137dd2e8c2b420a0cc2a28cb4bb4d72470aebd6dcf9082f82a15c1cf3552",
+        "5cc56e3310b7b0af4cf404d7fca205062e4b40768a27c7a9d25ead75453f51e9",
+        "c3c84c389fc8d6bf7954bc3470f7cc71b31d610ffb8eaf40c85957fd288b09bd",
+        "2eee458e68a7212d8ce5aa679b2ed945428b3ba3ed0a6525b98385c28afa7893",
+        "30a5a9e20f2a3a488f63624c62bddf1b1fc25c1606f2dd73892faedf09dce15b",
+        "172201ae217397899d0ebd267dfd88571310beebf0931decf1dd4a67b90dfabb",
+        "f50816b79970b4c32314771b9d201ec7d08817c39368dd0063c51ade17162079"
+      ]
+    },
+    {
+      "id": "y2026q49",
+      "hash": "ac14494c395e65b44c4e4e1f6d0f9b6bbeae6e146caac74be12bc4312e0809de",
+      "pointHashes": [
+        "95abe3c279047f0ed12fb69d2649b94d83e25614d80edacfee1fe621b526355e",
+        "b9c18f80a20eac3d5ae3a42005bca5fa91d551f875a0a8f265a16f90115de1c2",
+        "78e6d53ee8f414372e97aeaea85ab538d072c7133ee0367cdca1b36b8de4c87c",
+        "d615465ed744a57aa2711fcbf46c85ca05f202c231929c85b4e24645923d5348",
+        "674bcbdc7b3a004761cf959e31e96f7a5757f8144533d74008d335e22b19149c",
+        "e3516866772cfd617892fe1e564a4b99ba2a1c67e1081a7759d59d9e165f3091"
+      ]
+    },
+    {
+      "id": "y2026q50",
+      "hash": "4569af3a41dc9863dfadbc872ac24b504155dd8baebe05bb63c065a80cb3711f",
+      "pointHashes": [
+        "bbd5359dbc2df2319c59df22fea89c40252400e11c72cbba848edcf1382717f5",
+        "d136ccc271b7845079713394809ffe1e76f6db444938beeb9e769124d2e434b7",
+        "8d4fdb3435845c20266e26d4bc0d3377a0d4e97f9dcb5324ab028c3fd3a079b4",
+        "96e02136dc7f963d0f12886ff81431d99e97084b4d8577116b60ef32d70dea1d",
+        "46081819cb130daefbc3b794e4f67865c7aa7175a1e4db79ec3ba97ab3703c39",
+        "e68fbcbe238c4f268fe25a6bfa20875187e50b440aa8f7877273a7ae549a7400",
+        "7e0e4f632e56519ce72cb794779c23099899504c2597f3a7bc2d69779b9ea411",
+        "30153729c7d5dd8fe04e34cc207f0b1387d2ffe344974ed5c1bdd303312125f8",
+        "e1c00a04072bb3b9fd86f543f49f8a3073e6ff8a4f516e1a2b8675aa524b799f",
+        "9207edba2d0b104e1b6b3eda0e2185e2a5334ccc61a629e795f35da780960786"
+      ]
+    },
+    {
+      "id": "y2020q56",
+      "hash": "d9a3b0627853702271862dbf572f2728852d9100b5e73a8417a116d380a02338",
+      "pointHashes": [
+        "399e7cf2285cc8796836a65e5f3f692eecb8f456b2003201d9fe7c21c650f173",
+        "c01d81ea933fbe06fc14cc7f9297cc3e4eafdfa37023eefb43ee42f185a7c4fb",
+        "c8cf80b4f423dfd3add17ad7c0c9bce63fde768b9881b796b9d52c1ffe6ce992",
+        "7ad853af25734d1fae4f38713bbe11c75035096736a6aadc077e4bd1e03be9ec",
+        "4104a38875c4b1a85d76472d6e59683bfbfde414e6984dc474441f70a3d1305d",
+        "618b658a9fc3efe8fb79bbff4dbabd4787cdd8e5ca2b843c459871f4a4034bca",
+        "9edd1bd3ee36dfc20b99afc9b6727ca9bc61d9b7a9f0ad938d60f53a9ef9bd80"
+      ]
+    },
+    {
+      "id": "y2021q49",
+      "hash": "8dcb437dfea984f3b64791b900688747073b1d45bdefe106bf697d93ee0c90b0",
+      "pointHashes": [
+        "34f06c477b57f93da1b5fa2fb8feffd59074caf26c84931421be51bd08979af8",
+        "77fffa658088d13093ad254fa1fc03747cc6a5fae8d2da2945d436e7bb4932e4",
+        "b3448efa25f27e64cdcd8b484d0e1cc666dd7ba949e0949572308418fba80085",
+        "942bc729c66bf373820a8278e7fe0d50edb4ed0aa3ed6c97bec4d3ff5e462aea",
+        "0af421c496220586269d1c82d5ed2a99f4f066cfbf1bd3d36bfd83a9802008fd"
+      ]
+    },
+    {
+      "id": "y2021q50",
+      "hash": "fc3f5382e082d80375f1d1e142bd54820ce2c2f8687d4047ebfa17e18d54849c",
+      "pointHashes": [
+        "709e54c3aae27d6b9e949c37abcbb013b06caf570d885fb9b0e4df5fa962634f",
+        "3c4d483ba4c1b28e9dd4016a9b44efa82f4784480e00f1160e39d78b18d84c5a",
+        "9ccdac29e1eeb519f442f16287cf0a12ef611fb67cbab22528bcde37955effdf",
+        "9791f803e64fd62a683650750bf38602ee608d6849a305afc4bf527fd4d65232",
+        "6dfe0e721ec044587a0931666df924244979f95b5ef27b9247d72d5e09bb4f7c",
+        "387926c2f9da6557dfce3a13a9dd0e512215cd8c38444f8544f2856355f94928",
+        "ea83cd20397b60041c0416a1346581f19450fe2d9d70e49d89b25d2027a78c10",
+        "e8ff7ed2e9e7849c0ef62083b2683601e5c80142d9b86447345bd61eea520e8c",
+        "0ae8bb4577181bbf12c7cbd10faed46a28203b923e129758372024a6800d55fd"
+      ]
+    },
+    {
+      "id": "y2025q50",
+      "hash": "8977f4de98662ff53c79b22767f4d2b8230018b612796218f0b30dba637b6a86",
+      "pointHashes": [
+        "6ac000433fdfe3562824b740f035e15936b02656fcd66d2cbcaac2bf2146b9be",
+        "35bc8d391258afc05be146760fff5535f88465eb6ac7f52abafe39b2115ceef1",
+        "352c66e667f640911859ca53b0ae24c7468032574d3cfba354442b5ecc6d7c50",
+        "e931d98f9832e95aceb3cf4980b8d4b04bf275e83af64a993ae427a8d422e0f6",
+        "f52fea47ccf7abf8f084cf1da165b1524b3cdf14e4c16d948358b8278c5f8a2c",
+        "c654f2a2dfcfad2fbcee7c5fae0258a9d47363dfc29ac4a8e159d4370bf5cc96"
+      ]
+    },
+    {
+      "id": "y2022q59",
+      "hash": "713f36f08458077a1e91f967c2dda666df0a348206828b50258587f22304bc4a",
+      "pointHashes": [
+        "c92cefe783eab6437f5d085efd846b880791414ca833f00947f3b0a3928cb3b1",
+        "75b2b4084a114cee6f6e8548e9b633704edd209eb3b1ca26ff792867496f9397",
+        "2cdbc364372b305047e6e440b0913328c323d5c6a9811cdfe46cf32d0f2adeb0",
+        "ac9cf0558f815341754438589667b9ea91724ef41dff3ed80d3df2ef70de297e",
+        "48675f5cf4af0db8d6d06196c55a563259d1eae730965688b65e6b627375af87",
+        "cd8e103fad63f47663281a9f03dd4ef049ebcffa9830c879b82a86475c175d93",
+        "8d6f898032b0396b34355a8647e56162cb96904a870f4ede4ee3d8a6949be7b5"
+      ]
+    },
+    {
+      "id": "y2020q57",
+      "hash": "d1e0e04c292f96d29e64aff00255d3fcd08a4eff1385956bae8bc8466ccb26bd",
+      "pointHashes": [
+        "76725b8f9c1c96b7a61943edeb682a7f18168d36cc999b28b6378f238140b1a1",
+        "dcfb01076781d5589f163a10f408c75c4985a0be7621647fce0b4483d7586189",
+        "ca5f56518d8369e3120cbb7100d1a904f9391a57a80a8c0fdebf36dc87676a76",
+        "f9f692a951034354324ca2403f10358378cf6dfea10cb8a1cecc31113ffeaf05",
+        "7d16f76ef0bd75a406253a67f03c5d79521168145d6ed45ed0f5441d478cacc3",
+        "675681df60a2f739ede851f03eec86891a49cb6bddb651dd0432a1ed6eeca4ee",
+        "c734ade05c764af50281310a459aeaceec1eb323a2493962bad2904069c4e0e1",
+        "0d24b63eae3271bdd3179d52fcc603580025e566d709cc59456d944d22f9dfda",
+        "2ed5b6ce8ff90fdb13cfeeddf8eb9e7c10028455471bb0096e8aeb0e8b457cda",
+        "389a0e17e28cb44220415de34460cfac639fc060b173d444b6de533a5dbb2757",
+        "4eea30f0ad23943012b919374674cb90c70ecd327fe3b004f335a9f94d756f54"
+      ]
+    },
+    {
+      "id": "y2020q47",
+      "hash": "6e5efb824af764520b804993124ee7e7d1d86423b2a60a8701eaadc365808bc1",
+      "pointHashes": [
+        "ba778cb5c8eec0b2c06a5c9d7c38d02c46003e2dbbad213b54b7b9c2eefd966c",
+        "93015a863a5a8ff26a0772726abe74242f5cbcd20b13bd6d1828ea5cc6b26404",
+        "94ee89653f93899c0ec7113cf362b8054bf769062cdbf88d2fdd437901cbee45",
+        "c5d7908f3d8c8eff5c764b5c09513cbdc413a9709d681ab14b5bc690e3fbc4a4",
+        "d875e7c1a36142ddbf095fc11cccf4cb7c5b671703452c9f52a55fab0e4f7c2e",
+        "115013229a9b853dd978d71ccdc6e75240e83a5f53ef704cbbd29ccdb3fa1ccd",
+        "09f22769a90e4b09a751d0a359e082f808750bf06eda6a1fae94d6fb3ea8d40a"
+      ]
+    },
+    {
+      "id": "y2022q61",
+      "hash": "d704ddefb6d21800f3b4670477abd249e7f3800b60bffdf5495640c1608841f2",
+      "pointHashes": [
+        "ec3a05cedd82d31220e0b74b1b2b98db27f3ab8a5235c312003f6a9d87376ffc",
+        "5766cca5268123b96de9ddafaa97949adcf0f59dbe74875d8f7b9977f44a8aa0",
+        "4299c6dbac741ce610b57ccdb064cf951035f66315da07fb43bbde6baadad449",
+        "20d60b9f097811abbf8c2e90e28380d8aa531f05b3141ab6d44c538edbe10e19"
+      ]
+    },
+    {
+      "id": "y2024q59",
+      "hash": "02886a0d253b05f8b2ccb024679f75056c92386bba0ea15c13541295beca0b95",
+      "pointHashes": [
+        "fa53dff4fccc306302db25bdadba229d2eb7ff5928957afaac0acf3e6f8d75f1",
+        "617d2c41fdcd2b62f48ed23affe23564d8d9e81ba950ecf189b4f1c16e3897a7",
+        "7ebd1640e7b2d9b25375e8b38cbfe802510c5eb1f4d01eaa82dc406e72d52c10",
+        "44ef3e9c797f2d0962474ec512fb6fd7e6cda9414014d5c1434b1d2e1c67e850",
+        "ddc13521ed7ee5623fbc758cfeae47afdde1c5569a77e4d6319c342e98633d9d",
+        "53be46838f96142b2d59dede9b58f971b5274214d3a57a37fa84f3678b713e62",
+        "9ef7e4a2d399e8dbb3bb781aafb3c438e89bdd2ee18c68bf9c7379cd9cde621c",
+        "6e200bfa23ca545f382acf93cbcf0b977db93f95d061d06bd6f17248b7b1ee15",
+        "232d3b61201b8688c4dcb15effbf4e0f7d7ee12861a0bd40b5e81de6f3110b4d",
+        "069fa5d13db4610afcf3602d66fb14485ba9c993dcf1fee27371e6309853caad"
+      ]
+    },
+    {
+      "id": "y2020q52",
+      "hash": "6c549307406c77031d764bf4818c53b05d8135962bd480075ace171ebeeea46a",
+      "pointHashes": [
+        "4d2d58a4da1cbf30280a5d2eb83c4cc4cce33fab26595bf2f08a46331375cdaf",
+        "754b57b01dcd2d12d2a70b61e63a2d7fbd6632d7d27648f3e1468fe4460bf280",
+        "cd9462523a0b72795e5c7ce83bb0e6e81ef4e5cbe1ee0d0d8830ae807aa6ef73",
+        "eb13afe3608f96a5d26b3f7cc29a3c5d243f934d628c9de4e5c4af1092ce3037",
+        "70f610263ed0dec5b4297ae7d71d8115ddb22bd3aebab9b01fe727fd2553c041",
+        "25db49b3412a517b43cdb26eb8b227dc26ac35425f4632c035fa9a3368f7db64",
+        "8e962101600b6297492ba4ff7c96ddfa9af07e6c150a5e8edf24c23ee5dcbee2",
+        "6f9afef6f0552daf640a965e67e7dc5c1db672a745f6a9c8e79f2c3465507215"
+      ]
+    },
+    {
+      "id": "y2025q52",
+      "hash": "3e045a99f99fa729bce4fa34420f4be01ecea6c8a91d055b38a862561bbc9345",
+      "pointHashes": [
+        "fbbabf76243daae71461d43b85505a2223cb6c6a897c2ba031630bfacb52edce",
+        "5a3d857c3cb9b6429156656dbfb9e2d59f8aab745b304992c2cc1a9cd3c93cfe",
+        "49c5e26202f247577eedad50445fdbae11d35140b8bf536ea3a96866153c8534",
+        "c7ecf17bd04c4a71500f13f5c5bab3752dfca4eca77b4ac284a88f3607c594f4",
+        "86575a1ceced371360e7b924e72b397be052dd408ba44cf1891c88f270a31c42",
+        "1282f2fc08f79f4c9300cd7fad3ee4bdb55b8b6c7c3ea673c5bf9670825fc774",
+        "235c7438376cd7537148d6a07ccb4d19aa5dd1dc081bf0396863fcb877c7bbd2",
+        "cf143c5c5b672ce6371671f486cfa05c09334055e429c0e9a28a3abf4acdeb09",
+        "9abc250162f6aefacaa7df3201a157d149d16f145bd3c59e65e31d7fc08d8816",
+        "82e7a8a2aa9912260f4c9ff02da25025994ce722ff5371842351866848d28f11"
+      ]
+    },
+    {
+      "id": "y2021q25",
+      "hash": "1a42f4e861d05648d87c3dc929b6bbc996eb73730287c4f30d36d2b139362f77",
+      "pointHashes": [
+        "e943c2c42f641e487359e7c5da3d63aa39e770022efdca9c20f59c92a8528a73",
+        "0a63bca0e325cd29f5e4f8be963a93f203845bd2990af00f62c43eac53ba4f14",
+        "e97a42ae3847842567ec817e5342b575dc7928c05b51394e2b465bdd49af08b5",
+        "f1de3760077fc7ea6e8c8b4ba7ce4963ee810883bb0c688db6ede843dec45f50",
+        "aa0d0ddd2a2fef3730d3bca801c5da89d3a4eced846992fb0652dd865965905c",
+        "e521b6eda89e10b779bd9ffb242cb7a64a00ef23ac37d5ad814b877c10498dbb",
+        "5eb404ac506d772543109b2707fd5960535dde502ab54a431f4011e4b141618b",
+        "2aba626d5fc6ecda262e26b0d916dc7ab5a524c081f67592136bc3c1e44e680d",
+        "9fb827bf7f5108b477bcd52e5a61ed257742100626dfde6c14d1b01cf4a8892c"
+      ]
+    },
+    {
+      "id": "syllabus-excel-multikey-sort",
+      "hash": "f36b80b2895c270a2e5122eb943cc5acdc25126bc757e8d1bc0e77658a5f7b2d",
+      "pointHashes": [
+        "974088dd82a0650ae643e8f5c9e8f30c7a844490eb45d4dfc0979fbf0b1660d5",
+        "d5b1b3ceaface0ca1fc34bccc8b3a1450e697b039aa037baa061b0e3ea7c9c3f",
+        "ce620520074bbc3e8d839597ef2046915ca47283bf6bbbd4948010dc7efe8415",
+        "88675087adfc969ebe9bbc4ae6ed79c3fb875bee966a5bd77ce6d39b3d68ee60",
+        "c30a1c05ed08e03bfdbaf218f35ba25c50de17c367293ccaed2eab77b8a25bf6"
+      ]
+    },
+    {
+      "id": "y2026q51",
+      "hash": "e4d7f0a097fdaeeee627241a0164c6d6eaa2c3ade48fde9eea450ee129e04b96",
+      "pointHashes": [
+        "754d4fe69658d54e3cc33295e5ba1f56476ff5cc344498a81cda11e71fb3b15b",
+        "6689a654fd1a18a07bc0b0658290787051b8f731e36fd36a63204503d996e297",
+        "15ac2f75bb6a72b3ef132391d52163db49712a20dc99a27ce267896608460699",
+        "f2a7c571f074e5f457091d946760defec6dc9da63689c4a515202067a1817308",
+        "7d1f83e2749c795ca6a7d05312474751d6ea3dc4b7a58078b021519c80823edc",
+        "89597f51d44a62efd6c0c0cb60a630616f50c63aedcd1cb81ae62ca4ec649a18",
+        "d512b39e406f5101643b2d958896806ff1f3b0bd234b1865e9a385d0415f0127",
+        "e89deda00eb2de930a009606ef72bbfee9eb888d0ce96dac96b9f8f545830d3d",
+        "25d8f1e33045a70e70de2ba78b966e3864072124e9b238527408da222c06fbbe",
+        "94002aeea314405017ee6d02947d896cda3e71e683e5f0b52ece24501fb37a09"
+      ]
+    },
+    {
+      "id": "y2020q9",
+      "hash": "c38f9941a330a0f4b888f4fa3953a291b7d2363db42e9e8218aa11637745c5ff",
+      "pointHashes": [
+        "20f602d068a9e0abba3b4f22437aef5f1db6bc312bb4bc9c7f97157d8811b0ee",
+        "d1a6bd2bb8aba4837aeed4ab83415c9e46e1bff6a5e8eb1b2818dfeffd8cb2d8",
+        "eee8e87f35b986678bd06048e06335b9885dc6e515ac871655acce7cd6882655",
+        "394b54ef8accaa1e53048df7aa88f4f214bfbcc55171bf1940106c10fa1d997e",
+        "370006e740d03d7effe0672403034ec491b79fa8ad40814d6be8aef137d6d342",
+        "12658ac844481d41964106089144484e84312415b2dec1bc06682c7f0e8862ae",
+        "0f02a7701d6f252ae3a41268e21d708d8e41e8ee58d0c7a42ab5980255e3e998",
+        "3f16102a25523c3b3dd43156e62f4c99201dc6a2b8c56c26fc598ecbe4add71b",
+        "9c0549f1075233d065dd9e54172e9052debb7d40b9292b34c099a1da2a1993b7"
+      ]
+    },
+    {
+      "id": "y2020q49",
+      "hash": "3a2f1b857d4cc5d377c1894718e36329898ba0a6b0b065caa8afdf174c8fc144",
+      "pointHashes": [
+        "7017468642a73b1678091a9d12b51c58083b37e51b43e21ce1d13ae85313813d",
+        "7ca61b600f7ec55073e41590b4e9d8569dbb98623fbf29214c5ad4abdb1efac6",
+        "88ef5478dbb9347adec32aed8d594dd86ff4554e28877417a3e6c71a0fd4349b",
+        "068a121cfe0a18a27edcdabad23e8ee6d3bdfd38d2bd4053a56de74e2614224b",
+        "a9db6b152c69d8c28d882dd62376dfaaceb0e871db0d9b998660833afc10f6f9",
+        "4745871324622b4854121e67b0cf270559d5c7beec97a49440080f0de00ae28e",
+        "90788f819b453b2ade0f7f0c6b5ede385bb2f99c24df03e051fb4a32fb87309a",
+        "6d75603eab4ec33c44af27b9ce9a474613fb2fb54e9d40c5660ff5e5cbc01d03"
+      ]
+    },
+    {
+      "id": "y2020q58",
+      "hash": "0c6e42f1a77ed540303bc8e72ac9a8a0e01dea1d21b0e7042bde01b181b2cd17",
+      "pointHashes": [
+        "298c6660bef9e5cbf5cc7ecc4c07054d2db032c171bdce62af6607576966c8e2",
+        "d6905f91ebb6e6f2d44c87cec08f0e7e7981bbc250f90db3d5936f2225fde1d4",
+        "d437abcb9f24ac909c272b8a7ea536181dd220291c6374e3c74806e8fe5a4104",
+        "22f34d6e9d61258adcf65e800845f648451a4eb5bd99dd13a845746e4773eb07",
+        "8e382d6edcfb9b53ae276ebea39347e16df8d009af51ef5367aeec47b4f59c0e",
+        "bc8a88bf0a6b5a809a5d2ba545caf5e15f7e36e27a2b572a6a8e8963c8298fc6",
+        "3410bc4cb9240740bd10ed421b492b7e8c40798b55df226bfb7e11fe69788d6c",
+        "dc07565c9719a329cf8c96ab8b27832161525ab8f6365fd2ee3c527a1ae32068",
+        "3eccca95e4a81a7d832a1613dae07cf7ae27b303b732fef1d95006856774c531"
+      ]
+    },
+    {
+      "id": "y2023q57",
+      "hash": "2309a3711adc3f54272b3c3c0359fdcfd5dfbc6147f8fbf1b7e4800bf3b88827",
+      "pointHashes": [
+        "8d7db4cc822c48f00f155eefd19e66d164f786fe173036d48a8a8fdac440f49a",
+        "300bed7396a7394be44c40b54845ee9c9ec84d6427a456644956dfecd353f915",
+        "58a386a9b4528f5593087cfd61145a4a449fd312777bb3361946a73c93cf7f53",
+        "a86499d832b72b2fd5a7bff9f5de3d3e0371308ade3a57ee1b74dbc89d37c522",
+        "b64e2c8417d14739186a4f55864711a981c6b2d394b615e7821b9b77e3be6b95",
+        "7e3e9477ebfb7974f31a81fa41244b1e63588d429e8c9e0b2c49d4fe69992b78",
+        "6bb8b86376b0d8be183bb192e6dd4d1a0fdc04e30f043ebdd5bfe056953b99c7"
+      ]
+    },
+    {
+      "id": "y2024q67",
+      "hash": "1168787a9a8b3088797ebd19f2b0ec3c288dc6dbc649d6eccc908edf85faa21e",
+      "pointHashes": [
+        "2ccbf5037b5d433735a3626ddc3497110f75aa71fb30bca64abaa3cfea19d5e8",
+        "12032f33d08276d6d74339569db3f627f99e6c3df561098c1118a45c2972213a",
+        "fc7d9b4343cfda0c4f9a99a7f7be553cf24d69180f1a8e94f66bc4f682cdba79",
+        "ac3ff7efa38a202a8990d74fb0b9074dc955ff02e6d63360d488a5f743fbe832",
+        "6624fd6dae20952afa809622bf22d1b3f852fb1f94951e9212c7a25ce63c3d2c",
+        "439f020b06416971f5bf039f154d38e4278e5bf09136abb72845c65634acc840",
+        "ca93e15afe142ebec3f5b570d66e4a5350e77e7d20f214939c5c28e8b06b47d8",
+        "67f56d622545e4ed3ec0e68418da707e31b20f9625a741bb86d1ad49db38bd13",
+        "8dfaa893d220501bd00fd36ff1445a8d75b697ff1f3777593eb78befe908ed5b",
+        "c0cd9a90a0a549e01dedfc43da87d49701658e827bd5fd9623a256866cfaf830",
+        "27df9f049bba5a60b2470d7a4fb1f5412f83ac3a7753e5cc3308bce1cf308232"
+      ]
+    },
+    {
+      "id": "syllabus-excel-whatif-table",
+      "hash": "4c86778855046973bff46b05964d1e28db531efd3d660763fb771796e2d5432a",
+      "pointHashes": [
+        "8ff1c2b0b2a4156f300af49d774b1160086fd4ed7dcb007290e5a542cacd4507",
+        "2633babbe9ef10532c178260de0f8b205e626ca538419887c0a564f38a23d3b0",
+        "e3afde8a9729d3301d98bc5e1eebdff1d264a17e992cade89ac3e02be31ae1b0",
+        "698324df86f070c3466f45489ad49a4863930e067aab47bef44aa5805c29b258",
+        "8db70d2bc34ed3df663c099256a54413b4d762274aece630dd1b976fb66530b7",
+        "f912522903e8a37d39b89d20838ddb3d33f7f450ff81d1779ba45b636433181d"
+      ]
+    },
+    {
+      "id": "y2021q58",
+      "hash": "65179491c6c499c03cf8338b32be22db6f1a3829ff011a0b2f6a6e6d20a70a58",
+      "pointHashes": [
+        "8c960cf2e99ef12f32e7f6e05fc68e0b699df3a8351021eadd61157c05d903df",
+        "34af5e44915261b25de8432cdcf03ef1dedc8b8524bc5d726d1762e3908876e9",
+        "76de43081612601d8f71e779509da2a06549e7ba4105edd483ec2c17d5d3530e",
+        "694166abd3449ac906a55f620e7d0eda90533c4358eac10343f06e60c61b9135",
+        "29a52e58b23ee7509eec156221c973ca95e22eccdcf4ee814154f42605faf425",
+        "1b315148946086993ed8fa6c95ea6eff1e60f6ef2a12eb6cf6445924cb4d2592",
+        "d64bd5fefd2d587a3d1fa9ea51ff40711a197d81c3d658a734ff06b2dc5a46a7",
+        "d4045f75ebdb7fa7c021366c71201cf48cd70ac561cefb09f24dae0dadf4ced9",
+        "4e98363b592adb22a8bb0e06542ee21de51b02f86388fb0c86d8d299746518f6"
+      ]
+    },
+    {
+      "id": "y2020q59",
+      "hash": "87da6528fe813046a92be11a0e94ab7da69db005f23787b4d68022bcf24883bb",
+      "pointHashes": [
+        "78223f73be3ec43ea4b99e14587b8007210793fdfe91ab62f0fce678faeb9623",
+        "4f16caaa56cb0e3b1a163736d2d5b103123a9eb7b0074d25e8dab67812f83a9e",
+        "3c23bf03e6f8a2725ce1ab00d0079fa2f2c240e78f277da24979ab199cf8f0ee",
+        "c456c6cece425b818533533af770bf6a621afedccc529dd54a141c860fab61ca",
+        "7566d1834604fded788afbd52a3242cdbbf396957a780dbbfb088af4e1ed43ef",
+        "c39dfba144f216ac8679c09dfe70d4d9de01872ad4cbd70118446e8a9b08b378",
+        "9caec2a71b18f4f58fce19f91ea77deb87966305ebd25f5dcc51f33f73ca8c93",
+        "88ee7f8b62f62bea407d9383433b7c314e8d3fab825643fb0b66f6fcfe92884d",
+        "a7f43b519521365a46b23035639e0752785962978a11239959a05f174d9b27d4"
+      ]
+    },
+    {
+      "id": "y2021q52",
+      "hash": "75c8bdc8df7c1286a8a5e9eb0f735e97c5772bfc108dd75c97f0ce60fd2d20e5",
+      "pointHashes": [
+        "cbe95ab0ff1ff9a1097596860389004b9c8298e4517d7016ed9964a048d114ae",
+        "6028bccce943ab51adb522c9f76e89358caaec772479ac7e03f99bc23591ab07",
+        "c5fc12ed2e68f0f00916337e9fbcbac918fe32cb96ed4779e4707d7f215ab8e9",
+        "2df8c68793578680f59fd5a75d6b7875982441561b3f9d41d43fbaeaa51f541f",
+        "79897ade83fd8b53541674fb265949cd9506f7f8a942bf48a289a4e83a251dc6",
+        "a4aa53624a88bfda8bec22c007373bbca1a8468b0cd7026b006dfab2a541b49d",
+        "487cf3a9496fd80f33ac5c002658c8d9191e6a907c1312a74e74755288c7a551",
+        "5145a2f3cbd4f4d08ef014c8bfa11ee9bf5161c0cf453d5c51e06d14092ac256"
+      ]
+    },
+    {
+      "id": "y2025q51",
+      "hash": "bc6cc58d05f5c9c0f7a7771992d7589531da80a9c95c1af407399f17f4bdb958",
+      "pointHashes": [
+        "5ea76340195bdd5a0335b9f826371e74ffa5744cfbdf93df597f1f8e6f94bbbc",
+        "817fa19105aad945b77a8a88eb3499f27126c66403350f1373f6fae3d31a59a4",
+        "c4b7284e064cdeb04dbf647c547d02162699678f7347de1a62d431ca464e79c1",
+        "c8f0cfdcb5dc60dca2d6249e3e8b5c6d5467c9e0b16ac16ede11d44789d2d794",
+        "434e235c5ec248ff1391c8cd166807f646afea375b63e76a0d3993e35401dca2"
+      ]
+    },
+    {
+      "id": "y2026q52",
+      "hash": "5738cf179366f4d0c3f6a9d5b2da4c82086d4f43fe3ccb360d0954fccb160439",
+      "pointHashes": [
+        "4059942b7bcc2c3900eada79b5739d84f4b40d1597e946c49cb2f6fb49d337da",
+        "af623226907e29b232bbf060b3c5cee520120f98a0f0321660c072bf6490df53",
+        "f36ab067ee3843d7e7a2d8ecd9874b97646aad2484ba36e542bb5ee3f4f5946b",
+        "7e45d58d206c40b785a9b56c55c494afa3b3877c0f73609fef93c0840c75bb04",
+        "dbdcc1a29afec68a054f6ee4d5a2bfb484385e179180c8c85ad996240930569a",
+        "7620a582581232c78e4ab84c71e7ea63b200fb875fdbc5b5b410fb87a8fd56c8",
+        "0518c3b3b9b239ed04557191b753973aa2f157e6e5dc3c06b51a9aba068a1407",
+        "3f06038ff1b3f06f6c78a77bed26c5fbd887dc3a08a6a851c608e6e14e0726fb"
+      ]
+    },
+    {
+      "id": "y2024q68",
+      "hash": "c0e9f7efd98a469e46fdc0b3de02718828db491924c6e56a8ac7e4f0cdbd3688",
+      "pointHashes": [
+        "da5d9f6274089f7191fe1d10c9893e7677379fb5a5b5ffd6100d2e576ea5c52c",
+        "240f0f78dea0720090fcd7537a691898e6eecec6482a5dce071037ca1964e21b",
+        "811f66b30aad55a45e573f5b816e4314eda148d7a18ae9e16af9006db54087f3",
+        "1af93db354a05903c6c12977c7edf214ee1d175aecbb80378b65dcbd4c5b96bd",
+        "3bc639cf863f6e5626902b63ae8e33a46c1662292d5d2afb3d206d39bdf95872",
+        "c6e96d74f4a0082b9dd88a3f8bf7374a57fdeb880e9c04fddfd8dcb969b6efd8"
+      ]
+    },
+    {
+      "id": "syllabus-sparkline",
+      "hash": "530317fbaa300adfd8d51d3a8d956f5b162f277b5f2449e3f50507fb8ed6be70",
+      "pointHashes": [
+        "35005d308917264f06afcb0dd4f825e7226ab1960b2ff2e141bebc054cbc1712",
+        "70f4df3ba9cee1b5e0b4ea8a32e71b0b389ec5398f8b1a369b9ffcf902c693cd",
+        "b197ecd080f94e8314b20eb621c640272d51993c3ee275bac678ffc780f1e3c5",
+        "65d08e30d517510d39ef5fe9719ffdc714657f27e1824f82d459b8c72590233e",
+        "93b033ab0d16ae8fdd231aa4b54837335fb3ec0dc77dc8d4da1c271c140d029c"
+      ]
+    },
+    {
+      "id": "y2023q10",
+      "hash": "44944b82e48decc611a1942224728bb8451def432342c9e12e131656bd17670d",
+      "pointHashes": [
+        "b6cae2559032bd52d47bea83eb0ed9f03f9134dfb41db6c682b3a70b49d79e84",
+        "1a294a893bf7cb3940d1ac66386bb98ed26bed4576e2337d08ca596095457a36",
+        "aa2129ab698a8514e5cd3d32a3ee858be5e784ee230741e53699d69b1a66b327",
+        "e9e5dfde9d8da014127dab4727005687956c07b99fed4700bb08e75816de6171",
+        "8f008d91ad19620d5501f47ed9a0d7b302cd01b3950e3382a8841c7a1060c0ab",
+        "436d3d1167e39f22c5157e00dac32e2b969ff35805c0cfedcaa3c57fd2500bbd",
+        "65098df8c30123bf4b8b1674f166efe25c7a054496a9e3fb8e6ef82848607733",
+        "3ded4405ccedd218bc6ff153361de4ebffcaada2f559a66c8b36c866e7dbc697",
+        "f3e3dba4c5a917cd2d7c86a602bd404a71c6c7ca57f7f837489cbf9cfe3516d6",
+        "5b6c279a345448d4f62eb96c5aed593703eae3a9a50d5f6e07db51fd53727090",
+        "6d404fc03e62070bb9324e5bbcf13d72d5a2876a9b008ee80bbc579f059ea6cd",
+        "0623e8dc612b1ac2b590ea99f666c3605a57bb356c5b50710ffd396208a324b8"
+      ]
+    }
+  ]
+}
