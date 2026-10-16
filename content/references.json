@@ -1177,6 +1177,18 @@
     [
       "Microsoft：建立超链接或动作并在放映中核对（按正文所述版本条件使用）",
       "https://support.microsoft.com/en-us/powerpoint/training/add-a-hyperlink-to-a-slide"
+    ],
+    [
+      "Microsoft：段落分组与逐字母呈现（含2016）",
+      "https://support.microsoft.com/en-us/powerpoint/animate-or-make-words-appear-one-line-at-a-time-in-powerpoint"
+    ],
+    [
+      "Microsoft：文字动画的段落、字词和字符单位",
+      "https://learn.microsoft.com/en-us/office/vba/api/powerpoint.animationsettings.textuniteffect"
+    ],
+    [
+      "Microsoft：动画刷复制动画（含2016）",
+      "https://support.microsoft.com/en-us/powerpoint/duplicate-animations-with-the-animation-painter"
     ]
   ],
   "y2023q13": [
@@ -1941,6 +1953,10 @@
     [
       "Microsoft：插入媒体前确认来源（按正文所述版本条件使用）",
       "https://support.microsoft.com/en-us/powerpoint/insert-and-play-a-video-file-from-your-computer"
+    ],
+    [
+      "Microsoft：视频标牌框架与播放画面",
+      "https://support.microsoft.com/en-us/powerpoint/training/add-format-and-record-video-in-powerpoint"
     ]
   ],
   "merged-8": [
@@ -2435,6 +2451,10 @@
     [
       "Microsoft：共享、附件与打包的交付边界（按正文所述版本条件使用）",
       "https://support.microsoft.com/en-us/powerpoint/package-a-presentation-for-cd-or-usb-flash-drive"
+    ],
+    [
+      "Microsoft：PDF转换编辑及版式限制（含2016）",
+      "https://support.microsoft.com/en-us/word/training/edit-a-pdf"
     ]
   ],
   "syllabus-worksheet-protection": [
@@ -3043,6 +3063,10 @@
     [
       "Microsoft：先按关系创建SmartArt（按正文所述版本条件使用）",
       "https://support.microsoft.com/en-us/office/graphics-visuals/learn-more-about-smartart-graphics"
+    ],
+    [
+      "Microsoft：SmartArt逐个动画及效果选项（含2016）",
+      "https://support.microsoft.com/en-us/powerpoint/animate-your-smartart-graphic"
     ]
   ],
   "merged-12": [

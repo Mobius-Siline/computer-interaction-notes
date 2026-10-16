@@ -2262,3 +2262,50 @@ test('v72 Goal Seek rejects non-finite model inputs without a candidate or commi
  }
  e.dom.window.close();
 });
+
+// v73 adds seven explanations to four existing cards; no model or old identity changes.
+const pptV72=require('./powerpoint-v72-protection.json');
+const pptV73Additions={'merged-11':2,'syllabus-ppt-output':2,'y2023q35':2,'y2025q53':1};
+test('v73 seven appended points retain all v72 point identities and unchanged product bytes',()=>{
+ const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter5.json')));
+ assert.equal(notes.length,22);assert.deepEqual(notes.map(n=>n.id),pptV72.chapter5.map(n=>n.id));
+ for(const [i,n]of notes.entries()){
+  const b=pptV72.chapter5[i];assert.equal(n.points.length,b.count+(pptV73Additions[n.id]||0),n.id+' exact increment');
+  assert.equal(digest(JSON.stringify(n.points.slice(0,b.count))),b.pointsHash,n.id+' old text');
+  assert.equal(digest(JSON.stringify(['sources','keys','searchAliases','related'].map(k=>n[k]??null))),b.identityHash,n.id+' identity');
+  if(!pptV73Additions[n.id])assert.equal(digest(JSON.stringify(n)),b.noteHash,n.id+' unchanged card');
+  const groups=n.pointGroups?.flatMap(g=>g.indices)||n.points.map((_,i)=>i);assert.deepEqual([...groups].sort((a,b)=>a-b),n.points.map((_,i)=>i));
+  for(const old of b.groups||[]){const current=n.pointGroups.find(g=>g.title===old.title);assert.ok(current,n.id+' old group');assert.deepEqual(current.indices.filter(i=>i<b.count),old.indices);}
+ }
+ for(const [file,hash]of Object.entries(pptV72.protectedFiles))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
+ const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));
+ for(const [id,rows]of Object.entries(pptV72.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' reference prefix');if(!pptV73Additions[id])assert.deepEqual(refs[id],rows);}
+ assert.deepEqual(Object.keys(refs),Object.keys(pptV72.referencePrefixes));
+});
+test('v73 all seven appended anchors render and are indexed by their new teaching keywords',()=>{
+ const e=env(5),index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json')));
+ const cases=[['merged-11',15,'字词/字母'],['merged-11',16,'动画刷'],['syllabus-ppt-output',9,'PDF修改边界'],['syllabus-ppt-output',10,'打包播放环境'],['y2023q35',5,'标牌框架'],['y2023q35',6,'放映时隐藏'],['y2025q53',8,'逐个动画']];
+ for(const [id,i,keyword]of cases){const anchor=`${id}--point-${i}`,p=e.d.getElementById(anchor);assert.ok(p,anchor);assert.ok(p.textContent.includes(keyword),anchor+' rendered keyword');const entry=index.find(x=>x.id===id);assert.ok(entry.fields.some(f=>f.anchor===anchor&&JSON.stringify(f).includes(keyword)),anchor+' searchable');
+  assert.ok(e.w.NOTE_SEARCH.search(index,keyword).find(n=>n.id===id)?.matches.some(m=>m.anchor===anchor),anchor+' search result');
+  const input=e.d.getElementById('search-input');input.value=keyword;input.dispatchEvent(new e.w.Event('input',{bubbles:true}));e.d.getElementById('open-drawer').click();const link=e.d.querySelector(`#drawer a[href="#${anchor}"]`);assert.ok(link,anchor+' directory');link.click();assert.equal(e.d.activeElement.id,anchor,anchor+' focus');
+ }
+ e.d.getElementById('clear-search').click();
+ for(const b of pptV72.chapter5)for(let i=0;i<b.count;i++)assert.ok(e.d.getElementById(`${b.id}--point-${i}`));
+ assert.equal(JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))).chapters[5].models,20);e.dom.window.close();
+});
+test('v73 exact inverse rejects altered approved fields and leaves unauthorized changes for historical guards',()=>{
+ const projection=require('./v73-protection.cjs'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter5.json')));
+ const validateNote=n=>{const old=projection.noteToV72(n),row=pptV72.chapter5.find(r=>r.id===n.id);assert.equal(digest(JSON.stringify(old)),row.noteHash,n.id+' exact baseline');};
+ for(const n of notes)validateNote(n);
+ const target=notes.find(n=>n.id==='merged-11');
+ for(const mutate of [n=>n.points[0]+='changed',n=>n.points[15]+='changed',n=>n.pointGroups.at(-1).indices.reverse(),n=>n.pointPresentation[15].title+='changed',n=>n.trigger+='changed']){const n=structuredClone(target);mutate(n);assert.throws(()=>validateNote(n));}
+ const other=structuredClone(notes.find(n=>n.id==='y2020q10'));other.points[0]+='changed';assert.throws(()=>validateNote(other));
+ const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json'))),validateRefs=r=>{const old=JSON.parse(projection.projectFileToV72('content/references.json',JSON.stringify(r,null,2)+'\n'));assert.deepEqual(old,pptV72.referencePrefixes);};validateRefs(refs);
+ for(const i of [0,refs['merged-11'].length-1]){const r=structuredClone(refs);r['merged-11'][i][1]+='changed';assert.throws(()=>validateRefs(r));}
+ const index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV72(x))),pptV72.searchHash);validateSearch(index);
+ for(const id of ['merged-11',index.find(x=>!pptV73Additions[x.id]).id]){const changed=structuredClone(index);changed.find(x=>x.id===id).title+='changed';assert.throws(()=>validateSearch(changed));}
+ const config=fs.readFileSync(path.join(root,'site.config.json'));assert.equal(JSON.parse(config).version,73);assert.equal(JSON.parse(projection.projectFileToV72('site.config.json',config)).version,72);
+ for(const version of [72,74])assert.throws(()=>projection.projectFileToV72('site.config.json',JSON.stringify({...JSON.parse(config),version},null,2)+'\n'));
+ assert.throws(()=>projection.projectFileToV72('content/chapter5.json',JSON.stringify(notes)),'noncanonical JSON');
+ assert.throws(()=>projection.noteToV72(projection.noteToV72(target)),'double projection');
+});

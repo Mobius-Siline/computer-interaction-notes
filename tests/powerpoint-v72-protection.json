@@ -1,0 +1,5276 @@
+{
+  "baseCommit": "38a079c54017167f366ad88394e73181842fe559",
+  "baseTree": "31ad3d64485e8fff5381449c563f6904875bfde1",
+  "chapter5": [
+    {
+      "id": "y2020q10",
+      "count": 8,
+      "pointsHash": "e109839a300c18cc703fee65824d5cc17faed96b9fe27b43b96c00489bd80b43",
+      "identityHash": "3a0b21b8c47d5e6e96a948f0633cb8ec1dcb48d87319e1b441696b2c5558e2ab",
+      "groups": [
+        {
+          "title": "先认识对象与窗口",
+          "indices": [
+            5,
+            4,
+            6
+          ]
+        },
+        {
+          "title": "按编辑与观看任务选择视图",
+          "indices": [
+            0,
+            1,
+            7,
+            2
+          ]
+        },
+        {
+          "title": "备注页的编辑边界",
+          "indices": [
+            3
+          ]
+        }
+      ],
+      "noteHash": "6038474f70ac1e6a6d3537f74fea4f9f51679b11d9c5dca8156cb719ab526a36"
+    },
+    {
+      "id": "y2023q45",
+      "count": 6,
+      "pointsHash": "4567bed2d8e0209a6f6d2abec8ebf62c79f6d350aef219b744ada9c6e5c62467",
+      "identityHash": "315d89a102ae942f5311d3b3d8af86bb0d3860188c396636c5603f0e1d7abc02",
+      "groups": [
+        {
+          "title": "区分文稿、放映与旧版保存",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "模板的保存与使用",
+          "indices": [
+            0,
+            4
+          ]
+        },
+        {
+          "title": "启用宏的文件类型与安全设置",
+          "indices": [
+            1,
+            5
+          ]
+        }
+      ],
+      "noteHash": "9a9045f5e4b04faa155b7edd09d5bf34194fff6ead47c81c451d46b4ef4f5263"
+    },
+    {
+      "id": "y2024q12",
+      "count": 9,
+      "pointsHash": "c761cd3480a5d6a64d69d44731a29388da94cde8de100a0b892aba0c601b9d32",
+      "identityHash": "bff16e97adfa88ec47c22016b1f7a6a3d07cfd3e5d60c70f2e1bc4dcdf9aaa92",
+      "groups": [
+        {
+          "title": "文件与单页的新建层级",
+          "indices": [
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "title": "选择、移动与复制整页",
+          "indices": [
+            4,
+            5,
+            2
+          ]
+        },
+        {
+          "title": "版式、重设与重用",
+          "indices": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "noteHash": "9e76f0bc09e614bf57d71f01db31264c84d6d7b04ca7d5bb01fd7b66f029c45a"
+    },
+    {
+      "id": "y2020q12",
+      "count": 6,
+      "pointsHash": "e8b219846d3c082ae7c4d9a93f7a097f72b63a662674e071ca548b4c0f7b1e68",
+      "identityHash": "4010b8e6649f5a3c12e05ff112df252b8f3f226227fc63c66e688230b6f65cf2",
+      "groups": [
+        {
+          "title": "在编辑视图选对对象再删除",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "title": "隐藏页面、导航访问与临时黑屏",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "noteHash": "eda11325c816d80953d14e3ca5922fe4f8605fb3c1e3e4484e7064b1f533acb0"
+    },
+    {
+      "id": "y2025q10",
+      "count": 7,
+      "pointsHash": "099de90d5af2985b5f5866dd7820b50ae0a95f4c244b03223a065b6aa5242c99",
+      "identityHash": "33b1786d6f2968f7e08163aa321d43bd95399149ad056bd9ba79677fc9b4e2f5",
+      "groups": [
+        {
+          "title": "建立节与组织页面",
+          "indices": [
+            5,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "title": "选区范围和放映导航",
+          "indices": [
+            3,
+            2,
+            6
+          ]
+        }
+      ],
+      "noteHash": "9d15a95d3648106f475ec1afc5a9e1a6e305f202ab0c1c6420fbf942e3e06085"
+    },
+    {
+      "id": "y2021q10",
+      "count": 7,
+      "pointsHash": "4bce39c0086cf27d7f367ab178d3f1087711de3209b66e00e52df450d5ba0a27",
+      "identityHash": "038ae807c0aefac4261b810fb72c367644fcc4f5122d99e91b3aed4f78b3b563",
+      "groups": [
+        {
+          "title": "先有内容容器，再输入文字",
+          "indices": [
+            4,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "title": "文字、段落与其他内容对象",
+          "indices": [
+            5,
+            1,
+            6
+          ]
+        }
+      ],
+      "noteHash": "908dbdd8acbe8c7895162b2866eb05513928182c746338c4137549112416f90c"
+    },
+    {
+      "id": "y2026q54",
+      "count": 4,
+      "pointsHash": "23592ad948f6d8f0202079eb7400055fd95e5f7e54e53a781cd4dc4664de6b20",
+      "identityHash": "95a22c5da8e4df94d28f10d9af81d15169a1d1b9f387faf4d7464c228b1c309d",
+      "groups": null,
+      "noteHash": "0057e332212b50fcc0bc1c75b53bec6ffb3612b1465fd20dc2194ef275005da2"
+    },
+    {
+      "id": "y2026q53",
+      "count": 6,
+      "pointsHash": "61eb7f48c04afb79d3e7e2f33fca0e72c4e5e1e4eb99f79ba014ae82baca176d",
+      "identityHash": "0a33806fce8dcec2c3c1b6d9aedc5a816458473879104db4d74431756e5a879a",
+      "groups": [
+        {
+          "title": "插入、尺寸与裁剪",
+          "indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "替换同一对象并核对效果",
+          "indices": [
+            2,
+            0,
+            3,
+            1
+          ]
+        }
+      ],
+      "noteHash": "997fb5e68d5512764888675eb50500ee2511ccaab3cea8e385b279c9d43c937f"
+    },
+    {
+      "id": "y2024q26",
+      "count": 9,
+      "pointsHash": "9ff3f42cf7c77d18a45d30a1338c41a09d85b3c9e3243c0178e9516759be3eec",
+      "identityHash": "9928c95d760496c3aee93e86fc08a049de0d38d130c785c584251419457de822",
+      "groups": [
+        {
+          "title": "从创建到选择、对齐与层次",
+          "indices": [
+            7,
+            3,
+            4
+          ]
+        },
+        {
+          "title": "格式复制、旋转与组合",
+          "indices": [
+            8,
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "title": "艺术字与SmartArt的转换边界",
+          "indices": [
+            2,
+            6
+          ]
+        }
+      ],
+      "noteHash": "9f4ffa2280e7157f2efd1860275f99ae52a02be0ea82f6f81d070f17993ea443"
+    },
+    {
+      "id": "y2025q53",
+      "count": 8,
+      "pointsHash": "8ad98cb5ff3fdf40bf198158f1778d0a5e078389b5054b6fbbf5ebf40b93d278",
+      "identityHash": "94e57f00babbfa33c13ceb59edadfac4ebd9a8de9e593d2af1bff8313dfbae6b",
+      "groups": [
+        {
+          "title": "创建图形并辨认结构",
+          "indices": [
+            5
+          ]
+        },
+        {
+          "title": "调整节点层级、顺序或新增节点",
+          "indices": [
+            6,
+            0,
+            3
+          ]
+        },
+        {
+          "title": "选中节点后改外形或建立链接",
+          "indices": [
+            4,
+            1,
+            7,
+            2
+          ]
+        }
+      ],
+      "noteHash": "b670be3a89d20ed97913bb4c75634c67be2028606ccbb05c67c15a4966b2770d"
+    },
+    {
+      "id": "y2022q72",
+      "count": 3,
+      "pointsHash": "4d9410fb70bad327909d75263c316deaac034209ddc4000a971d6c06c02a0ff9",
+      "identityHash": "958c724337a15a23393c29040824072d96847df208f6a546532322db1b70150c",
+      "groups": null,
+      "noteHash": "b09857f82f5aa583ea36d8caf05dab4945154ef619b1e77cc456bdee5a00b0b6"
+    },
+    {
+      "id": "y2020q53",
+      "count": 7,
+      "pointsHash": "e0a426a787d852168602af9d94b7ace88174e790f009f570604beb7081ebffcd",
+      "identityHash": "e45747d642078ef261e727c0a0fe4acfa87180b17e10d60b9fd25bce3e16638c",
+      "groups": [
+        {
+          "title": "主题、模板和版式先分清",
+          "indices": [
+            5,
+            6,
+            2
+          ]
+        },
+        {
+          "title": "选择页面并限定主题范围",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "多主题与母版归属",
+          "indices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "noteHash": "ff2065270cb9df1cf8a20b9e0e9adb0aea2856a2f97b0deff6381e65c79520a5"
+    },
+    {
+      "id": "y2020q11",
+      "count": 10,
+      "pointsHash": "b302f0ee5be15840cf09f6f527c47e5480fe49adbfa2bd07ed9df8b8edded1ff",
+      "identityHash": "7b5fe69593d9c98fd130fbe7f164930878a81c8c670aca1c7c9665f9b4e6999f",
+      "groups": [
+        {
+          "title": "母版、版式与页面的继承范围",
+          "indices": [
+            0,
+            1,
+            6
+          ]
+        },
+        {
+          "title": "先确定层级，再修改与验证",
+          "indices": [
+            8,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "主题变化、背景图形与页脚",
+          "indices": [
+            4,
+            5,
+            9,
+            7
+          ]
+        }
+      ],
+      "noteHash": "efda5bf1922b05717531f5a4bc26d4e9165b3f5da21a0efd12763541699282e9"
+    },
+    {
+      "id": "y2020q54",
+      "count": 7,
+      "pointsHash": "04af848978c269a73e9977f61efb58e32261c79ea468fea0d7728d9aea286307",
+      "identityHash": "718878e751776e8678dd58da0031fc739f927518704422886583c6812bb67ff4",
+      "groups": [
+        {
+          "title": "先确定画布大小与输出层级",
+          "indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "背景填充与透明度",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "当前页、全部应用与重置",
+          "indices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "noteHash": "0ed8784bd3156160dbd85b03bb024bcd1f815ea212d4fb92227fee2dc2829e68"
+    },
+    {
+      "id": "merged-11",
+      "count": 15,
+      "pointsHash": "2f81372d8bfb1888a3d8ae93085eb228d0c24398a5257a8f2cca07e74f194e18",
+      "identityHash": "39c24cc1d923dfa9976f968a3d9b6ee8b574827e888eb8d7a1bbfacb03c3410a",
+      "groups": [
+        {
+          "title": "先确定整页还是页内对象",
+          "indices": [
+            10,
+            0,
+            12
+          ]
+        },
+        {
+          "title": "切换持续时间与换片条件",
+          "indices": [
+            1,
+            2,
+            9
+          ]
+        },
+        {
+          "title": "对象动画的追加、时序和触发",
+          "indices": [
+            5,
+            3,
+            4,
+            6,
+            11
+          ]
+        },
+        {
+          "title": "动作、超链接与预览边界",
+          "indices": [
+            13,
+            7,
+            8,
+            14
+          ]
+        }
+      ],
+      "noteHash": "8dfcda403fc9679f35c750e7b89e87497c58356825824139a375ab2c3cc603a9"
+    },
+    {
+      "id": "merged-12",
+      "count": 5,
+      "pointsHash": "2cd71328b0dcd8b92ea3502bf1b900a5aafce0654f776604ca02c453e0e063f9",
+      "identityHash": "0fe947d565ded57a80762cfe82a43673a2ad217502a1f47d4d592d50e27b93eb",
+      "groups": [
+        {
+          "title": "先建立与保留图表结构",
+          "indices": [
+            4,
+            0,
+            2
+          ]
+        },
+        {
+          "title": "再按系列或类别组织动画",
+          "indices": [
+            3,
+            1
+          ]
+        }
+      ],
+      "noteHash": "dffcdffe071551545af73a4af777d9a3fe8cf5e6443cd8a9b731834830b2b1e6"
+    },
+    {
+      "id": "y2023q13",
+      "count": 10,
+      "pointsHash": "68a25ca0c22d752165fbcaf65ec9e5b36f1b5e56c7612b4120d37be695f883e3",
+      "identityHash": "2d2842fd4b91e39df1e454c4fea9b0d9e7383baf755d6a0a89bc5fa35c8fc656",
+      "groups": [
+        {
+          "title": "先确定如何放映",
+          "indices": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "排练、累计与保存计时",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "正式采用计时与录制边界",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "noteHash": "862c85278262c1a31bdf5107d23f2e748a52ac806946e57369c19e6bb85df5e7"
+    },
+    {
+      "id": "y2026q55",
+      "count": 6,
+      "pointsHash": "37398d67ed792617f5d8bb3f3167ffae7749b911623b10e6a682b8078d8f533b",
+      "identityHash": "e39d609974daf95821a5b7959c765c1335b7402c6f66bcb1a296780081a7cb79",
+      "groups": [
+        {
+          "title": "编辑方案引用与独立播放顺序",
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "核对多个方案与放映并返回",
+          "indices": [
+            4,
+            5
+          ]
+        }
+      ],
+      "noteHash": "02315ba53995297fbd107244037bfd951fd174e86ec0f7ed3918d22458a69961"
+    },
+    {
+      "id": "y2023q35",
+      "count": 5,
+      "pointsHash": "93e7059b0fcd5d6f240c4efb22ed2407ff370ccd1cdb21c5fb59ee43b260fb1f",
+      "identityHash": "b7d30d5f5d759d10532815662ee99ee8b9d289dcdb99b6329426c04677e9943f",
+      "groups": [
+        {
+          "title": "先插入，再设开始与播放范围",
+          "indices": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "title": "裁剪、跨页、循环与返回开头",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "noteHash": "dac91b3b0f2942bb9bec24e7ba61c0efcde5bb7cfe708ef5acc20fd094d04b04"
+    },
+    {
+      "id": "y2024q65",
+      "count": 6,
+      "pointsHash": "f376071c50e1801f394cf82512c946f147a885b61a6f082a41c438dd3407a1de",
+      "identityHash": "82e303687326a2bd6f137e532baaf1918df341b8f3e7d0ca5010ea7e50f330c2",
+      "groups": [
+        {
+          "title": "编号启用、母版位置与标题页例外",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "自动日期、固定日期与页脚文字",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "noteHash": "3b727d259ec133a35813a8877bcdda3ce6aa9e298031eaf62a4fbc9594363570"
+    },
+    {
+      "id": "syllabus-ppt-output",
+      "count": 9,
+      "pointsHash": "3dad4d65801858ec6b06a5fbe009ae93eff6584f27e3f4a18eb5f04801765b89",
+      "identityHash": "9b59d22672ba721d98c5c2d4175b92e709459367c84cac244098c8f997e7e71e",
+      "groups": [
+        {
+          "title": "确定范围与输出内容",
+          "indices": [
+            3,
+            0,
+            5
+          ]
+        },
+        {
+          "title": "讲义布局、纸面与母版",
+          "indices": [
+            4,
+            6
+          ]
+        },
+        {
+          "title": "共享与导出后核对",
+          "indices": [
+            1,
+            7,
+            2,
+            8
+          ]
+        }
+      ],
+      "noteHash": "ba7613427784709ce6c14f0fe58a5873aae89515ea12597a46702bb9cf9dbd3d"
+    },
+    {
+      "id": "y2024q46",
+      "count": 3,
+      "pointsHash": "1736e989be61b436504f608d16d9fb19bc82b173348fa20a2ab06de0db2ab239",
+      "identityHash": "ce92c012cbc02f2b8a3da0d4d15c6104b82cbbf7f62799be1a59e746c93586c6",
+      "groups": null,
+      "noteHash": "3943800950e43a661a14c53c2ae7b0c7eb64fa0d4d7c934dd99ffec55f8ed2de"
+    }
+  ],
+  "referencePrefixes": {
+    "merged-3": [
+      [
+        "NIST：二进制前缀",
+        "https://physics.nist.gov/cuu/Units/binary.html"
+      ],
+      [
+        "Microsoft：像素格式与位深",
+        "https://learn.microsoft.com/en-us/windows/win32/wic/-wic-codec-native-pixel-formats"
+      ],
+      [
+        "Microsoft：位图文件头",
+        "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-header-types"
+      ]
+    ],
+    "y2025q2": [
+      [
+        "RFC 20：ASCII原始码表",
+        "https://www.rfc-editor.org/rfc/rfc20.html"
+      ],
+      [
+        "IBM：EUC-CN编码说明",
+        "https://www.ibm.com/docs/en/aix/7.2.0?topic=sets-euccn"
+      ],
+      [
+        "Unicode：UTF编码形式与BOM",
+        "https://unicode.org/faq/utf_bom.html"
+      ],
+      [
+        "Unicode：技术介绍",
+        "https://www.unicode.org/standard/principles.html"
+      ],
+      [
+        "Microsoft：字体选择与字体回退",
+        "https://learn.microsoft.com/en-us/globalization/fonts-layout/fonts"
+      ],
+      [
+        "Unicode：GB18030支持的编码范围（2001年资料，仅用于基础编码区别）",
+        "https://www.unicode.org/L2/L2001/01314-FAQ-GB18030.htm"
+      ]
+    ],
+    "y2026q41": [
+      [
+        "UCR：进制转换课程",
+        "https://www.cs.ucr.edu/~ehwang/courses/cs120a/00winter/binary.pdf"
+      ],
+      [
+        "Cornell：小数乘2转换",
+        "https://www.cs.cornell.edu/courses/cs3410/2025sp/assignments/minifloat/instructions.html"
+      ],
+      [
+        "CMU：二进制小数课程",
+        "https://www.cs.cmu.edu/afs/cs/academic/class/15213-s12/www/lectures/04-float-4up.pdf"
+      ]
+    ],
+    "merged-1": [
+      [
+        "Cornell：基本计算机系统",
+        "https://www.cs.cornell.edu/courses/cs316/2007fa/Lectures/Lec7_memoryProc_web.pdf"
+      ],
+      [
+        "IBM：CPU组成",
+        "https://www.ibm.com/think/topics/central-processing-unit"
+      ],
+      [
+        "Intel：RAM工作方式",
+        "https://www.intel.com/content/www/us/en/tech-tips-and-tricks/computer-ram.html"
+      ],
+      [
+        "图灵1936年论文：计算机器与通用机器模型",
+        "https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf"
+      ],
+      [
+        "计算机历史博物馆：1945年EDVAC报告",
+        "https://www.computerhistory.org/timeline/1945/"
+      ]
+    ],
+    "y2024q41": [
+      [
+        "RISC-V：官方基础指令集",
+        "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html"
+      ],
+      [
+        "Cornell：机器指令及执行课程",
+        "https://www.cs.cornell.edu/courses/cs3410/2016fa/slides/05-cpu-bw.pdf"
+      ]
+    ],
+    "y2026q3": [
+      [
+        "Cornell：存储器与处理器",
+        "https://www.cs.cornell.edu/courses/cs316/2007fa/Lectures/Lec7_memoryProc_web.pdf"
+      ],
+      [
+        "Micron：Flash存储技术说明",
+        "https://www.micron.com/about/blog/memory/nand/flash-forward-celebrating-40-years-of-memory-innovation"
+      ],
+      [
+        "ST：EEPROM应用说明",
+        "https://www.st.com/resource/en/application_note/an2540-eeprom-emulation-in-str91xfxx-devices-stmicroelectronics.pdf"
+      ]
+    ],
+    "y2022q4": [
+      [
+        "New Mexico Tech：总线与内存课程",
+        "https://www.ee.nmt.edu/~erives/308_13/Lecture25_S13.pdf"
+      ],
+      [
+        "USC：字节寻址与数据总线课程",
+        "https://ee.usc.edu/~redekopp/ee457/slides/EE457Unit7b_Interleaving_Notes.pdf"
+      ]
+    ],
+    "y2025q1": [
+      [
+        "Intel：时钟频率说明",
+        "https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html"
+      ],
+      [
+        "Cornell：机器结构课程",
+        "https://www.cs.cornell.edu/courses/cs3410/2016fa/slides/05-cpu-bw.pdf"
+      ]
+    ],
+    "y2020q2": [
+      [
+        "Microsoft：Window Features",
+        "https://learn.microsoft.com/en-us/windows/win32/winmsg/window-features"
+      ],
+      [
+        "Microsoft：Keyboard Input Overview",
+        "https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input"
+      ]
+    ],
+    "y2020q3": [
+      [
+        "Free up drive space in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows"
+      ],
+      [
+        "Microsoft：Windows File Recovery",
+        "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-file-recovery"
+      ],
+      [
+        "Microsoft：Restore deleted files or folders in OneDrive（含Windows回收站还原）",
+        "https://support.microsoft.com/en-us/onedrive/restore-deleted-files-or-folders-in-onedrive"
+      ],
+      [
+        "Microsoft：Delete a file",
+        "https://support.microsoft.com/en-us/office/collab-files/delete-a-file"
+      ],
+      [
+        "IFileOperation::SetOperationFlags",
+        "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setoperationflags"
+      ],
+      [
+        "Keyboard shortcuts in Windows",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ]
+    ],
+    "y2020q24": [
+      [
+        "Keyboard shortcuts in Windows",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      [
+        "Microsoft：Shell Clipboard Formats",
+        "https://learn.microsoft.com/en-us/windows/win32/shell/clipboard"
+      ],
+      [
+        "IDropTarget::DragOver",
+        "https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover"
+      ],
+      [
+        "Handling Shell Data Transfer Scenarios",
+        "https://learn.microsoft.com/en-us/windows/win32/shell/datascenarios"
+      ],
+      [
+        "Microsoft：DeleteFile的只读、权限与共享删除条件",
+        "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-deletefile"
+      ],
+      [
+        "Will dragging a file result in a move or a copy?",
+        "https://devblogs.microsoft.com/oldnewthing/20041112-00/?p=37323"
+      ]
+    ],
+    "merged-4": [
+      [
+        "Naming Files, Paths, and Namespaces",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      ],
+      [
+        "Common file name extensions in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows"
+      ],
+      [
+        "File Attribute Constants",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants"
+      ],
+      [
+        "DeleteFile function",
+        "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-deletefile"
+      ],
+      [
+        "How to encrypt a file or folder",
+        "https://support.microsoft.com/en-us/windows/security/encryption/how-to-encrypt-a-file-or-folder"
+      ],
+      [
+        "File encryption",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/file-encryption"
+      ],
+      [
+        "[MS-EFSR] 1.3 Overview",
+        "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-efsr/4892c610-4595-4fba-a67f-a2d26b9b6dcd"
+      ],
+      [
+        "cipher",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cipher"
+      ],
+      [
+        "File sharing over a network in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows"
+      ],
+      [
+        "Managing IIS Log File Storage / Enable Folder Compression",
+        "https://learn.microsoft.com/en-us/iis/manage/provisioning-and-managing-iis/managing-iis-log-file-storage"
+      ]
+    ],
+    "y2026q35": [
+      [
+        "File Explorer in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      [
+        "Windows libraries",
+        "https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-libraries"
+      ],
+      [
+        "Opening a Library in Windows Explorer gives error that it is no longer working / KB 2895090",
+        "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/no-longer-working-error-library-windows-explorer"
+      ]
+    ],
+    "y2025q33": [
+      [
+        "Microsoft：Using the clipboard",
+        "https://support.microsoft.com/en-us/windows/apps/using-the-clipboard"
+      ],
+      [
+        "Microsoft：Handling Shell Data Transfer Scenarios",
+        "https://learn.microsoft.com/en-us/windows/win32/shell/datascenarios"
+      ],
+      [
+        "Microsoft：Shell Clipboard Formats",
+        "https://learn.microsoft.com/en-us/windows/win32/shell/clipboard"
+      ],
+      [
+        "Microsoft：2018年10月更新引入剪贴板历史",
+        "https://blogs.windows.com/windowsexperience/2018/10/02/find-out-whats-new-in-windows-and-office-in-october/"
+      ]
+    ],
+    "merged-5": [
+      [
+        "use the navigation pane in word",
+        "https://support.microsoft.com/en-us/word/use-the-navigation-pane-in-word"
+      ],
+      [
+        "format or customize a table of contents in word",
+        "https://support.microsoft.com/en-us/word/format-or-customize-a-table-of-contents-in-word"
+      ],
+      [
+        "Microsoft：撤消、恢复或重复操作",
+        "https://support.microsoft.com/en-us/office/foundations-experiences/undo-redo-or-repeat-an-action"
+      ],
+      [
+        "Microsoft：并排查看和比较文档",
+        "https://support.microsoft.com/en-us/word/view-and-compare-documents-side-by-side"
+      ],
+      [
+        "Microsoft：自定义或创建样式",
+        "https://support.microsoft.com/en-us/word/customize-or-create-new-styles"
+      ],
+      [
+        "Microsoft：添加文档标题",
+        "https://support.microsoft.com/en-us/word/add-a-heading-in-a-word-document"
+      ]
+    ],
+    "y2023q55": [
+      [
+        "check spelling and grammar in office",
+        "https://support.microsoft.com/en-us/office/check-spelling-and-grammar-in-office"
+      ],
+      [
+        "Microsoft：Show word count",
+        "https://support.microsoft.com/en-us/word/training/show-word-count"
+      ],
+      [
+        "Microsoft：Turn AutoCorrect on or off in Word",
+        "https://support.microsoft.com/en-us/word/turn-autocorrect-on-or-off-in-word"
+      ],
+      [
+        "Microsoft：Add or remove AutoCorrect entries in Word",
+        "https://support.microsoft.com/en-us/word/add-or-remove-autocorrect-entries-in-word"
+      ]
+    ],
+    "y2025q48": [
+      [
+        "find and replace text in word",
+        "https://support.microsoft.com/en-us/word/training/find-and-replace-text-in-word"
+      ],
+      [
+        "find and replace text within an email message or item",
+        "https://support.microsoft.com/en-us/outlook/find-and-replace-text-within-an-email-message-or-item"
+      ],
+      [
+        "Microsoft：Replace Text",
+        "https://support.microsoft.com/en-us/word/replace-text"
+      ],
+      [
+        "Microsoft：Find.Execute method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.find.execute"
+      ]
+    ],
+    "y2020q41": [
+      [
+        "link to previous",
+        "https://support.microsoft.com/en-us/word/link-to-previous"
+      ],
+      [
+        "customize page numbers and their formats in different word document sections",
+        "https://support.microsoft.com/en-us/word/customize-page-numbers-and-their-formats-in-different-word-document-sections"
+      ],
+      [
+        "Microsoft：页眉页脚进入退出",
+        "https://support.microsoft.com/en-us/word/training/insert-a-header-or-footer"
+      ],
+      [
+        "Microsoft：首页不同与单页修改",
+        "https://support.microsoft.com/en-us/word/change-or-delete-a-header-or-footer-on-a-single-page"
+      ],
+      [
+        "Microsoft：链接与页码重编不是同一设置",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.headerfooter.linktoprevious"
+      ],
+      [
+        "Microsoft：续前节与起始编号",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.pagenumbers.restartnumberingatsection"
+      ],
+      [
+        "Microsoft：首页不显示页码不等于不计数",
+        "https://support.microsoft.com/en-us/word/training/insert-page-numbers"
+      ],
+      [
+        "Microsoft：页码域与手工数字",
+        "https://support.microsoft.com/en-us/word/field-codes-page-field"
+      ],
+      [
+        "Microsoft：页码位置、字体与对齐",
+        "https://support.microsoft.com/en-us/word/add-page-numbers-to-a-header-or-footer-in-word"
+      ]
+    ],
+    "y2020q43": [
+      [
+        "adjust indents and spacing in word",
+        "https://support.microsoft.com/en-us/word/adjust-indents-and-spacing-in-word"
+      ],
+      [
+        "indent the first line of a paragraph",
+        "https://support.microsoft.com/en-us/word/training/indent-the-first-line-of-a-paragraph"
+      ],
+      [
+        "Microsoft：Use Line and Page Breaks settings in Word",
+        "https://support.microsoft.com/en-us/word/line-and-page-breaks"
+      ]
+    ],
+    "y2020q44": [
+      [
+        "use section breaks to change the layout or formatting in one section of your word document",
+        "https://support.microsoft.com/en-us/word/use-section-breaks-to-change-the-layout-or-formatting-in-one-section-of-your-word-document"
+      ],
+      [
+        "Microsoft：分栏宽度、间距和分隔线",
+        "https://support.microsoft.com/en-us/word/adjust-column-widths-on-a-page"
+      ],
+      [
+        "Microsoft：分栏作用于当前节",
+        "https://support.microsoft.com/en-us/word/columns-dialog-box"
+      ],
+      [
+        "Microsoft：分栏符作用与快捷键",
+        "https://support.microsoft.com/en-us/word/insert-a-column-break"
+      ],
+      [
+        "Microsoft：分页/分栏快捷键",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ]
+    ],
+    "y2020q61": [
+      [
+        "change page orientation to landscape or portrait",
+        "https://support.microsoft.com/en-us/word/training/change-page-orientation-to-landscape-or-portrait"
+      ],
+      [
+        "use section breaks to change the layout or formatting in one section of your word document",
+        "https://support.microsoft.com/en-us/word/use-section-breaks-to-change-the-layout-or-formatting-in-one-section-of-your-word-document"
+      ],
+      [
+        "Microsoft：修改节的起始类型",
+        "https://support.microsoft.com/en-us/word/change-a-section-break"
+      ],
+      [
+        "Microsoft：删除分节符的结果",
+        "https://support.microsoft.com/en-us/word/delete-a-section-break"
+      ],
+      [
+        "Microsoft：页面设置对象与属性",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.pagesetup"
+      ],
+      [
+        "Microsoft：方向的应用范围",
+        "https://support.microsoft.com/en-us/word/print-with-landscape-orientation-in-word"
+      ],
+      [
+        "Microsoft：页边距入口",
+        "https://support.microsoft.com/en-us/word/training/change-margins"
+      ],
+      [
+        "Microsoft：分页/分栏快捷键",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：手动分页符删除与自动分页区别",
+        "https://support.microsoft.com/en-us/word/remove-a-page-break-in-word"
+      ]
+    ],
+    "y2021q56": [
+      [
+        "save a word document as a template",
+        "https://support.microsoft.com/en-us/word/save-a-word-document-as-a-template"
+      ],
+      [
+        "file formats for saving documents",
+        "https://support.microsoft.com/en-us/word/file-formats-for-saving-documents"
+      ],
+      [
+        "Microsoft：Create a template",
+        "https://support.microsoft.com/en-us/word/create-a-template"
+      ],
+      [
+        "Microsoft：Open XML Formats and file name extensions",
+        "https://support.microsoft.com/en-us/office/vba/open-xml-formats-and-file-name-extensions"
+      ],
+      [
+        "Microsoft：Customize or create new styles",
+        "https://support.microsoft.com/en-us/word/customize-or-create-new-styles"
+      ],
+      [
+        "Microsoft：Document.UpdateStylesOnOpen property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.document.updatestylesonopen"
+      ],
+      [
+        "Microsoft：Document.UpdateStyles method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.document.updatestyles"
+      ],
+      [
+        "Microsoft：Change a theme and make it the default in Word or Excel",
+        "https://support.microsoft.com/en-us/office/foundations-experiences/change-a-theme-and-make-it-the-default-in-word-or-excel"
+      ]
+    ],
+    "y2022q24": [
+      [
+        "using the ruler in word",
+        "https://support.microsoft.com/en-us/word/using-the-ruler-in-word"
+      ],
+      [
+        "Microsoft：Adjust indents and spacing",
+        "https://support.microsoft.com/en-us/word/adjust-indents-and-spacing"
+      ]
+    ],
+    "y2023q52": [
+      [
+        "add a heading in a word document",
+        "https://support.microsoft.com/en-us/word/add-a-heading-in-a-word-document"
+      ],
+      [
+        "Microsoft：Customize or create new styles",
+        "https://support.microsoft.com/en-us/word/customize-or-create-new-styles"
+      ],
+      [
+        "Microsoft：WdStyleType enumeration (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.wdstyletype"
+      ],
+      [
+        "Microsoft：Style.LinkStyle property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.style.linkstyle"
+      ],
+      [
+        "Microsoft：Style.BaseStyle property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.style.basestyle"
+      ],
+      [
+        "Microsoft：Style.NextParagraphStyle property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.style.nextparagraphstyle"
+      ],
+      [
+        "Microsoft：RunProperties Class",
+        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.runproperties?view=openxml-3.0.1"
+      ],
+      [
+        "Microsoft：Font.Reset method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.font.reset"
+      ],
+      [
+        "Microsoft：ParagraphFormat.Reset method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.paragraphformat.reset"
+      ],
+      [
+        "Microsoft：Keyboard shortcuts in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：Style.AutomaticallyUpdate property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.style.automaticallyupdate"
+      ]
+    ],
+    "y2020q62": [
+      [
+        "repeat table header on subsequent pages",
+        "https://support.microsoft.com/en-us/word/repeat-table-header-on-subsequent-pages"
+      ],
+      [
+        "Microsoft：Set or change table properties",
+        "https://support.microsoft.com/en-us/office/security-privacy/set-or-change-table-properties"
+      ],
+      [
+        "Microsoft：Set table cells to expand with contents in Word",
+        "https://support.microsoft.com/en-us/word/set-table-cells-to-expand-with-contents-in-word"
+      ],
+      [
+        "Microsoft：Split a table in Word",
+        "https://support.microsoft.com/en-us/word/split-a-table-in-word"
+      ]
+    ],
+    "y2020q63": [
+      [
+        "set or change table properties",
+        "https://support.microsoft.com/en-us/office/security-privacy/set-or-change-table-properties"
+      ],
+      [
+        "align text left or right center text or justify text on a page",
+        "https://support.microsoft.com/en-us/word/align-text-left-or-right-center-text-or-justify-text-on-a-page"
+      ],
+      [
+        "Microsoft：Rows.Alignment property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.rows.alignment"
+      ],
+      [
+        "Microsoft：Resize a table, column, or row",
+        "https://support.microsoft.com/en-us/word/resize-a-table-column-or-row"
+      ],
+      [
+        "Microsoft：Convert text to a table or a table to text",
+        "https://support.microsoft.com/en-us/word/convert-text-to-a-table-or-a-table-to-text"
+      ],
+      [
+        "Microsoft：Set table cells to expand with contents in Word",
+        "https://support.microsoft.com/en-us/word/set-table-cells-to-expand-with-contents-in-word"
+      ]
+    ],
+    "y2022q69": [
+      [
+        "linked objects and embedded objects",
+        "https://support.microsoft.com/en-us/word/linked-objects-and-embedded-objects"
+      ],
+      [
+        "copy from excel to another office program",
+        "https://support.microsoft.com/en-us/word/copy-from-excel-to-another-office-program"
+      ]
+    ],
+    "y2024q8": [
+      [
+        "use a formula in a word table",
+        "https://support.microsoft.com/en-us/word/use-a-formula-in-a-word-table"
+      ],
+      [
+        "Microsoft：Resize a table, column, or row",
+        "https://support.microsoft.com/en-us/word/resize-a-table-column-or-row"
+      ],
+      [
+        "Microsoft：Delete a table",
+        "https://support.microsoft.com/en-us/word/delete-a-table"
+      ],
+      [
+        "Microsoft：Delete a row, column, or cell from a table",
+        "https://support.microsoft.com/en-us/word/delete-a-row-column-or-cell-from-a-table"
+      ],
+      [
+        "Microsoft：Convert text to a table or a table to text",
+        "https://support.microsoft.com/en-us/word/convert-text-to-a-table-or-a-table-to-text"
+      ],
+      [
+        "Microsoft：Sort the contents of a table",
+        "https://support.microsoft.com/en-us/word/sort-the-contents-of-a-table"
+      ],
+      [
+        "Microsoft：Insert a table",
+        "https://support.microsoft.com/en-us/word/training/insert-a-table"
+      ],
+      [
+        "Microsoft：Use a screen reader to insert a table in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/use-a-screen-reader-to-insert-a-table-in-word"
+      ],
+      [
+        "Microsoft：Move or copy a table",
+        "https://support.microsoft.com/en-us/word/move-or-copy-a-table"
+      ],
+      [
+        "Microsoft：Set or change table properties",
+        "https://support.microsoft.com/en-us/office/security-privacy/set-or-change-table-properties"
+      ],
+      [
+        "Microsoft：Rows.Alignment property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.rows.alignment"
+      ],
+      [
+        "Microsoft：Add a cell, row, or column to a table in Word",
+        "https://support.microsoft.com/en-us/word/add-a-cell-row-or-column-to-a-table-in-word"
+      ],
+      [
+        "Microsoft：Keyboard shortcuts in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：Merge or split cells in a table",
+        "https://support.microsoft.com/en-us/word/merge-or-split-cells-in-a-table"
+      ],
+      [
+        "Microsoft：Cells.Merge method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cells.merge"
+      ],
+      [
+        "Microsoft：Cell.Split method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cell.split"
+      ],
+      [
+        "Microsoft：Cells.Split method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cells.split"
+      ],
+      [
+        "Microsoft：Split a table in Word",
+        "https://support.microsoft.com/en-us/word/split-a-table-in-word"
+      ],
+      [
+        "Microsoft：Cell.Delete method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cell.delete"
+      ],
+      [
+        "Microsoft：WdDeleteCells enumeration (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.wddeletecells"
+      ]
+    ],
+    "y2025q47": [
+      [
+        "wrap text around a picture in word",
+        "https://support.microsoft.com/en-us/word/training/wrap-text-around-a-picture-in-word"
+      ],
+      [
+        "wrap text and move pictures in word",
+        "https://support.microsoft.com/en-us/word/wrap-text-and-move-pictures-in-word"
+      ],
+      [
+        "Microsoft：InlineShape object (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.inlineshape"
+      ],
+      [
+        "Microsoft：Move WordArt, a text box, or shape in Word",
+        "https://support.microsoft.com/en-us/word/move-wordart-a-text-box-or-shape-in-word"
+      ],
+      [
+        "Microsoft：Shape.LockAnchor property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.shape.lockanchor"
+      ],
+      [
+        "Microsoft：Group shapes, pictures, or other objects in Word",
+        "https://support.microsoft.com/en-us/word/group-shapes-pictures-or-other-objects-in-word"
+      ],
+      [
+        "Microsoft：InlineShape.Select method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.inlineshape.select"
+      ],
+      [
+        "Microsoft：Change the size of a picture, shape, text box, or WordArt in Word",
+        "https://support.microsoft.com/en-us/word/change-the-size-of-a-picture-shape-text-box-or-wordart-in-word"
+      ],
+      [
+        "Microsoft：Replace or delete a picture in Microsoft Office",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+      ],
+      [
+        "Microsoft：Use a screen reader to insert a picture or image in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/use-a-screen-reader-to-insert-a-picture-or-image-in-word"
+      ],
+      [
+        "Microsoft：Change default text wrap setting for images",
+        "https://support.microsoft.com/en-us/word/change-default-text-wrap-setting-for-images"
+      ],
+      [
+        "Microsoft：Options.PictureWrapType property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.options.picturewraptype"
+      ]
+    ],
+    "y2026q36": [
+      [
+        "Microsoft：Word组合要求每个对象都为非嵌入型",
+        "https://support.microsoft.com/en-us/word/group-shapes-pictures-or-other-objects-in-word"
+      ],
+      [
+        "move wordart a text box or shape in word",
+        "https://support.microsoft.com/en-us/word/move-wordart-a-text-box-or-shape-in-word"
+      ],
+      [
+        "Microsoft：Add shapes",
+        "https://support.microsoft.com/en-us/powerpoint/add-shapes"
+      ],
+      [
+        "Microsoft：Rotate or flip a text box, shape, WordArt, or picture in Word",
+        "https://support.microsoft.com/en-us/word/rotate-or-flip-a-text-box-shape-wordart-or-picture-in-word"
+      ],
+      [
+        "Microsoft：Change the colors in a text box or shape",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/change-the-colors-in-a-text-box-or-shape"
+      ],
+      [
+        "Microsoft：Add, copy, or remove a text box in Word",
+        "https://support.microsoft.com/en-us/word/add-copy-or-remove-a-text-box-in-word"
+      ],
+      [
+        "Microsoft：TextFrame object (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.textframe"
+      ],
+      [
+        "Microsoft：Set text direction and position in a shape or text box in Word",
+        "https://support.microsoft.com/en-us/word/set-text-direction-and-position-in-a-shape-or-text-box-in-word"
+      ],
+      [
+        "Microsoft：TextFrame.ValidLinkTarget method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.textframe.validlinktarget"
+      ],
+      [
+        "Microsoft：TextFrame.BreakForwardLink method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.textframe.breakforwardlink"
+      ],
+      [
+        "Microsoft：InlineShape.Select method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.inlineshape.select"
+      ],
+      [
+        "Microsoft：Change the size of a picture, shape, text box, or WordArt in Word",
+        "https://support.microsoft.com/en-us/word/change-the-size-of-a-picture-shape-text-box-or-wordart-in-word"
+      ],
+      [
+        "Microsoft：Replace or delete a picture in Microsoft Office",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+      ],
+      [
+        "Microsoft：Use a screen reader to insert a picture or image in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/use-a-screen-reader-to-insert-a-picture-or-image-in-word"
+      ]
+    ],
+    "y2022q71": [
+      [
+        "Microsoft：保护部分文档并设置编辑例外",
+        "https://support.microsoft.com/en-us/word/allow-changes-to-parts-of-a-protected-word-document"
+      ],
+      [
+        "Microsoft：Protect a Word document with a password",
+        "https://support.microsoft.com/en-us/word/protect-a-word-document-with-a-password"
+      ],
+      [
+        "Microsoft：Document.SaveAs2 method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.saveas2"
+      ],
+      [
+        "Microsoft：Remove a password from a document",
+        "https://support.microsoft.com/en-us/word/remove-a-password-from-a-document"
+      ],
+      [
+        "Microsoft：Make a document read only in Word",
+        "https://support.microsoft.com/en-us/word/make-a-document-read-only-in-word"
+      ],
+      [
+        "Microsoft：Word keyboard shortcuts",
+        "https://support.microsoft.com/zh-cn/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：Document.ReadOnlyRecommended property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.document.readonlyrecommended"
+      ],
+      [
+        "Microsoft：Help prevent changes to a final version of a file",
+        "https://support.microsoft.com/en-us/office/collab-files/help-prevent-changes-to-a-final-version-of-a-file"
+      ],
+      [
+        "Microsoft：Restrict access to documents with Information Rights Management in Word",
+        "https://support.microsoft.com/en-us/word/restrict-access-to-documents-with-information-rights-management-in-word"
+      ]
+    ],
+    "y2023q56": [
+      [
+        "track changes in word",
+        "https://support.microsoft.com/en-us/word/training/track-changes-in-word"
+      ],
+      [
+        "Microsoft：Compare document differences using the legal blackline option",
+        "https://support.microsoft.com/en-us/word/compare-document-differences-using-the-legal-blackline-option"
+      ],
+      [
+        "Microsoft：Combine document revisions",
+        "https://support.microsoft.com/en-us/word/combine-document-revisions"
+      ]
+    ],
+    "y2025q36": [
+      [
+        "Microsoft：邮件合并规则",
+        "https://support.microsoft.com/en-us/word/set-the-rules-for-a-mail-merge"
+      ],
+      [
+        "Microsoft：Use mail merge for bulk email, letters, labels, and envelopes",
+        "https://support.microsoft.com/en-us/word/use-mail-merge-for-bulk-email-letters-labels-and-envelopes"
+      ],
+      [
+        "Microsoft：Use mail merge to personalize letters",
+        "https://support.microsoft.com/en-us/word/use-mail-merge-to-personalize-letters"
+      ],
+      [
+        "Microsoft：Data sources you can use for a mail merge",
+        "https://support.microsoft.com/en-us/word/data-sources-you-can-use-for-a-mail-merge"
+      ],
+      [
+        "Microsoft：Mail merge using an Excel spreadsheet",
+        "https://support.microsoft.com/en-us/word/mail-merge-using-an-excel-spreadsheet"
+      ],
+      [
+        "Microsoft：MailMerge.CreateDataSource method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.mailmerge.createdatasource"
+      ]
+    ],
+    "y2020q48": [
+      [
+        "Fill series",
+        "https://support.microsoft.com/en-us/excel/enter-a-series-of-numbers-dates-or-other-items"
+      ],
+      [
+        "自动填充：数值样本与填充选项（含2016）",
+        "https://support.microsoft.com/en-us/excel/get-started/fill-data-automatically-in-worksheet-cells"
+      ],
+      [
+        "自定义序列：列表内容、建立和导入（含2016）",
+        "https://support.microsoft.com/en-us/excel/create-or-delete-a-custom-list-for-sorting-and-filling-data"
+      ]
+    ],
+    "y2022q58": [
+      [
+        "Microsoft：选择性粘贴的内容与运算选项",
+        "https://support.microsoft.com/en-us/excel/paste-options"
+      ],
+      [
+        "选择性粘贴：部分属性、转置与跳过空格（含2016）",
+        "https://support.microsoft.com/en-us/excel/paste-options"
+      ],
+      [
+        "运算方向：目标值加减乘除已复制值（Excel对象模型）",
+        "https://learn.microsoft.com/en-us/office/vba/api/excel.xlpastespecialoperation"
+      ]
+    ],
+    "y2023q11": [
+      [
+        "Move or copy worksheets",
+        "https://support.microsoft.com/en-us/excel/get-started/move-or-copy-worksheets-or-worksheet-data"
+      ]
+    ],
+    "y2023q60": [
+      [
+        "Find and replace",
+        "https://support.microsoft.com/en-us/excel/get-started/find-or-replace-text-and-numbers-on-a-worksheet"
+      ],
+      [
+        "Go To Special",
+        "https://support.microsoft.com/en-us/excel/find-and-select-cells-that-meet-specific-conditions-in-excel"
+      ]
+    ],
+    "y2024q57": [
+      [
+        "Find and replace",
+        "https://support.microsoft.com/en-us/excel/get-started/find-or-replace-text-and-numbers-on-a-worksheet"
+      ]
+    ],
+    "merged-10": [
+      [
+        "Relative absolute mixed references",
+        "https://support.microsoft.com/zh-cn/Excel/switch-between-relative-absolute-and-mixed-references"
+      ],
+      [
+        "RANK.EQ function",
+        "https://support.microsoft.com/en-us/excel/functions/rank-eq-function"
+      ],
+      [
+        "微软：检测公式错误（含Excel 2016）",
+        "https://support.microsoft.com/en-us/excel/detect-formula-errors-in-excel"
+      ],
+      [
+        "微软：SQRT与负数参数（含Excel 2016）",
+        "https://support.microsoft.com/en-us/excel/functions/sqrt-function"
+      ]
+    ],
+    "y2020q56": [
+      [
+        "MID function",
+        "https://support.microsoft.com/en-us/excel/functions/mid-function"
+      ]
+    ],
+    "y2020q57": [
+      [
+        "Microsoft：VLOOKUP参数与错误原因",
+        "https://support.microsoft.com/en-us/excel/functions/vlookup-function"
+      ],
+      [
+        "Microsoft：近似匹配返回不大于查找值的最大分档",
+        "https://support.microsoft.com/en-us/excel/look-up-values-with-vlookup-index-or-match"
+      ]
+    ],
+    "y2021q49": [
+      [
+        "Convert numbers stored as text",
+        "https://support.microsoft.com/en-us/excel/convert-numbers-stored-as-text-to-numbers-in-excel"
+      ]
+    ],
+    "y2021q51": [
+      [
+        "Microsoft：AVERAGEIF的条件与平均区域",
+        "https://support.microsoft.com/en-us/excel/functions/averageif-function"
+      ],
+      [
+        "Microsoft：平均值忽略空白但计入数值0",
+        "https://support.microsoft.com/en-us/excel/functions/average-function"
+      ],
+      [
+        "Microsoft：COUNTA计入空字符串与错误值",
+        "https://support.microsoft.com/en-us/excel/functions/counta-function"
+      ]
+    ],
+    "y2026q50": [
+      [
+        "Microsoft：SUMIF条件与求和区域",
+        "https://support.microsoft.com/en-us/excel/functions/sumif-function"
+      ],
+      [
+        "Microsoft：SUMIFS多条件同时成立",
+        "https://support.microsoft.com/en-us/excel/functions/sumifs-function"
+      ]
+    ],
+    "y2026q49": [
+      [
+        "AVERAGEIF function",
+        "https://support.microsoft.com/en-us/excel/functions/averageif-function"
+      ],
+      [
+        "SUM function",
+        "https://support.microsoft.com/en-us/excel/functions/sum-function"
+      ],
+      [
+        "Convert numbers stored as text",
+        "https://support.microsoft.com/en-us/excel/convert-numbers-stored-as-text-to-numbers-in-excel"
+      ]
+    ],
+    "y2020q47": [
+      [
+        "Merge and unmerge",
+        "https://support.microsoft.com/en-us/excel/get-started/merge-and-unmerge-cells-in-excel"
+      ],
+      [
+        "微软对象模型：Across表示逐行合并",
+        "https://learn.microsoft.com/en-us/office/vba/api/excel.range.merge"
+      ]
+    ],
+    "y2020q52": [
+      [
+        "Conditional formatting",
+        "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel"
+      ]
+    ],
+    "y2022q61": [
+      [
+        "Microsoft：选择性粘贴只复制批注",
+        "https://support.microsoft.com/en-us/excel/paste-options"
+      ],
+      [
+        "Microsoft：批注标记与复制操作",
+        "https://support.microsoft.com/en-us/excel/insert-comments-and-notes-in-excel"
+      ]
+    ],
+    "y2025q52": [
+      [
+        "Conditional formatting",
+        "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel"
+      ]
+    ],
+    "y2020q9": [
+      [
+        "Advanced filter",
+        "https://support.microsoft.com/en-us/excel/filter-by-using-advanced-criteria"
+      ]
+    ],
+    "y2020q58": [
+      [
+        "SUBTOTAL",
+        "https://support.microsoft.com/en-us/excel/functions/subtotal-function"
+      ],
+      [
+        "Insert subtotals",
+        "https://support.microsoft.com/en-us/excel/insert-subtotals-in-a-list-of-data-in-a-worksheet"
+      ]
+    ],
+    "y2021q58": [
+      [
+        "Microsoft：单变量求解须先建立依赖公式",
+        "https://support.microsoft.com/en-us/excel/use-goal-seek-to-find-the-result-you-want-by-adjusting-an-input-value"
+      ]
+    ],
+    "y2023q57": [
+      [
+        "Consolidate data",
+        "https://support.microsoft.com/en-us/excel/consolidate-data-in-multiple-worksheets"
+      ]
+    ],
+    "y2024q67": [
+      [
+        "PivotTable grouping",
+        "https://support.microsoft.com/en-us/excel/get-started/group-or-ungroup-data-in-a-pivottable"
+      ],
+      [
+        "Microsoft：透视表值区域、默认计数与同字段重复汇总",
+        "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+      ],
+      [
+        "微软：重命名透视表字段或项目（含Excel 2016）",
+        "https://support.microsoft.com/en-us/excel/rename-a-field-or-item-in-a-pivottable-or-pivotchart"
+      ],
+      [
+        "微软：透视表结果值与编辑限制",
+        "https://support.microsoft.com/en-us/excel/pivottable-insert-delete-error-message"
+      ]
+    ],
+    "y2026q51": [
+      [
+        "SUM function",
+        "https://support.microsoft.com/en-us/excel/functions/sum-function"
+      ],
+      [
+        "Advanced filter",
+        "https://support.microsoft.com/en-us/excel/filter-by-using-advanced-criteria"
+      ],
+      [
+        "Microsoft：SUBTOTAL的9、109及隐藏行规则",
+        "https://support.microsoft.com/en-us/excel/functions/subtotal-function"
+      ],
+      [
+        "Microsoft：自动筛选、多列交集与重新应用",
+        "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel"
+      ]
+    ],
+    "y2025q51": [
+      [
+        "Add chart data series",
+        "https://support.microsoft.com/en-us/office/add-a-data-series-to-your-chart"
+      ]
+    ],
+    "y2020q10": [
+      [
+        "Microsoft：备注页的编辑、打印与删除缩略图范围",
+        "https://support.microsoft.com/en-us/powerpoint/create-and-print-notes-pages"
+      ],
+      [
+        "Microsoft：按任务选择PowerPoint视图",
+        "https://support.microsoft.com/en-us/powerpoint/training/choose-the-right-view-for-the-task-in-powerpoint"
+      ],
+      [
+        "Microsoft：创建演示文稿的基础对象与操作（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/basic-tasks-for-creating-a-powerpoint-presentation"
+      ]
+    ],
+    "y2020q12": [
+      [
+        "Microsoft：隐藏或显示幻灯片",
+        "https://support.microsoft.com/en-us/powerpoint/hide-or-show-a-slide"
+      ],
+      [
+        "Microsoft：演示文稿放映快捷键",
+        "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations"
+      ]
+    ],
+    "y2020q11": [
+      [
+        "Microsoft：什么是幻灯片母版",
+        "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint"
+      ],
+      [
+        "Microsoft：在一个演示文稿中使用多个母版",
+        "https://support.microsoft.com/en-us/powerpoint/use-multiple-slide-masters-in-one-presentation"
+      ],
+      [
+        "Microsoft：添加、编辑或移除版式占位符",
+        "https://support.microsoft.com/en-us/powerpoint/add-edit-or-remove-a-placeholder-on-a-slide-layout"
+      ]
+    ],
+    "y2020q53": [
+      [
+        "Microsoft：移除或更改当前主题",
+        "https://support.microsoft.com/en-us/powerpoint/remove-or-change-the-current-theme"
+      ],
+      [
+        "Microsoft：在一个演示文稿中使用多个主题",
+        "https://support.microsoft.com/en-us/powerpoint/use-multiple-themes-in-one-presentation"
+      ],
+      [
+        "Microsoft：应用幻灯片版式与重设",
+        "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout"
+      ],
+      [
+        "Microsoft：母版与版式继承（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint"
+      ],
+      [
+        "Microsoft：模板与母版分别解决什么问题（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/understand-the-difference-between-powerpoint-templates-and-themes"
+      ]
+    ],
+    "y2020q54": [
+      [
+        "Microsoft：更改幻灯片背景",
+        "https://support.microsoft.com/en-us/powerpoint/change-the-background-of-slides"
+      ],
+      [
+        "Microsoft：为幻灯片添加背景图片",
+        "https://support.microsoft.com/en-us/powerpoint/training/add-a-background-picture-to-your-slides"
+      ],
+      [
+        "Microsoft：幻灯片大小与方向（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
+      ],
+      [
+        "Microsoft：页面大小、屏幕缩放与讲义纸张（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/create-or-change-a-presentation-s-handout"
+      ]
+    ],
+    "merged-11": [
+      [
+        "Microsoft：添加、更改或移除幻灯片切换",
+        "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides"
+      ],
+      [
+        "Microsoft：设置切换的计时和速度",
+        "https://support.microsoft.com/en-us/powerpoint/set-the-timing-and-speed-of-a-transition"
+      ],
+      [
+        "Microsoft：设置动画效果的开始时间和速度",
+        "https://support.microsoft.com/en-us/powerpoint/set-the-start-time-and-speed-of-an-animation-effect"
+      ],
+      [
+        "Microsoft：为一个对象应用多个动画效果",
+        "https://support.microsoft.com/en-us/powerpoint/apply-multiple-animation-effects-to-one-object"
+      ],
+      [
+        "Microsoft：自定义放映中的动作、超链接与放映后返回",
+        "https://support.microsoft.com/en-us/powerpoint/create-and-present-a-custom-show"
+      ],
+      [
+        "Microsoft：四类动画先按对象状态判断（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/animate-text-or-objects"
+      ],
+      [
+        "Microsoft：建立超链接或动作并在放映中核对（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/add-a-hyperlink-to-a-slide"
+      ]
+    ],
+    "y2023q13": [
+      [
+        "Microsoft：排练和记录演示文稿计时",
+        "https://support.microsoft.com/en-us/powerpoint/training/rehearse-and-time-the-delivery-of-a-presentation"
+      ],
+      [
+        "Microsoft：录制旁白和幻灯片计时",
+        "https://support.microsoft.com/en-us/powerpoint/training/record-a-slide-show-with-narration-and-slide-timings"
+      ],
+      [
+        "Microsoft：Windows 10打开程序之间切换",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      [
+        "Microsoft：从头、从当前页与结束放映（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations"
+      ],
+      [
+        "Microsoft：先设置放映范围和推进方式（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/create-a-self-running-presentation"
+      ],
+      [
+        "Microsoft：演讲者视图与观众画面（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/start-the-presentation-and-see-your-notes-in-presenter-view"
+      ],
+      [
+        "Microsoft：放映标注与切换程序（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/draw-on-slides-during-a-presentation"
+      ]
+    ],
+    "y2024q65": [
+      [
+        "Microsoft：插入或更改幻灯片编号、日期及页脚",
+        "https://support.microsoft.com/en-us/powerpoint/insert-or-change-the-slide-numbers-date-or-footer-for-on-screen-slides-in-powerpoint"
+      ],
+      [
+        "Microsoft：占位符与页脚启用要求",
+        "https://support.microsoft.com/en-us/powerpoint/add-edit-or-remove-a-placeholder-on-a-slide-layout"
+      ]
+    ],
+    "y2026q55": [
+      [
+        "Microsoft：创建和演示自定义放映",
+        "https://support.microsoft.com/en-us/powerpoint/create-and-present-a-custom-show"
+      ]
+    ],
+    "y2020q26": [
+      [
+        "IETF RFC 7928：端到端时延、有效速率和文件完成时间",
+        "https://www.rfc-editor.org/rfc/rfc7928.html"
+      ],
+      [
+        "IETF RFC 5325：发送时延与传播时延",
+        "https://www.rfc-editor.org/rfc/rfc5325.html"
+      ]
+    ],
+    "merged-13": [
+      [
+        "IETF RFC 1122：Internet协议体系分层",
+        "https://www.rfc-editor.org/rfc/rfc1122.html"
+      ],
+      [
+        "ITU-T X.200：OSI基本参考模型",
+        "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-X.200-199407-I%21%21PDF-E&lang=e&type=items"
+      ]
+    ],
+    "y2023q17": [
+      [
+        "IETF RFC 4632：CIDR前缀、历史编址与地址块",
+        "https://www.rfc-editor.org/rfc/rfc4632.html"
+      ],
+      [
+        "IETF RFC 950：Internet子网与地址掩码",
+        "https://www.rfc-editor.org/rfc/rfc950.html"
+      ],
+      [
+        "IETF RFC 3021：/31点对点链路例外",
+        "https://www.rfc-editor.org/rfc/rfc3021.html"
+      ],
+      [
+        "RFC791 §3.2：传统IPv4地址结构",
+        "https://www.rfc-editor.org/rfc/rfc791.html"
+      ],
+      [
+        "IANA：IPv4特殊用途地址登记",
+        "https://www.iana.org/assignments/iana-ipv4-special-registry"
+      ]
+    ],
+    "y2023q47": [
+      [
+        "IETF RFC 4291：IPv6地址长度与合法文本形式",
+        "https://www.rfc-editor.org/rfc/rfc4291.html"
+      ],
+      [
+        "IETF RFC 5952：IPv6规范文本表示",
+        "https://www.rfc-editor.org/rfc/rfc5952.html"
+      ]
+    ],
+    "y2026q14": [
+      [
+        "MDN：URL的组成、路径、查询与片段",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
+      ],
+      [
+        "MDN：URL构造函数与基准地址解析",
+        "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL"
+      ],
+      [
+        "Microsoft：查看和删除Edge历史记录",
+        "https://support.microsoft.com/en-us/edge/view-and-delete-browser-history-in-microsoft-edge"
+      ],
+      [
+        "RFC9110 §§1、3、4：HTTP请求响应及HTTPS",
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ],
+      [
+        "W3C：1989年Web原始提案",
+        "https://www.w3.org/History/1989/proposal.html"
+      ],
+      [
+        "RFC1034 §§3、3.6：域名层级、记录集合与缓存",
+        "https://www.rfc-editor.org/rfc/rfc1034.html"
+      ]
+    ],
+    "y2026q28": [
+      [
+        "NIST TREC：查全率与查准率定义",
+        "https://trec.nist.gov/pubs/trec14/appendices/CE.MEASURES05.pdf"
+      ],
+      [
+        "PubMed官方帮助：布尔运算、括号和检索字段",
+        "https://pubmed.ncbi.nlm.nih.gov/help/"
+      ],
+      [
+        "Web of Science：布尔算符优先级",
+        "https://support.clarivate.com/ScientificandAcademicResearch/s/article/Web-of-Science-Order-of-precedence-for-Boolean-operators?language=en_US"
+      ],
+      [
+        "Microsoft：NEAR有序与无序参数示例",
+        "https://learn.microsoft.com/en-us/sql/t-sql/queries/contains-transact-sql"
+      ],
+      [
+        "Introduction to Information Retrieval：查准率与查全率",
+        "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html"
+      ]
+    ],
+    "merged-14": [
+      [
+        "W3C PNG 第三版：无损、源图像与参考图像、动画",
+        "https://www.w3.org/TR/png-3/"
+      ],
+      [
+        "MDN：图像格式比较",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+      ],
+      [
+        "MDN：数字音频概念",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts"
+      ],
+      [
+        "MIDI Association：MIDI 概览",
+        "https://midi.org/about-midi-part-1overview"
+      ],
+      [
+        "JPEG Committee: JPEG 1（适用断言见正文条件）",
+        "https://jpeg.org/jpeg/"
+      ],
+      [
+        "Microsoft Bitmap Compression（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression"
+      ],
+      [
+        "Adobe AEM fmt and Photoshop TIFF saving（适用断言见正文条件）",
+        "https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-is-http-fmt"
+      ],
+      [
+        "W3C SVG 1.1 Second Edition（适用断言见正文条件）",
+        "https://www.w3.org/TR/SVG11/"
+      ],
+      [
+        "Microsoft File types supported by Windows Media Player（适用断言见正文条件）",
+        "https://support.microsoft.com/en-us/windows/apps/windowsmediaplayer/file-types-supported-by-windows-media-player"
+      ],
+      [
+        "ISO/IEC 14496-14:2020 MP4 file format（适用断言见正文条件）",
+        "https://www.iso.org/standard/79110.html"
+      ],
+      [
+        "Microsoft AVI RIFF and ASF overview（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference"
+      ],
+      [
+        "Apple QuickTime File Format（适用断言见正文条件）",
+        "https://developer.apple.com/standards/qtff-2001.pdf"
+      ],
+      [
+        "FADGI Compression ratio glossary（适用断言见正文条件）",
+        "https://www.digitizationguidelines.gov/term.php?term=compressionratio"
+      ]
+    ],
+    "y2020q27": [
+      [
+        "W3C PNG 第三版：样值、像素、位深与颜色类型",
+        "https://www.w3.org/TR/png-3/"
+      ],
+      [
+        "MDN：图像文件类型与格式指南",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+      ],
+      [
+        "W3C PNG Specification Third Edition（适用断言见正文条件）",
+        "https://www.w3.org/TR/2025/REC-png-3-20250624/"
+      ],
+      [
+        "Adobe Understanding Photoshop color modes（适用断言见正文条件）",
+        "https://helpx.adobe.com/photoshop/using/color-modes.html"
+      ],
+      [
+        "Adobe：打印尺寸/PPI变化与保持像素尺寸",
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/change-print-dimensions-and-resolution.html"
+      ],
+      [
+        "Adobe：打印机分辨率与图像分辨率",
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printer-resolution.html"
+      ]
+    ],
+    "y2023q18": [
+      [
+        "IETF RFC 3551 §4.5.11：RTP 的 L16 未压缩音频",
+        "https://www.rfc-editor.org/rfc/rfc3551.html#section-4.5.11"
+      ],
+      [
+        "MDN：媒体缓冲、跳转与时间范围",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges"
+      ]
+    ],
+    "y2024q32": [
+      [
+        "MDN：数字音频概念",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts"
+      ],
+      [
+        "MIDI Association：MIDI 概览",
+        "https://midi.org/about-midi-part-1overview"
+      ],
+      [
+        "MIDI Association：MIDI 1.0 消息摘要",
+        "https://midi.org/summary-of-midi-1-0-messages"
+      ],
+      [
+        "Microsoft：PCM样值、声道数与存储块大小",
+        "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex"
+      ],
+      [
+        "Microsoft WAVEFORMATEX（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex"
+      ],
+      [
+        "Microsoft WAVEFORMATEXTENSIBLE（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible"
+      ],
+      [
+        "Adobe Audition Digitizing audio（适用断言见正文条件）",
+        "https://helpx.adobe.com/audition/desktop/digital-audio-fundamentals/digitizing-audio.html"
+      ]
+    ],
+    "merged-15": [
+      [
+        "NIST FIPS 186-5：Digital Signature Standard",
+        "https://csrc.nist.gov/pubs/fips/186-5/final"
+      ],
+      [
+        "NIST：Public Key Certificate 术语",
+        "https://csrc.nist.gov/glossary/term/public_key_certificate"
+      ],
+      [
+        "MDN：SubtleCrypto.sign",
+        "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/sign"
+      ],
+      [
+        "MDN：SubtleCrypto.encrypt",
+        "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt"
+      ],
+      [
+        "MDN：SubtleCrypto.digest",
+        "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest"
+      ],
+      [
+        "Microsoft：公钥与私钥",
+        "https://learn.microsoft.com/en-us/windows/win32/seccrypto/public-private-key-pairs"
+      ],
+      [
+        "IETF RFC5280：证书字段及路径验证",
+        "https://www.rfc-editor.org/rfc/rfc5280.html"
+      ],
+      [
+        "IETF RFC6151：MD5的抗碰撞边界",
+        "https://www.rfc-editor.org/info/rfc6151/"
+      ],
+      [
+        "NIST：SHA-1与现代摘要算法适用边界",
+        "https://csrc.nist.gov/projects/hash-functions/nist-policy-on-hash-functions"
+      ]
+    ],
+    "merged-16": [
+      [
+        "NIST SP 800-41 Rev.1：防火墙与策略指南",
+        "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+      ],
+      [
+        "NIST SP 800-41 Rev.1 正文：规则、状态检查与默认拒绝",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+      ]
+    ],
+    "y2026q39": [
+      [
+        "NIST：私有云定义",
+        "https://csrc.nist.gov/glossary/term/private_cloud"
+      ],
+      [
+        "NIST SP 800-145：五项特征与三种服务模型",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      ],
+      [
+        "LLNL：并行计算、串行比例与加速限制",
+        "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+      ]
+    ],
+    "merged-20": [
+      [
+        "Emory大学：选择、投影、笛卡尔积与连接",
+        "https://www.cs.emory.edu/~cheung/Courses/554/Syllabus/1-intro/intro4.html"
+      ],
+      [
+        "PostgreSQL：连接条件、USING与自然连接",
+        "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      ],
+      [
+        "PostgreSQL：并、交、差及相容性",
+        "https://www.postgresql.org/docs/current/queries-union.html"
+      ],
+      [
+        "Database System Concepts 7e, Chapter 2, authors slides",
+        "https://www.db-book.com/slides-dir/PDF-dir/ch2.pdf"
+      ]
+    ],
+    "merged-21": [
+      [
+        "SQLite：SELECT的DISTINCT、WHERE与ORDER BY语义",
+        "https://www.sqlite.org/lang_select.html"
+      ],
+      [
+        "PostgreSQL：比较运算与NULL判断",
+        "https://www.postgresql.org/docs/current/functions-comparison.html"
+      ],
+      [
+        "PostgreSQL 18 SELECT",
+        "https://www.postgresql.org/docs/current/sql-select.html"
+      ]
+    ],
+    "y2023q14": [
+      [
+        "Emory大学：关系及超码、候选码、主码",
+        "https://www.cs.emory.edu/~cheung/Courses/554/Syllabus/1-intro/relation.html"
+      ],
+      [
+        "PostgreSQL：主键、唯一与外键约束",
+        "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      ],
+      [
+        "Silberschatz/Korth/Sudarshan Database System Concepts 7e Ch2作者课件",
+        "https://db-book.com/slides-dir/PDF-dir/ch2.pdf"
+      ],
+      [
+        "PostgreSQL 18 §5.5 Constraints",
+        "https://www.postgresql.org/docs/18/ddl-constraints.html"
+      ],
+      [
+        "Microsoft Using Access or Excel to manage your data",
+        "https://support.microsoft.com/en-us/excel/using-access-or-excel-to-manage-your-data"
+      ]
+    ],
+    "y2024q36": [
+      [
+        "PostgreSQL：DELETE",
+        "https://www.postgresql.org/docs/current/sql-delete.html"
+      ],
+      [
+        "PostgreSQL：UPDATE",
+        "https://www.postgresql.org/docs/current/sql-update.html"
+      ],
+      [
+        "PostgreSQL：DROP TABLE",
+        "https://www.postgresql.org/docs/current/sql-droptable.html"
+      ],
+      [
+        "PostgreSQL：ALTER TABLE及新增字段默认值",
+        "https://www.postgresql.org/docs/current/ddl-alter.html"
+      ],
+      [
+        "PostgreSQL：TRUNCATE的事务与约束行为",
+        "https://www.postgresql.org/docs/current/sql-truncate.html"
+      ],
+      [
+        "Microsoft SQL Server ALTER TABLE table_constraint",
+        "https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-table-constraint-transact-sql?view=sql-server-ver17"
+      ]
+    ],
+    "y2021q33": [
+      [
+        "Rice大学OpenStax：while循环",
+        "https://openstax.org/books/introduction-python-programming/pages/5-1-while-loop"
+      ],
+      [
+        "Butte College教材：do-while循环",
+        "https://eng.libretexts.org/Courses/Butte_College/Intro_to_Programming_with_Programming_Fundamentals_and_Python_for_Everyone/27:_Additional_Fundamentals_of_Programming/27.06:_Loops/27.6.01:_Do_While_Loop"
+      ],
+      [
+        "作者教材课程站：条件与循环",
+        "https://introcs.cs.princeton.edu/java/13flow/"
+      ]
+    ],
+    "y2024q69": [
+      [
+        "NIST：冒泡排序",
+        "https://xlinux.nist.gov/dads/HTML/bubblesort.html"
+      ]
+    ],
+    "y2020q20": [
+      [
+        "著作权法第二十四条：使用限制",
+        "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+      ],
+      [
+        "中国人大网全文（网信办转载）：个人信息保护法第4、6、13、27、72条",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+      ],
+      [
+        "司法部现行法规库：计算机软件保护条例2013修订",
+        "https://xzfg.moj.gov.cn/front/law/detail?LawID=581"
+      ]
+    ],
+    "y2026q18": [
+      [
+        "北斗系统官方介绍",
+        "https://www.beidou.gov.cn/xt/"
+      ],
+      [
+        "统信桌面操作系统专业版V20",
+        "https://www.uniontech.com/OS-Professional-edition.html"
+      ],
+      [
+        "统信应用外设迁移解决方案",
+        "https://www.uniontech.com/case-applicationPeripheral.html"
+      ]
+    ],
+    "y2020q31": [
+      [
+        "UCR：位置记数法与二进制位权",
+        "https://www.cs.ucr.edu/~ehwang/courses/cs120a/00winter/binary.pdf"
+      ]
+    ],
+    "y2020q23": [
+      [
+        "Microsoft：编写、编译并运行C程序",
+        "https://learn.microsoft.com/en-us/cpp/build/walkthrough-compile-a-c-program-on-the-command-line?view=msvc-170"
+      ]
+    ],
+    "y2022q44": [
+      [
+        "Microsoft：进程、线程与运行资源",
+        "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads"
+      ]
+    ],
+    "y2026q7": [
+      [
+        "Microsoft：多任务与进程线程机制",
+        "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads"
+      ]
+    ],
+    "y2022q75": [
+      [
+        "Zip and unzip files",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files"
+      ],
+      [
+        "File Compression and Decompression",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/file-compression-and-decompression"
+      ],
+      [
+        "Compression Attribute",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/compression-attribute"
+      ],
+      [
+        "Managing IIS Log File Storage / Enable Folder Compression",
+        "https://learn.microsoft.com/en-us/iis/manage/provisioning-and-managing-iis/managing-iis-log-file-storage"
+      ]
+    ],
+    "y2026q25": [
+      [
+        "Customize the Desktop Icons in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-desktop-icons-in-windows"
+      ],
+      [
+        "Microsoft：桌面图标隐藏时的排查",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/find-the-recycle-bin-in-windows"
+      ],
+      [
+        "Shell Links",
+        "https://learn.microsoft.com/en-us/windows/win32/shell/links"
+      ]
+    ],
+    "y2025q26": [
+      [
+        "Microsoft：用户账户控制UAC怎样工作",
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works"
+      ]
+    ],
+    "y2026q34": [
+      [
+        "Microsoft：Windows键盘快捷方式",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      [
+        "Microsoft：配置Windows启动应用",
+        "https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows"
+      ],
+      [
+        "Microsoft：Windows系统配置工具的功能分工",
+        "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows"
+      ]
+    ],
+    "y2026q8": [
+      [
+        "Microsoft：设备管理器代码28",
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-install"
+      ]
+    ],
+    "y2024q5": [
+      [
+        "Microsoft：Windows磁盘清理步骤与回退文件",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows"
+      ],
+      [
+        "Microsoft：cleanmgr文件分类说明",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr"
+      ],
+      [
+        "Microsoft：机械硬盘碎片整理与SSD优化",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/defragment-optimize-your-data-drives-in-windows"
+      ],
+      [
+        "Microsoft：格式化及快速格式化参数（适用Windows 10）",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/format"
+      ]
+    ],
+    "y2026q33": [
+      [
+        "Microsoft：系统保护、还原点与空间配额",
+        "https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-protection"
+      ],
+      [
+        "Microsoft：系统还原",
+        "https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-restore"
+      ],
+      [
+        "Microsoft：File History个人文件备份与恢复（适用于Windows 10）",
+        "https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history"
+      ]
+    ],
+    "y2025q34": [
+      [
+        "Microsoft：记事本整篇字体与字体回退",
+        "https://learn.microsoft.com/en-us/globalization/fonts-layout/fonts"
+      ],
+      [
+        "Microsoft：Windows字体对话框的字体、字形和字号",
+        "https://learn.microsoft.com/en-us/windows/win32/dlgbox/font-dialog-box"
+      ],
+      [
+        "Microsoft：粘贴格式控制与记事本纯文本",
+        "https://support.microsoft.com/en-us/word/control-the-formatting-when-you-paste-text"
+      ],
+      [
+        "Microsoft：Windows截图工具（采用Windows10分支）",
+        "https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots"
+      ],
+      [
+        "Microsoft：计算器日期差与日期加减",
+        "https://support.microsoft.com/en-us/windows/apps/calculate-days-between-dates-or-calculate-a-future-or-past-date"
+      ]
+    ],
+    "y2026q54": [
+      [
+        "Microsoft：正文占位符自动调整与两种分页方式",
+        "https://support.microsoft.com/en-us/powerpoint/split-body-text-between-two-slides"
+      ],
+      [
+        "Microsoft：PowerPoint文本框自动调整的三种模式",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/format-object-text-box-pane"
+      ],
+      [
+        "Microsoft Learn：NormalAutoFit的字号比例与行距压缩定义",
+        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.normalautofit?view=openxml-3.0.1"
+      ]
+    ],
+    "y2022q72": [
+      [
+        "Microsoft：Word大纲映射为PowerPoint幻灯片及关闭源文件要求",
+        "https://support.microsoft.com/en-us/powerpoint/import-a-word-document-into-a-powerpoint-presentation"
+      ],
+      [
+        "Microsoft：从Word大纲创建演示文稿",
+        "https://support.microsoft.com/en-us/powerpoint/training/create-a-powerpoint-presentation-from-an-outline"
+      ]
+    ],
+    "y2020q60": [
+      [
+        "Microsoft：表格网格线不打印，边框可打印",
+        "https://support.microsoft.com/en-us/word/show-or-hide-gridlines-for-all-tables-in-a-document"
+      ],
+      [
+        "Microsoft：Word、PowerPoint网格线只作显示参考",
+        "https://support.microsoft.com/en-us/powerpoint/show-or-hide-gridlines-in-word-powerpoint-or-excel"
+      ],
+      [
+        "Microsoft：Set or change table properties",
+        "https://support.microsoft.com/en-us/office/security-privacy/set-or-change-table-properties"
+      ],
+      [
+        "Microsoft：Insert a table",
+        "https://support.microsoft.com/en-us/word/training/insert-a-table"
+      ],
+      [
+        "Microsoft：Add a cell, row, or column to a table in Word",
+        "https://support.microsoft.com/en-us/word/add-a-cell-row-or-column-to-a-table-in-word"
+      ],
+      [
+        "Microsoft：Merge or split cells in a table",
+        "https://support.microsoft.com/en-us/word/merge-or-split-cells-in-a-table"
+      ],
+      [
+        "Microsoft：Cells.Merge method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cells.merge"
+      ],
+      [
+        "Microsoft：Cell.Split method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cell.split"
+      ],
+      [
+        "Microsoft：Cells.Split method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.cells.split"
+      ],
+      [
+        "Microsoft：Repeat table header on subsequent pages",
+        "https://support.microsoft.com/en-us/word/repeat-table-header-on-subsequent-pages"
+      ]
+    ],
+    "y2022q70": [
+      [
+        "Microsoft：插入图片水印",
+        "https://support.microsoft.com/en-us/word/training/insert-a-watermark"
+      ],
+      [
+        "Microsoft：页面颜色的图片填充",
+        "https://support.microsoft.com/en-us/word/add-change-or-delete-the-background-color-in-word"
+      ],
+      [
+        "Microsoft：打印背景颜色和图像",
+        "https://support.microsoft.com/en-us/word/print-background-color-or-image"
+      ],
+      [
+        "Microsoft：选择页眉中的背景图片",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+      ]
+    ],
+    "y2023q7": [
+      [
+        "Microsoft：Word2016与旧格式的公式兼容变化",
+        "https://support.microsoft.com/en-us/word/compatibility-changes-between-versions"
+      ],
+      [
+        "Microsoft：Use a formula in a Word table",
+        "https://support.microsoft.com/en-us/word/use-a-formula-in-a-word-table"
+      ]
+    ],
+    "y2024q55": [
+      [
+        "Microsoft：Word插入空域、更新域与切换域结果的快捷键",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：页码域与手工数字",
+        "https://support.microsoft.com/en-us/word/field-codes-page-field"
+      ],
+      [
+        "Microsoft：Windows插入域路径与PAGE",
+        "https://support.microsoft.com/en-us/word/insert-edit-and-view-fields-in-word"
+      ]
+    ],
+    "y2024q26": [
+      [
+        "Microsoft：旋转文本框、形状、艺术字或图片",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/rotate-or-flip-a-text-box-shape-wordart-or-picture"
+      ],
+      [
+        "Microsoft：对象选择与叠放次序（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/select-individual-objects-on-a-slide"
+      ],
+      [
+        "Microsoft：多对象对齐和分布（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/training/guides-for-arranging-things-on-a-slide"
+      ],
+      [
+        "Microsoft：2016/2019组合对象后按整体应用动画",
+        "https://support.microsoft.com/en-us/powerpoint/group-and-animate-a-set-of-objects"
+      ],
+      [
+        "Microsoft：PowerPoint/Excel插入艺术字（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/add-text-on-top-of-a-photo"
+      ],
+      [
+        "Microsoft：先创建形状或艺术字（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/add-shapes"
+      ],
+      [
+        "Microsoft：格式刷复制外观，不复制内容（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/word/use-the-format-painter"
+      ]
+    ],
+    "y2024q46": [
+      [
+        "Microsoft：更改PowerPoint默认打开视图（含2016）",
+        "https://support.microsoft.com/zh-cn/powerpoint/change-the-default-view"
+      ]
+    ],
+    "y2025q10": [
+      [
+        "Microsoft：用节组织幻灯片",
+        "https://support.microsoft.com/en-us/powerpoint/training/organize-your-powerpoint-slides-into-sections"
+      ],
+      [
+        "Microsoft：PowerPoint放映时跳到指定页",
+        "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations"
+      ]
+    ],
+    "y2023q35": [
+      [
+        "Microsoft：裁剪视频和音频的入口与本地来源要求",
+        "https://support.microsoft.com/en-us/powerpoint/trim-a-video-music-clip-or-sound-clip-in-powerpoint"
+      ],
+      [
+        "Microsoft：在线插入视频不支持PowerPoint裁剪",
+        "https://support.microsoft.com/en-us/powerpoint/training/insert-a-video-from-youtube-or-another-site"
+      ],
+      [
+        "Microsoft：添加本机音频及播放设置（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/training/add-or-delete-audio-in-your-powerpoint-presentation"
+      ],
+      [
+        "Microsoft：插入媒体前确认来源（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/insert-and-play-a-video-file-from-your-computer"
+      ]
+    ],
+    "merged-8": [
+      [
+        "Microsoft：用内置标题样式和多级列表为标题编号",
+        "https://support.microsoft.com/en-us/word/number-your-headings"
+      ]
+    ],
+    "y2026q53": [
+      [
+        "Microsoft：更改图片的标准入口",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+      ],
+      [
+        "Microsoft：图片动画与动画顺序",
+        "https://support.microsoft.com/en-us/powerpoint/animate-a-picture-on-your-slide"
+      ],
+      [
+        "Microsoft：对象尺寸和锁定纵横比（含2016）",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/change-the-size-of-a-picture-shape-text-box-or-wordart"
+      ],
+      [
+        "Microsoft：图片裁剪及裁剪数据（含2016）",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/crop-a-picture-in-office"
+      ]
+    ],
+    "y2021q15": [
+      [
+        "IETF RFC 826：下一跳选择与以太网地址解析",
+        "https://www.rfc-editor.org/rfc/rfc826.html"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "RFC1122 §1.1.3：Internet协议层次",
+        "https://www.rfc-editor.org/rfc/rfc1122.html"
+      ],
+      [
+        "IBM：网络拓扑、介质及故障影响",
+        "https://www.ibm.com/think/topics/network-topology"
+      ]
+    ],
+    "y2025q13": [
+      [
+        "IETF RFC 1122：IP网络由网关或路由器互联",
+        "https://www.rfc-editor.org/rfc/rfc1122.html"
+      ],
+      [
+        "Cisco：三层交换与路由转发",
+        "https://www.cisco.com/c/en/us/tech/lan-switching/layer-three-switching-forwarding/index.html"
+      ],
+      [
+        "Cisco：交换机与路由器的任务",
+        "https://www.cisco.com/site/us/en/learn/topics/small-business/network-switch-how.html"
+      ],
+      [
+        "Cisco：无线接入点和桥接",
+        "https://www.cisco.com/site/us/en/learn/topics/small-business/what-is-an-access-point.html"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Cisco：二层表与未知单播泛洪的条件",
+        "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.html"
+      ]
+    ],
+    "y2021q28": [
+      [
+        "IETF RFC 1034：域名解析、缓存与TTL",
+        "https://www.rfc-editor.org/rfc/rfc1034.html"
+      ]
+    ],
+    "y2023q16": [
+      [
+        "IETF RFC 8446：TLS握手、认证与数据保护",
+        "https://www.rfc-editor.org/rfc/rfc8446.html"
+      ],
+      [
+        "RFC9110 §§1、3、4：HTTP请求响应及HTTPS",
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ]
+    ],
+    "y2020q38": [
+      [
+        "MDN：数字视频的帧与像素表示",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_concepts"
+      ],
+      [
+        "Microsoft MF_MT_FRAME_RATE（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/medfound/mf-mt-frame-rate-attribute"
+      ],
+      [
+        "Microsoft MF_MT_AVG_BITRATE（适用断言见正文条件）",
+        "https://learn.microsoft.com/en-us/windows/win32/medfound/mf-mt-avg-bitrate-attribute"
+      ],
+      [
+        "Adobe：关键帧与补间动画",
+        "https://helpx.adobe.com/animate/desktop/animation/about-motion-tween-animations.html"
+      ]
+    ],
+    "y2020q17": [
+      [
+        "Adobe：RGB、CMYK与灰度颜色模式",
+        "https://helpx.adobe.com/photoshop/using/color-modes.html"
+      ]
+    ],
+    "y2026q16": [
+      [
+        "NIST：机密性定义",
+        "https://csrc.nist.gov/glossary/term/confidentiality"
+      ],
+      [
+        "NIST：完整性定义",
+        "https://csrc.nist.gov/glossary/term/integrity"
+      ],
+      [
+        "NIST：可用性定义",
+        "https://csrc.nist.gov/glossary/term/availability"
+      ],
+      [
+        "NIST：威胁、漏洞与风险（风险定义入口）",
+        "https://csrc.nist.gov/glossary/term/risk"
+      ],
+      [
+        "NIST：漏洞",
+        "https://csrc.nist.gov/glossary/term/vulnerability"
+      ],
+      [
+        "NIST：威胁",
+        "https://csrc.nist.gov/glossary/term/threat"
+      ]
+    ],
+    "merged-19": [
+      [
+        "NIST：IoT设备的传感器/执行器与网络接口",
+        "https://csrc.nist.gov/glossary/term/iot_device"
+      ],
+      [
+        "ITU-T Y.4000/Y.2060：物联网参考模型、设备与指令",
+        "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-Y.2060-201206-I!!PDF-E&lang=e&type=items"
+      ],
+      [
+        "NIST SP 800-98：RFID标签、读写器与可选传感器",
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-98.pdf"
+      ],
+      [
+        "NIST SP 500-325：本地与分布式处理和云的关系",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.500-325.pdf"
+      ],
+      [
+        "GPS.gov：定位、导航与授时职责",
+        "https://www.gps.gov/gps"
+      ]
+    ],
+    "y2025q20": [
+      [
+        "NIST：生成式人工智能的内容生成定义",
+        "https://csrc.nist.gov/glossary/term/generative_artificial_intelligence"
+      ],
+      [
+        "NIST AI 600-1：生成内容错误、出处和代码核验",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      [
+        "NIST AI 100-2e2025：训练、部署与生成式AI定义",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      ]
+    ],
+    "y2020q14": [
+      [
+        "PostgreSQL：用外键及关联表实现多对多",
+        "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      ],
+      [
+        "厦门大学林子雨《数据库系统原理》2016版 第1章 绪论",
+        "https://dblab.xmu.edu.cn/wp-content/uploads/2016/02/%E5%8E%A6%E9%97%A8%E5%A4%A7%E5%AD%A6-%E6%9E%97%E5%AD%90%E9%9B%A8-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%862016%E7%89%88-%E7%AC%AC1%E7%AB%A0-%E7%BB%AA%E8%AE%BA.pdf"
+      ],
+      [
+        "Database System Concepts 7e Ch6作者课件",
+        "https://db-book.com/slides-dir/PDF-dir/ch6.pdf"
+      ]
+    ],
+    "y2025q11": [
+      [
+        "AWS：概念、逻辑与物理数据模型的职责",
+        "https://aws.amazon.com/compare/the-difference-between-logical-and-physical-data-model/"
+      ],
+      [
+        "厦门大学林子雨 第7章 数据库设计",
+        "https://dblab.xmu.edu.cn/wp-content/uploads/2016/02/%E5%8E%A6%E9%97%A8%E5%A4%A7%E5%AD%A6-%E6%9E%97%E5%AD%90%E9%9B%A8-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%862016%E7%89%88-%E7%AC%AC%E4%B8%83%E7%AB%A0-%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1.pdf"
+      ]
+    ],
+    "y2023q15": [
+      [
+        "PostgreSQL：UPDATE的条件、旧值表达式与保留列",
+        "https://www.postgresql.org/docs/current/sql-update.html"
+      ]
+    ],
+    "y2022q33": [
+      [
+        "Princeton：前缀和预处理与常数时间区间查询",
+        "https://competitive-programming.cs.princeton.edu/ps_s24"
+      ],
+      [
+        "作者教材课程站：算法成本分析",
+        "https://introcs.cs.princeton.edu/java/41analysis/"
+      ],
+      [
+        "大学算法讲义：时间与空间",
+        "https://www.cs.cornell.edu/courses/cs312/2002fa/lectures/lec13.htm"
+      ]
+    ],
+    "y2026q6": [
+      [
+        "NIST：辗转相除法的余数递推",
+        "https://xlinux.nist.gov/dads/HTML/euclidalgo.html"
+      ],
+      [
+        "MIT OCW讲义：算法特征和评价",
+        "https://ocw.mit.edu/courses/1-204-computer-algorithms-in-systems-engineering-spring-2010/8ee75d49f1cb9a947f1d3f15a2aa9e00_MIT1_204S10_lec05.pdf"
+      ],
+      [
+        "NIST DADS：算法",
+        "https://xlinux.nist.gov/dads/HTML/algorithm.html"
+      ],
+      [
+        "作者原论文，ACM 2006：计算与资源约束",
+        "https://www.cs.cmu.edu/~wing/publications/Wing06.pdf"
+      ]
+    ],
+    "y2022q43": [
+      [
+        "Python官方教程：循环和赋值控制流程",
+        "https://docs.python.org/3/tutorial/controlflow.html"
+      ]
+    ],
+    "y2023q69": [
+      [
+        "OpenStax：while先检查条件、计数器初始化与推进",
+        "https://openstax.org/books/introduction-python-programming/pages/5-1-while-loop"
+      ]
+    ],
+    "y2025q24": [
+      [
+        "Oracle：对象的状态行为、类与封装",
+        "https://docs.oracle.com/javase/tutorial/java/concepts/index.html"
+      ],
+      [
+        "Oracle：多态与不同类型的方法实现",
+        "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html"
+      ],
+      [
+        "Oracle：对象状态与行为",
+        "https://docs.oracle.com/javase/tutorial/java/concepts/object.html"
+      ],
+      [
+        "Oracle：类与实例",
+        "https://docs.oracle.com/javase/tutorial/java/concepts/class.html"
+      ],
+      [
+        "Oracle：实例成员和类成员",
+        "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html"
+      ]
+    ],
+    "y2020q8": [
+      [
+        "Microsoft：新建工作簿的默认工作表数",
+        "https://support.microsoft.com/en-us/office/foundations-experiences/office-options-the-general-tab"
+      ],
+      [
+        "Microsoft：隐藏工作表仍可被引用",
+        "https://support.microsoft.com/en-us/excel/hide-or-unhide-worksheets"
+      ],
+      [
+        "Excel 2016规格：行列、内存限制与数值精度",
+        "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits"
+      ],
+      [
+        "工作表分组：同位置编辑、选择与解除（含2016）",
+        "https://support.microsoft.com/en-us/excel/group-worksheets"
+      ]
+    ],
+    "y2021q9": [
+      [
+        "Microsoft：三维引用随插入、复制和移动工作表变化",
+        "https://support.microsoft.com/en-us/excel/create-a-3-d-reference-to-the-same-cell-range-on-multiple-worksheets"
+      ]
+    ],
+    "y2024q11": [
+      [
+        "Microsoft：文本格式、显示公式和自动计算排查",
+        "https://support.microsoft.com/en-us/excel/how-to-avoid-broken-formulas-in-excel"
+      ],
+      [
+        "Microsoft：前置单引号使内容成为文本",
+        "https://support.microsoft.com/en-us/excel/detect-formula-errors-in-excel"
+      ],
+      [
+        "Microsoft：日期文本受系统日期设置影响",
+        "https://support.microsoft.com/en-us/excel/functions/datevalue-function"
+      ],
+      [
+        "分数输入与日期误判（含2016）",
+        "https://support.microsoft.com/en-us/excel/display-numbers-as-fractions"
+      ]
+    ],
+    "y2020q49": [
+      [
+        "Microsoft：删除重复项保留首条且只影响选区",
+        "https://support.microsoft.com/en-us/excel/get-started/filter-for-unique-values-or-remove-duplicate-values"
+      ]
+    ],
+    "y2020q59": [
+      [
+        "Microsoft：切换图表中行列的绘制方式",
+        "https://support.microsoft.com/en-us/excel/change-how-rows-and-columns-of-data-are-plotted-in-a-chart"
+      ],
+      [
+        "Microsoft：转置会重排工作表数据",
+        "https://support.microsoft.com/en-us/excel/transpose-rotate-data-from-rows-to-columns-or-vice-versa"
+      ],
+      [
+        "Microsoft：图表选区与系列/类别组织（含2016）",
+        "https://support.microsoft.com/en-us/excel/select-data-for-a-chart"
+      ],
+      [
+        "Microsoft：源数据、数据标签与行列解释（含2016）",
+        "https://support.microsoft.com/en-us/excel/get-started/update-the-data-in-an-existing-chart"
+      ],
+      [
+        "Microsoft：编辑/增删系列；当前页版本列表不含2016，结合操作素材使用",
+        "https://support.microsoft.com/en-us/office/change-the-data-series-in-a-chart"
+      ]
+    ],
+    "y2023q10": [
+      [
+        "Microsoft：按一页宽和自动页高缩放",
+        "https://support.microsoft.com/en-us/excel/scale-a-worksheet"
+      ],
+      [
+        "Microsoft：打印标题设置与命令不可用的原因",
+        "https://support.microsoft.com/en-us/excel/print-rows-with-column-headers-on-top-of-every-page"
+      ],
+      [
+        "Microsoft：页面设置各选项（含2016）",
+        "https://support.microsoft.com/en-us/excel/page-setup"
+      ],
+      [
+        "Microsoft：设置与清除打印区域",
+        "https://support.microsoft.com/en-us/excel/set-or-clear-a-print-area-on-a-worksheet"
+      ],
+      [
+        "Microsoft：打印工作表、选区或工作簿",
+        "https://support.microsoft.com/en-us/excel/get-started/print-a-worksheet-or-workbook"
+      ]
+    ],
+    "y2024q68": [
+      [
+        "Microsoft：添加趋势线及设置向前预测",
+        "https://support.microsoft.com/en-us/office/excelexp/add-a-trend-or-moving-average-line-to-a-chart"
+      ],
+      [
+        "Microsoft：线性拟合、R²和移动平均的含义",
+        "https://support.microsoft.com/en-us/office/trendline-options-in-office"
+      ]
+    ],
+    "y2026q52": [
+      [
+        "Microsoft：组合图和次坐标轴",
+        "https://support.microsoft.com/en-us/office/excelexp/add-or-remove-a-secondary-axis-in-a-chart-in-excel"
+      ],
+      [
+        "Microsoft：设置坐标轴与单位",
+        "https://support.microsoft.com/en-us/office/change-the-display-of-chart-axes"
+      ],
+      [
+        "Microsoft：已有数值应用百分比格式的结果",
+        "https://support.microsoft.com/en-us/excel/format-numbers-as-percentages-in-excel"
+      ]
+    ],
+    "syllabus-document-coauthor": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Word real-time co-authoring—a closer look",
+        "https://www.microsoft.com/en-us/microsoft-365/blog/2015/10/30/word-real-time-co-authoring-a-closer-look/"
+      ],
+      [
+        "Collaborate on Word documents with real-time co-authoring",
+        "https://support.microsoft.com/en-us/word/training/collaborate-on-word-documents-with-real-time-co-authoring"
+      ]
+    ],
+    "syllabus-sparkline": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Use sparklines to show data trends",
+        "https://support.microsoft.com/en-us/excel/get-started/use-sparklines-to-show-data-trends"
+      ],
+      [
+        "Microsoft：迷你图范围、编辑和坐标轴；当前页版本列表不含2016，细项保留原生核验",
+        "https://support.microsoft.com/en-us/excel/analyze-trends-in-data-using-sparklines"
+      ]
+    ],
+    "syllabus-quantum-basics": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "IBM Quantum: Quantum computing fundamentals",
+        "https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-computing-fundamentals"
+      ],
+      [
+        "IBM Quantum: Superposition with Qiskit",
+        "https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/superposition-with-qiskit"
+      ],
+      [
+        "IBM Quantum：同一基的连续测量与重新制备",
+        "https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/stern-gerlach-measurements-with-qiskit"
+      ],
+      [
+        "NIST收录原论文：量子密钥分发与认证经典通信",
+        "https://www.nist.gov/document/worldwide-standardization-activity-quantum-key-distribution"
+      ],
+      [
+        "NIST：纠缠不允许超光速可控通信（§2.9）",
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51022"
+      ]
+    ],
+    "syllabus-mobile-communication": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "ITU-T Y.3101 Requirements of the IMT-2020 network",
+        "https://www.itu.int/epublications/publication/itu-t-y-3101-2018-01-requirements-of-the-imt-2020-network"
+      ]
+    ],
+    "syllabus-office-exchange": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "WPS：如何新建文字、表格、演示",
+        "https://www.wps.cn/learning/question/detail/id/1932.html"
+      ],
+      [
+        "Microsoft：Excel基本任务",
+        "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel"
+      ],
+      [
+        "Microsoft：Word基本任务",
+        "https://support.microsoft.com/en-us/word/basic-tasks-in-word"
+      ],
+      [
+        "Microsoft：Word键盘快捷方式",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ]
+    ],
+    "syllabus-ppt-output": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Print your PowerPoint slides, handouts, or notes",
+        "https://support.microsoft.com/en-us/powerpoint/training/print-your-powerpoint-slides-handouts-or-notes"
+      ],
+      [
+        "Turn your presentation into a video",
+        "https://support.microsoft.com/en-us/powerpoint/export-a-presentation"
+      ],
+      [
+        "Microsoft：打印范围、备注和隐藏页（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/print-your-handouts-notes-or-slides"
+      ],
+      [
+        "Microsoft：讲义布局、母版、页眉页脚（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/create-or-change-a-presentation-s-handout"
+      ],
+      [
+        "Microsoft：共享、附件与打包的交付边界（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/package-a-presentation-for-cd-or-usb-flash-drive"
+      ]
+    ],
+    "syllabus-worksheet-protection": [
+      [
+        "山东省2026年专升本公共基础课考试要求",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Protect a worksheet",
+        "https://support.microsoft.com/en-us/excel/lock-cells-to-protect-them-in-excel"
+      ],
+      [
+        "保护工作簿结构与工作表的区别（含2016）",
+        "https://support.microsoft.com/en-us/excel/protect-a-workbook"
+      ]
+    ],
+    "syllabus-word-smartart": [
+      [
+        "Microsoft：用SmartArt创建流程图",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/create-a-flow-chart-with-smartart"
+      ],
+      [
+        "Microsoft：Learn more about SmartArt Graphics",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/learn-more-about-smartart-graphics"
+      ],
+      [
+        "Microsoft：Create a SmartArt graphic from scratch",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/create-a-smartart-graphic-from-scratch"
+      ]
+    ],
+    "syllabus-word-screen-clipping": [
+      [
+        "Microsoft：插入截图或屏幕剪辑",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/insert-a-screenshot-or-screen-clipping"
+      ]
+    ],
+    "syllabus-word-print-controls": [
+      [
+        "Microsoft：打印Word文档",
+        "https://support.microsoft.com/en-us/word/print-a-document-in-word"
+      ],
+      [
+        "Microsoft：Word双面打印",
+        "https://support.microsoft.com/en-us/word/print-on-both-sides-of-the-paper-duplex-printing-in-word"
+      ],
+      [
+        "Microsoft：Word2016 Windows print settings menu screenshot",
+        "https://support.microsoft.com/en-us/word/media/wd2016-pc-print-settings.png"
+      ],
+      [
+        "Microsoft：Document.PrintOut method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.document.printout"
+      ],
+      [
+        "Microsoft：Word Options (Display)",
+        "https://support.microsoft.com/en-us/word/word-options-display"
+      ]
+    ],
+    "y2024q59": [
+      [
+        "Microsoft：组织工作表数据的准则",
+        "https://support.microsoft.com/en-us/excel/guidelines-for-organizing-and-formatting-data-on-a-worksheet"
+      ],
+      [
+        "Microsoft：创建数据透视表",
+        "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+      ],
+      [
+        "Microsoft：Excel表格概述",
+        "https://support.microsoft.com/en-us/excel/overview-of-excel-tables"
+      ]
+    ],
+    "syllabus-excel-multikey-sort": [
+      [
+        "Microsoft：对区域或表格中的数据排序",
+        "https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel"
+      ]
+    ],
+    "syllabus-excel-whatif-table": [
+      [
+        "Microsoft：用模拟运算表计算多个结果",
+        "https://support.microsoft.com/en-us/excel/calculate-multiple-results-by-using-a-data-table"
+      ],
+      [
+        "微软：方案切换机制与两输入示例（当前页面标注2021及以后；沿用传统桌面机制）",
+        "https://support.microsoft.com/en-us/excel/switch-between-various-sets-of-values-by-using-scenarios"
+      ]
+    ],
+    "syllabus-media-edit-export": [
+      [
+        "Audacity：导出音频",
+        "https://manual.audacityteam.org/man/file_export_dialog.html"
+      ],
+      [
+        "Adobe：视频导出",
+        "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-video.html"
+      ],
+      [
+        "Adobe：导出选项",
+        "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-options-in-premiere.html"
+      ],
+      [
+        "Microsoft：媒体源、处理和输出的架构分工",
+        "https://learn.microsoft.com/en-us/windows/win32/medfound/overview-of-the-media-foundation-architecture"
+      ],
+      [
+        "Microsoft：驱动与设备通信",
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
+      ],
+      [
+        "Adobe：Flash Player生命周期与动画制作软件分开",
+        "https://www.adobe.com/products/flashplayer/end-of-life.html"
+      ],
+      [
+        "Adobe：Animate动画创作与旧名Flash的语境",
+        "https://helpx.adobe.com/animate/desktop/faq.html"
+      ]
+    ],
+    "y2024q6": [
+      [
+        "统信：桌面操作系统专业版",
+        "https://www.uniontech.com/m/OS-Professional-edition.html"
+      ],
+      [
+        "研华：银河麒麟操作系统适配产品",
+        "https://www.advantech.com.cn/zh-cn/products/yinhe-kylin-linux-os/sub_7c82f900-5bfb-495e-baab-470c99653bdf"
+      ],
+      [
+        "华为：HarmonyOS多设备开发实践",
+        "https://developer.huawei.com/consumer/cn/best-practices/multidevice/"
+      ]
+    ],
+    "y2020q16": [
+      [
+        "MDN：服务端编程入门",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+      ],
+      [
+        "WHATWG HTML：文档语法、标签与空元素",
+        "https://html.spec.whatwg.org/multipage/syntax.html"
+      ],
+      [
+        "WHATWG HTML：html、head、title与meta",
+        "https://html.spec.whatwg.org/multipage/semantics.html"
+      ],
+      [
+        "WHATWG HTML：img、src与alt",
+        "https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element"
+      ],
+      [
+        "WHATWG HTML：p、ol、ul与li",
+        "https://html.spec.whatwg.org/multipage/grouping-content.html"
+      ],
+      [
+        "WHATWG HTML：table、tr、th与td",
+        "https://html.spec.whatwg.org/multipage/tables.html"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ]
+    ],
+    "y2025q4": [
+      [
+        "Wing：Computational Thinking",
+        "https://www.cs.cmu.edu/~wing/publications/Wing06.pdf"
+      ],
+      [
+        "作者原文，CMU：计算思维的表示与执行",
+        "https://www.cs.cmu.edu/~CompThink/resources/TheLinkWing.pdf"
+      ],
+      [
+        "CMU大学课程：问题求解步骤",
+        "https://www.cs.cmu.edu/~rdriley/112/notes/notes-algorithmic-thinking.html"
+      ]
+    ],
+    "y2025q23": [
+      [
+        "ITU/WSIS：信息社会原则宣言",
+        "https://www.itu.int/net/wsis/docs/geneva/official/dop.html"
+      ],
+      [
+        "NIST CSRC: information",
+        "https://csrc.nist.gov/glossary/term/information"
+      ],
+      [
+        "NIST Information Quality Standards",
+        "https://www.nist.gov/director/nist-information-quality-standards"
+      ]
+    ],
+    "syllabus-windows-paths": [
+      [
+        "山东省2026年考试要求：计算机部分，第15—19页",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Naming Files, Paths, and Namespaces",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      ],
+      [
+        "Maximum Path Length Limitation",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation"
+      ],
+      [
+        "Keyboard shortcuts in Windows",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      [
+        "File Explorer in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      [
+        "Windows libraries",
+        "https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-libraries"
+      ],
+      [
+        "Opening a Library in Windows Explorer gives error that it is no longer working / KB 2895090",
+        "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/no-longer-working-error-library-windows-explorer"
+      ],
+      [
+        "IShellLibrary::RemoveFolder",
+        "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllibrary-removefolder"
+      ]
+    ],
+    "syllabus-windows-selection": [
+      [
+        "山东省2026年考试要求：计算机部分，第15—19页",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Delete a file",
+        "https://support.microsoft.com/en-us/office/collab-files/delete-a-file"
+      ],
+      [
+        "Keyboard shortcuts in Windows",
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      [
+        "Naming Files, Paths, and Namespaces",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      ]
+    ],
+    "syllabus-windows-search": [
+      [
+        "山东省2026年考试要求：计算机部分，第15—19页",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Find your files and apps in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/find-your-files-and-apps-in-windows"
+      ],
+      [
+        "Using Advanced Query Syntax programmatically",
+        "https://learn.microsoft.com/en-us/windows/win32/search/-search-3x-advancedquerysyntax"
+      ],
+      [
+        "Search indexing in Windows",
+        "https://support.microsoft.com/en-us/windows/experience/performance-optimization/search-indexing-in-windows"
+      ]
+    ],
+    "syllabus-word-text-editing": [
+      [
+        "Microsoft：Type over text in Word for Windows",
+        "https://support.microsoft.com/en-us/word/type-over-text-in-word-for-windows"
+      ],
+      [
+        "Microsoft：Control the formatting when you paste text",
+        "https://support.microsoft.com/en-us/word/control-the-formatting-when-you-paste-text"
+      ],
+      [
+        "Microsoft：Copy and paste using the Office Clipboard",
+        "https://support.microsoft.com/en-us/word/copy-and-paste-using-the-office-clipboard"
+      ],
+      [
+        "Microsoft：Word Options (Advanced)",
+        "https://support.microsoft.com/en-us/word/word-options-advanced"
+      ],
+      [
+        "Microsoft：Paste Text Only shortcut in Word",
+        "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/paste-text-only-shortcut-in-word/4218362"
+      ]
+    ],
+    "y2024q7": [
+      [
+        "Microsoft：Select text",
+        "https://support.microsoft.com/en-us/word/select-text"
+      ],
+      [
+        "Microsoft：Keyboard shortcuts in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ]
+    ],
+    "merged-7": [
+      [
+        "Microsoft：Use the Format Painter",
+        "https://support.microsoft.com/en-us/word/use-the-format-painter"
+      ],
+      [
+        "Microsoft：Change the spaces between text in Word",
+        "https://support.microsoft.com/en-us/word/change-the-spaces-between-text-in-word"
+      ],
+      [
+        "Microsoft：Keyboard shortcuts in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：Change the font size",
+        "https://support.microsoft.com/en-US/Office/fonts/change-the-font-size"
+      ],
+      [
+        "Microsoft：Application.InchesToPoints method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.application.inchestopoints"
+      ],
+      [
+        "Microsoft：文字边框与底纹的范围",
+        "https://support.microsoft.com/en-us/word/add-a-border-to-some-text-in-word"
+      ]
+    ],
+    "syllabus-word-paragraph-spacing": [
+      [
+        "Microsoft：Adjust indents and spacing",
+        "https://support.microsoft.com/en-us/word/adjust-indents-and-spacing"
+      ],
+      [
+        "Microsoft：Use Line and Page Breaks settings in Word",
+        "https://support.microsoft.com/en-us/word/line-and-page-breaks"
+      ]
+    ],
+    "y2026q47": [
+      [
+        "Microsoft：Change the spaces between text in Word",
+        "https://support.microsoft.com/en-us/word/change-the-spaces-between-text-in-word"
+      ],
+      [
+        "Microsoft：Use Line and Page Breaks settings in Word",
+        "https://support.microsoft.com/en-us/word/line-and-page-breaks"
+      ]
+    ],
+    "y2022q10": [
+      [
+        "Microsoft：Add and remove styles from the Quick Styles gallery",
+        "https://support.microsoft.com/en-us/word/add-and-remove-styles-from-the-quick-styles-gallery"
+      ],
+      [
+        "Microsoft：Clear all text formatting",
+        "https://support.microsoft.com/en-us/powerpoint/clear-all-text-formatting"
+      ],
+      [
+        "Microsoft：Style.Delete method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.style.delete"
+      ],
+      [
+        "Microsoft：Application.OrganizerDelete method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.application.organizerdelete"
+      ]
+    ],
+    "merged-9": [
+      [
+        "Microsoft：Change the size of a picture, shape, text box, or WordArt in Word",
+        "https://support.microsoft.com/en-us/word/change-the-size-of-a-picture-shape-text-box-or-wordart-in-word"
+      ],
+      [
+        "Microsoft：Crop a picture in Office",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/crop-a-picture-in-office"
+      ],
+      [
+        "Microsoft：Crop a picture to fit in a shape",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/crop-a-picture-to-fit-in-a-shape"
+      ],
+      [
+        "Microsoft：Change default text wrap setting for images",
+        "https://support.microsoft.com/en-us/word/change-default-text-wrap-setting-for-images"
+      ],
+      [
+        "Microsoft：Options.PictureWrapType property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.options.picturewraptype"
+      ],
+      [
+        "Microsoft：InlineShape.Select method (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.inlineshape.select"
+      ],
+      [
+        "Microsoft：Insert pictures",
+        "https://support.microsoft.com/en-us/word/training/insert-pictures"
+      ],
+      [
+        "Microsoft：Replace or delete a picture in Microsoft Office",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+      ],
+      [
+        "Microsoft：Use a screen reader to insert a picture or image in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/use-a-screen-reader-to-insert-a-picture-or-image-in-word"
+      ],
+      [
+        "Microsoft：Change the color of a picture",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/change-the-color-of-a-picture"
+      ],
+      [
+        "Microsoft：Change the brightness, contrast, or sharpness of a picture",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/change-the-brightness-contrast-or-sharpness-of-a-picture"
+      ],
+      [
+        "Microsoft：Add or change an effect for a picture",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/add-or-change-an-effect-for-a-picture"
+      ]
+    ],
+    "y2022q54": [
+      [
+        "Microsoft：Insert WordArt",
+        "https://support.microsoft.com/en-us/word/training/insert-wordart"
+      ],
+      [
+        "Microsoft：Find WordArt Tools in Word",
+        "https://support.microsoft.com/en-us/word/find-wordart-tools-in-word"
+      ],
+      [
+        "Microsoft：Move WordArt, a text box, or shape in Word",
+        "https://support.microsoft.com/en-us/word/move-wordart-a-text-box-or-shape-in-word"
+      ],
+      [
+        "Microsoft：Add shapes",
+        "https://support.microsoft.com/en-us/powerpoint/add-shapes"
+      ]
+    ],
+    "y2025q56": [
+      [
+        "Microsoft：Use the Selection pane to manage objects in documents",
+        "https://support.microsoft.com/en-us/powerpoint/use-the-selection-pane-to-manage-objects-in-documents"
+      ],
+      [
+        "Microsoft：Move WordArt, a text box, or shape in Word",
+        "https://support.microsoft.com/en-us/word/move-wordart-a-text-box-or-shape-in-word"
+      ],
+      [
+        "Microsoft：Group shapes, pictures, or other objects in Word",
+        "https://support.microsoft.com/en-us/word/group-shapes-pictures-or-other-objects-in-word"
+      ],
+      [
+        "Microsoft：Wrap text around a picture in Word",
+        "https://support.microsoft.com/en-us/word/training/wrap-text-around-a-picture-in-word"
+      ],
+      [
+        "Microsoft：InlineShape object (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.inlineshape"
+      ],
+      [
+        "Microsoft：Wrap text and move pictures in Word",
+        "https://support.microsoft.com/en-us/word/wrap-text-and-move-pictures-in-word"
+      ],
+      [
+        "Microsoft：Shape.LockAnchor property (Word)",
+        "https://learn.microsoft.com/en-us/office/vba/api/word.shape.lockanchor"
+      ]
+    ],
+    "merged-6": [
+      [
+        "Microsoft：Create a cross-reference",
+        "https://support.microsoft.com/en-us/word/create-a-cross-reference"
+      ],
+      [
+        "Microsoft：Add, format, or delete captions in Word",
+        "https://support.microsoft.com/en-us/word/add-format-or-delete-captions-in-word"
+      ],
+      [
+        "Microsoft：Insert a table of figures",
+        "https://support.microsoft.com/en-us/word/insert-a-table-of-figures"
+      ],
+      [
+        "Microsoft：Insert a table of contents",
+        "https://support.microsoft.com/en-us/word/training/insert-a-table-of-contents"
+      ],
+      [
+        "Microsoft：Update fields",
+        "https://support.microsoft.com/en-us/word/update-fields"
+      ],
+      [
+        "Microsoft：Keyboard shortcuts in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      [
+        "Microsoft：Add or delete bookmarks in a Word document or Outlook message",
+        "https://support.microsoft.com/en-us/word/add-or-delete-bookmarks-in-a-word-document-or-outlook-message"
+      ]
+    ],
+    "y2022q55": [
+      [
+        "Microsoft：Insert footnotes and endnotes in Word",
+        "https://support.microsoft.com/en-us/word/training/insert-footnotes-and-endnotes-in-word"
+      ],
+      [
+        "Microsoft：Use a screen reader to read and edit footnotes and endnotes in Word",
+        "https://support.microsoft.com/en-us/accessibility/word/use-a-screen-reader-to-read-and-edit-footnotes-and-endnotes-in-word"
+      ]
+    ],
+    "y2025q21": [
+      [
+        "宾夕法尼亚大学：ENIAC及最初编程方式",
+        "https://www.engineering.upenn.edu/about/history-heritage/eniac/"
+      ],
+      [
+        "计算机历史博物馆：ENIAC后续改造与历史条件",
+        "https://computerhistory.org/blog/programming-the-eniac-an-example-of-why-computer-history-is-hard/"
+      ],
+      [
+        "The IBM PC",
+        "https://www.ibm.com/history/personal-computer"
+      ],
+      [
+        "ThinkPad",
+        "https://www.ibm.com/history/thinkpad"
+      ]
+    ],
+    "y2021q25": [
+      [
+        "Microsoft：数据验证设置、输入信息、出错提醒与清除（Excel2016适用）",
+        "https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells"
+      ]
+    ],
+    "y2021q52": [
+      [
+        "Microsoft：图型及数据组织；当前版本列表不含2016，结合原题/素材使用",
+        "https://support.microsoft.com/en-us/excel/available-chart-types-in-office"
+      ],
+      [
+        "Microsoft：饼图一个系列、散点X/Y（含2016）",
+        "https://support.microsoft.com/en-us/excel/select-data-for-a-chart"
+      ]
+    ],
+    "y2022q34": [
+      [
+        "Microsoft：打开/另存为对话框可缩放（OFN_ENABLESIZING）",
+        "https://learn.microsoft.com/en-us/windows/win32/api/commdlg/ns-commdlg-openfilenamea"
+      ]
+    ],
+    "y2026q26": [
+      [
+        "Microsoft：任务栏位置、锁定、尺寸（采用Windows 10部分）",
+        "https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows"
+      ]
+    ],
+    "y2026q32": [
+      [
+        "Microsoft：关机、睡眠、休眠（采用Windows 10部分）",
+        "https://support.microsoft.com/en-us/windows/experience/power-battery/shut-down-sleep-or-hibernate-your-pc"
+      ]
+    ],
+    "y2026q9": [
+      [
+        "Microsoft：可移动存储读写策略及ADMX对应路径",
+        "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-removablestorage"
+      ]
+    ],
+    "y2020q1": [
+      [
+        "What is a microcomputer?",
+        "https://www.lenovo.com/us/en/glossary/microcomputer/"
+      ]
+    ],
+    "y2024q12": [
+      [
+        "Microsoft：新建文稿与基本编辑（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/basic-tasks-for-creating-a-powerpoint-presentation"
+      ],
+      [
+        "Microsoft：版式和重设不删除内容（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout"
+      ],
+      [
+        "Microsoft：移动与复制整页（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-gb/powerpoint/training/add-rearrange-duplicate-and-delete-slides-in-powerpoint"
+      ],
+      [
+        "Microsoft：从别的文稿重用页面（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/reuse-import-slides-from-another-presentation"
+      ]
+    ],
+    "y2021q10": [
+      [
+        "Microsoft：占位符类型及版式结构（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/add-edit-or-remove-a-placeholder-on-a-slide-layout"
+      ],
+      [
+        "Microsoft：PowerPoint文字对齐、缩进、间距（含2016）",
+        "https://support.microsoft.com/en-us/powerpoint/change-text-alignment-indentation-and-spacing-in-powerpoint"
+      ],
+      [
+        "Microsoft：表格用于排列单元格内容（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/add-a-table-to-a-slide"
+      ]
+    ],
+    "y2023q45": [
+      [
+        "Microsoft：旧格式与另存为（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/about-compatibility-mode-in-powerpoint"
+      ],
+      [
+        "Microsoft：模板用于创建新文稿（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/create-and-save-a-powerpoint-template"
+      ],
+      [
+        "Microsoft：宏格式与宏执行权限（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/office/vba/enable-or-disable-macros-in-microsoft-365-files"
+      ]
+    ],
+    "y2025q53": [
+      [
+        "Microsoft：先按关系创建SmartArt（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/office/graphics-visuals/learn-more-about-smartart-graphics"
+      ]
+    ],
+    "merged-12": [
+      [
+        "Microsoft：插入图表后保留可编辑数据（按正文所述版本条件使用）",
+        "https://support.microsoft.com/en-us/powerpoint/training/use-charts-and-graphs-in-your-presentation"
+      ]
+    ],
+    "y2026q13": [
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Cisco：交换机与路由器的任务",
+        "https://www.cisco.com/site/us/en/learn/topics/small-business/network-switch-how.html"
+      ]
+    ],
+    "y2020q15": [
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "IBM：网络拓扑、介质及故障影响",
+        "https://www.ibm.com/think/topics/network-topology"
+      ]
+    ],
+    "y2024q48": [
+      [
+        "Internet Society：Internet发展史",
+        "https://www.internetsociety.org/internet/history-internet/brief-history-internet/"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "Cisco：无线接入点和桥接",
+        "https://www.cisco.com/site/us/en/learn/topics/small-business/what-is-an-access-point.html"
+      ],
+      [
+        "Huawei：FTTR将光纤延伸到房间",
+        "https://carrier.huawei.com/en/products/fixed-network/sub-solution-access/fttr-to-home"
+      ],
+      [
+        "FCC：DSL、同轴及光纤等接入介质分类（仅用技术定义）",
+        "https://help.bdc.fcc.gov/hc/en-us/articles/5290793888795-Fixed-Technology-Codes"
+      ]
+    ],
+    "y2022q15": [
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "RFC9110 §§1、3、4：HTTP请求响应及HTTPS",
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ]
+    ],
+    "y2024q16": [
+      [
+        "RFC5321 §§2、3：SMTP提交/转发与接受责任",
+        "https://www.rfc-editor.org/rfc/rfc5321.html"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "RFC1939 §§5、6、8：POP3取信、删除与保留副本",
+        "https://www.rfc-editor.org/rfc/rfc1939.html"
+      ]
+    ],
+    "y2020q36": [
+      [
+        "WHATWG URL Standard：绝对/相对地址和主机",
+        "https://url.spec.whatwg.org/"
+      ]
+    ],
+    "y2026q38": [
+      [
+        "WHATWG HTML：文档语法、标签与空元素",
+        "https://html.spec.whatwg.org/multipage/syntax.html"
+      ],
+      [
+        "WHATWG HTML：p、ol、ul与li",
+        "https://html.spec.whatwg.org/multipage/grouping-content.html"
+      ]
+    ],
+    "y2024q17": [
+      [
+        "Google官方：抓取、索引与提供结果",
+        "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      ],
+      [
+        "Google Search帮助：精确词组、site、排除与文件类型",
+        "https://support.google.com/websearch/answer/2466433?hl=en"
+      ],
+      [
+        "X官方：按词、账号与日期进行高级搜索（平台示例）",
+        "https://help.x.com/en/using-x/x-advanced-search"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ]
+    ],
+    "y2025q37": [
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "PubMed帮助：截词、字段、短语与布尔规则",
+        "https://pubmed.ncbi.nlm.nih.gov/help/"
+      ]
+    ],
+    "y2025q38": [
+      [
+        "WIPO PATENTSCOPE：收录范围、字段与结果读取",
+        "https://www.wipo.int/en/web/patentscope/faqs_patentscope"
+      ],
+      [
+        "WIPO Global Brand Database：商标检索与收录限制",
+        "https://www.wipo.int/en/web/global-brand-database"
+      ],
+      [
+        "山东省2026年专升本考试要求：计算机网络与信息检索",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ]
+    ],
+    "y2023q19": [
+      [
+        "W3C SVG 1.1 Second Edition（适用断言见正文条件）",
+        "https://www.w3.org/TR/SVG11/"
+      ]
+    ],
+    "y2026q4": [
+      [
+        "2026山东专升本考试要求：计算机一（五）多媒体范围",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ]
+    ],
+    "syllabus-image-editing": [
+      [
+        "Adobe：图层内容与独立编辑",
+        "https://www.adobe.com/learn/photoshop/web/ps-layers-basics"
+      ],
+      [
+        "Adobe：选区限定编辑区域",
+        "https://helpx.adobe.com/photoshop/using/making-selections.html"
+      ],
+      [
+        "Adobe：重新采样改变像素尺寸",
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/resample-option-in-image-size-dialog-box.html"
+      ],
+      [
+        "Adobe：不重新采样时修改打印尺寸",
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/change-print-dimensions-and-resolution.html"
+      ],
+      [
+        "Adobe：画布、锚点与裁剪",
+        "https://helpx.adobe.com/photoshop/using/adjusting-crop-rotation-canvas.html"
+      ],
+      [
+        "Adobe：自由变换的对象与版本条件",
+        "https://helpx.adobe.com/photoshop/using/free-transformations-images-shapes-paths.html"
+      ],
+      [
+        "Adobe：调整图层及填充图层",
+        "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/color-adjustment-fill-layers/work-with-adjustment-and-fill-layers.html"
+      ],
+      [
+        "Adobe：应用滤镜",
+        "https://helpx.adobe.com/photoshop/desktop/effects-filters/get-started-with-filters/apply-filters.html"
+      ],
+      [
+        "Adobe：PSD与其他文件格式保存能力",
+        "https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/photoshop-file-formats-overview.html"
+      ],
+      [
+        "Adobe：导出尺寸、透明与质量",
+        "https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/fine-tune-your-export-settings-using-the-export-as-option.html"
+      ],
+      [
+        "Adobe：裁剪时保留或删除外围像素",
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/crop-straighten/crop-tool-options.html"
+      ]
+    ],
+    "y2024q43": [
+      [
+        "Adobe：锐化的效果与限制",
+        "https://helpx.adobe.com/photoshop/desktop/effects-filters/smart-filters/sharpening-overview.html"
+      ]
+    ],
+    "y2025q30": [
+      [
+        "NIST：认证身份",
+        "https://csrc.nist.gov/glossary/term/authentication"
+      ],
+      [
+        "NIST：授权与权限",
+        "https://csrc.nist.gov/glossary/term/authorization"
+      ],
+      [
+        "NIST：多因素认证",
+        "https://csrc.nist.gov/glossary/term/multi_factor_authentication"
+      ],
+      [
+        "NIST：IDS",
+        "https://csrc.nist.gov/glossary/term/intrusion_detection_system"
+      ],
+      [
+        "NIST：IPS",
+        "https://csrc.nist.gov/glossary/term/intrusion_prevention_system"
+      ],
+      [
+        "2026山东专升本官方考纲：信息安全与社会责任第五项",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "网信办：网络安全审查办法，供应连续性及安全可控因素",
+        "https://www.cac.gov.cn/2022-01/04/c_1642894602182845.htm"
+      ],
+      [
+        "奇安信：天擎终端安全系统功能示例（厂商说明，非效果保证）",
+        "https://www.qianxin.com/product/detail/pid/330C"
+      ],
+      [
+        "网信办：网络关键设备和网络安全专用产品认证/检测查询",
+        "https://www.cac.gov.cn/wa/netWorkCriticalEquipment.htm"
+      ]
+    ],
+    "y2023q39": [
+      [
+        "NIST SP800-77：IPsec VPN的保护范围",
+        "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+      ]
+    ],
+    "y2024q49": [
+      [
+        "NIST：分布式拒绝服务的多来源条件",
+        "https://csrc.nist.gov/glossary/term/distributed_denial_of_service"
+      ]
+    ],
+    "y2020q28": [
+      [
+        "NIST：病毒与宿主",
+        "https://csrc.nist.gov/glossary/term/virus"
+      ],
+      [
+        "NIST：蠕虫的独立传播",
+        "https://csrc.nist.gov/glossary/term/worm"
+      ],
+      [
+        "NIST：木马隐藏恶意功能",
+        "https://csrc.nist.gov/glossary/term/trojan_horse"
+      ],
+      [
+        "Microsoft：勒索软件的锁定、加密及数据胁迫",
+        "https://www.microsoft.com/en-us/security/business/security-101/what-is-ransomware"
+      ],
+      [
+        "Microsoft：备份与恢复应对勒索",
+        "https://learn.microsoft.com/en-us/security/ransomware/protect-against-ransomware-phase1"
+      ]
+    ],
+    "syllabus-windows-security": [
+      [
+        "Microsoft：Windows10安全中心、扫描与保护入口",
+        "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-1a5b8102-c93d-0573-8fd3-b2d33a1e5386"
+      ],
+      [
+        "Microsoft：UAC提示、标准账户与管理员批准模式",
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works"
+      ],
+      [
+        "Microsoft：Defender防病毒与Windows安全界面",
+        "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+      ],
+      [
+        "Microsoft：Windows防火墙规则及冲突优先级",
+        "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules"
+      ],
+      [
+        "Microsoft：网络配置与防火墙入口",
+        "https://support.microsoft.com/en-us/windows/security/windows-security/firewall-and-network-protection-in-the-windows-security-app"
+      ],
+      [
+        "Microsoft：Windows更新及支持条件",
+        "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-update-faq"
+      ]
+    ],
+    "y2026q30": [
+      [
+        "网信办：人工智能生成合成内容标识办法第3、10条",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+      ],
+      [
+        "网信办：标识办法适用范围及规则解读",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654685896173.htm"
+      ]
+    ],
+    "merged-18": [
+      [
+        "Burdea与Coiffet教材原文：三I与交互反馈（第1章）",
+        "https://catalogimages.wiley.com/images/db/pdf/0471360899.excerpt.pdf"
+      ],
+      [
+        "Azuma原论文：AR的经典技术定义（§1.2）",
+        "https://www.ronaldazuma.com/papers/ARpresence.pdf"
+      ]
+    ],
+    "y2025q18": [
+      [
+        "NIST大数据工作组框架：规模、V特征与可扩展架构",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-1r2.pdf"
+      ],
+      [
+        "NIST大数据工作组参考架构：采集、准备、分析与可视化",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-6r2.pdf"
+      ]
+    ],
+    "merged-17": [
+      [
+        "NISTIR 8202：区块、共识、准入与信任边界",
+        "https://nvlpubs.nist.gov/nistpubs/ir/2018/nist.ir.8202.pdf"
+      ]
+    ],
+    "y2020q30": [
+      [
+        "《Deep Learning》第1章：AI、ML和DL关系",
+        "https://www.deeplearningbook.org/contents/intro.html"
+      ],
+      [
+        "OECD 2024说明：知识驱动方法及训练与推断",
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf"
+      ]
+    ],
+    "y2026q45": [
+      [
+        "NERSC：计算吞吐与内存带宽的性能限制",
+        "https://docs.nersc.gov/tools/performance/roofline/"
+      ],
+      [
+        "NERSC：CPU/GPU并行任务与数据传输",
+        "https://docs.nersc.gov/performance/readiness/"
+      ]
+    ],
+    "y2024q20": [
+      [
+        "ITU-T Y.4238（2025）：元宇宙定义与虚实融合语境",
+        "https://www.itu.int/rec/T-REC-Y.4238-202511-I"
+      ],
+      [
+        "ITU-T Y.4239（2025）：数字孪生融合参考模型",
+        "https://www.itu.int/rec/T-REC-Y.4239-202511-I/en"
+      ],
+      [
+        "五部门2023—2025行动计划：技术角色与应用语境（目标不作已实现事实）",
+        "https://zwgk.mct.gov.cn/zfxxgkml/kjjy/202309/t20230909_947131.html"
+      ]
+    ],
+    "y2025q40": [
+      [
+        "NIST统计手册：相关不能证明因果",
+        "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
+      ],
+      [
+        "NIST大数据工作组框架：数据、分析与模型语境",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-1r2.pdf"
+      ]
+    ],
+    "y2020q13": [
+      [
+        "厦门大学林子雨《数据库系统原理》2016版 第1章 绪论",
+        "https://dblab.xmu.edu.cn/wp-content/uploads/2016/02/%E5%8E%A6%E9%97%A8%E5%A4%A7%E5%AD%A6-%E6%9E%97%E5%AD%90%E9%9B%A8-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%862016%E7%89%88-%E7%AC%AC1%E7%AB%A0-%E7%BB%AA%E8%AE%BA.pdf"
+      ],
+      [
+        "Oracle Database 21 Concepts: Introduction",
+        "https://docs.oracle.com/en/database/oracle/oracle-database/21/cncpt/introduction-to-oracle-database.html"
+      ]
+    ],
+    "y2025q42": [
+      [
+        "Oracle Concepts: Duties of Database Administrators",
+        "https://docs.oracle.com/cd/E11882_01/server.112/e40540/cncptdba.htm"
+      ]
+    ],
+    "y2026q12": [
+      [
+        "Cornell Virtual Workshop: NoSQL databases",
+        "https://cvw.cac.cornell.edu/RelationalDBs/usingDBs/nosql"
+      ],
+      [
+        "Apache HBase Data Model",
+        "https://hbase.apache.org/docs/datamodel/"
+      ],
+      [
+        "MongoDB Schema Validation",
+        "https://www.mongodb.com/docs/manual/core/schema-validation/"
+      ],
+      [
+        "Neo4j Graph database concepts",
+        "https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/"
+      ],
+      [
+        "Microsoft SQL Server：列存储索引的定义（关系数据的物理列存）",
+        "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview?view=sql-server-ver17"
+      ]
+    ],
+    "y2024q47": [
+      [
+        "PostgreSQL 18 CREATE TABLE",
+        "https://www.postgresql.org/docs/current/sql-createtable.html"
+      ],
+      [
+        "PostgreSQL 18 Character Types",
+        "https://www.postgresql.org/docs/current/datatype-character.html"
+      ],
+      [
+        "Microsoft SQL Server Add Columns to a Table",
+        "https://learn.microsoft.com/en-us/sql/relational-databases/tables/add-columns-to-a-table-database-engine?view=sql-server-ver17"
+      ]
+    ],
+    "y2025q12": [
+      [
+        "PostgreSQL 18 INSERT",
+        "https://www.postgresql.org/docs/current/sql-insert.html"
+      ],
+      [
+        "PostgreSQL 18 Lexical Structure",
+        "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+      ]
+    ],
+    "y2026q42": [
+      [
+        "大学教学资料：伪代码",
+        "https://www.cs.cmu.edu/~cburch/survey/recurse/pseudocode.html"
+      ],
+      [
+        "Open University课程：程序流程图",
+        "https://www.open.edu/openlearn/mod/oucontent/view.php?id=112559&section=_unit7.4"
+      ],
+      [
+        "作者教材课程站：条件与循环",
+        "https://introcs.cs.princeton.edu/java/13flow/"
+      ]
+    ],
+    "y2021q3": [
+      [
+        "NIST DADS：队列",
+        "https://xlinux.nist.gov/dads/HTML/queue.html"
+      ]
+    ],
+    "y2026q5": [
+      [
+        "作者教材课程站：条件与循环",
+        "https://introcs.cs.princeton.edu/java/13flow/"
+      ]
+    ],
+    "syllabus-algorithm-strategies": [
+      [
+        "山东省教育招生考试院：2026计算机考试要求（二、计算思维；典型策略为概括要求）",
+        "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+      ],
+      [
+        "NIST DADS：穷举搜索",
+        "https://xlinux.nist.gov/dads/HTML/exhaustiveSearch.html"
+      ],
+      [
+        "NIST DADS：递推关系",
+        "https://xlinux.nist.gov/dads/HTML/recurrence.html"
+      ],
+      [
+        "NIST DADS：分治",
+        "https://xlinux.nist.gov/dads/HTML/divideAndConquer.html"
+      ],
+      [
+        "NIST DADS：线性查找",
+        "https://xlinux.nist.gov/dads/HTML/linearSearch.html"
+      ],
+      [
+        "NIST DADS：二分查找",
+        "https://xlinux.nist.gov/dads/HTML/binarySearch.html"
+      ],
+      [
+        "NIST DADS：递归",
+        "https://xlinux.nist.gov/dads/HTML/recursion.html"
+      ]
+    ],
+    "y2021q47": [
+      [
+        "微软：文本分列向导（含Excel 2016）",
+        "https://support.microsoft.com/en-us/excel/get-started/split-text-into-different-columns-with-the-convert-text-to-columns-wizard"
+      ]
+    ]
+  },
+  "protectedFiles": {
+    "content/chapter1.json": "0e7a8a030418d7a93e9ef9ec61737c5ce28a7b8e2935f08326985965ddeb15c1",
+    "content/chapter10.json": "da810b042b996d16078f2235b59857d301fcd842f77c1a63c935f835eb70367a",
+    "content/chapter11.json": "7562fa965a8f388829d6ffc048b631919f90489c9db74808f623ef36b2376da9",
+    "content/chapter2.json": "359cbbe55a2ebdb951a80ac5f4c5d4a36acbce8a1e6a5060dc083e8251ecf1ad",
+    "content/chapter3.json": "8cff793a7f4996d663ab32f614d0196e2a63220af4e2ff3fb2ab855f0c428cc3",
+    "content/chapter4.json": "397613ff0d787eef9f4194bfe1cac6dbc63ae9e86ed2ac992b9cdf286362dc86",
+    "content/chapter6.json": "ca7895dc8b9f5be918239757b7cdf6b5962c6739c0785ba8539fc49d38f7de35",
+    "content/chapter7.json": "0508bdcab16472bf3302e1b3d562c24a20a0f38449870d9c5aa42c8a6f89c8da",
+    "content/chapter8.json": "2f0ba759e0a056c2b2c24cd0c900cbcc2cd4dff41251945df5edb03cd18ee4b1",
+    "content/chapter9.json": "e7038764a41390c682af1f4f1d02d2550a0218b4fc46ec45274d4d549b9c5a91",
+    "content/chapters.json": "9923097b205ebaf691838d9033699893263133769987389a408fbbed392f3c4c",
+    "content/comparisons.json": "d574832b570361fa633fea1eca64b0f7e57310c455a81fb1ff1bb227cf95eec6",
+    "content/legacy-demos.json": "6ec907067d8abd1b8a7ac763441eb4518f27ca43c7f862cb993d38bb9c1c5b36",
+    "content/syllabus-audit.json": "0f946ea2fb6c35b928494c432163107ae46a6de07e25cc6e207ef2dd2cc4b631",
+    "note-labs-runtime.js": "c6a4ba5857bb747d4c8b180624ad07252341a926dc51947a4c0e63496434a71e",
+    "note-labs.css": "8d282af8dd7ce763f4d9e6a7b224fedec4c134cfbf4fc88c5fe69915692cf0ed",
+    "notes-2020.css": "d3457f81ccf3273526b933df2a3bb9c13a68428f2176cde8364511d9d9e8d214",
+    "notes-app.js": "5cab63578aad2ef22617260da97b606ed4445d43388dc871a23dfb39729c660c",
+    "notes-chapter-search.js": "0956d7ac1207c58e05dd6d3a4a32a72e58442f6637a4c9fa6bee20bacc873444",
+    "notes-choices.css": "d000ce9b35910abb4cb896da1e3f3bbc68fc63a25bedfc22d068d3dfc597e2b0",
+    "notes-choices.js": "a996debd6424dae1fa7b1b94d896caad798ce801adcbbb7dc2d95a65d23ec69e",
+    "notes-core.css": "e5fd521b339a12911cf3c58a26839e02c7bda5128a442fa38cccfb2926f23941",
+    "notes-demo-view.css": "81b48801ab045712dea5070c539386fd4638409acb63f18a7b519ff3a1c02437",
+    "notes-demo-view.js": "7dbb0a8a4732969306ad04c16861d27489b3564bb8902bf4f1f2471dec77f059",
+    "notes-directory.js": "8fb23d92e0d2355f09bdbdffa06d90723a6b53ff6d39719781d3eac3c3c73a14",
+    "notes-extended.css": "a05a0943569ec2fb563c237cf9a2f920ac86a85fd0b301e9b6f4df68f18cf68a",
+    "notes-home.js": "894059aedc7912107cec88d5b2f2aa66028fab4f974a982664c914e058e66f4b",
+    "notes-learning.css": "840c813e1d34478e289044e4ebaae6108724355f1a5b1a1632d8b8c9c6c39cf1",
+    "notes-presentation.js": "57bd7f2f016dccd20042a24c4a8add18a3ca34407db25ec99051327cef1a798d",
+    "notes-search.js": "40b4ca2e8a557164b563312751cd7e5edd3c9efc83396974dceed783ef28fdfb",
+    "notes-study.css": "152c019b8a7b73220273e92e758956c75aef92577195e33586d6ad53cb4cb496",
+    "package-lock.json": "20f64df9e169f4955bf247d4573844587ea88d4f9c5a3b5713ede6c7d99db372",
+    "package.json": "621a1c66e5342198480b9678f8b88b63928896ad697c53d38a46e33dd103bd85",
+    "scripts/build.cjs": "970f5548bf0812ce23816fe94f261b927882f65f2c7179c6e68b57040da8ac82",
+    "scripts/demo-metadata.cjs": "eb184d015177892cb599a3ecaf4ebd92fb939bd73175495c95b2df0b00dce2a3",
+    "scripts/discovery.cjs": "448fe2d8a664ef3336923002d672849a4d5ce7c6d43f3495489cd172e763a40d",
+    "simulations.css": "26b19b9c77c8b9b8698e9b7f73c892111da6e5b15e2da2a9639dd07253c8f35c",
+    "src/labs/chapter1/arithmetic.js": "f3e0c75ae57755a387e833f7a6a56270219c72c1055c199052364e2ed52e45f8",
+    "src/labs/chapter1/foundations.js": "21d91badbccd10521beaee342a2984d268d52c4c0a92e34994d5d997f2c65cdc",
+    "src/labs/chapter10/database.js": "abaaf59d96f69f5f6fdf385bbc3f34bfa2c7ab9cfaffd5644e2b706c7bc92bce",
+    "src/labs/chapter10/update.js": "19245f1ef696da0df13d0cc7d217568e71d78aac533bdeb15f45fd6996e21dff",
+    "src/labs/chapter11/algorithms.js": "6d9ea300a2f1177b397458bf689ef8022f658bba75ffee04a364e96737cd4412",
+    "src/labs/chapter11/practice.js": "8df58b7d7a5188f7592e0cf467f8ac7394ddb2931f63975ce31f2002b1bf2a91",
+    "src/labs/chapter2/file-management.js": "a759e6d7fe9cb38c494a4e1c03a2d07ab100e4912a78df377697f2cff64a3ae5",
+    "src/labs/chapter2/maintenance.js": "45bf7eab1d916e2cf8ea67e6b3110c9777d6978c56b79972f260b57758c2fcd1",
+    "src/labs/chapter2/settings.js": "62765911aecb53a9189fac27bdb004391d51ea49a6a506037618a52473f0fcb1",
+    "src/labs/chapter2/windows.js": "1361697f292333d74193388266bd0ab4a5ab6ce5820de74c0e94327da4a6c48e",
+    "src/labs/chapter3/columns.js": "a4bbf74188d84c21d1084c306daca8a8dcb9574735de81a55baa262e1f109da1",
+    "src/labs/chapter3/paragraph-spacing.js": "a622ca25377f70bf62e13e918f95fca49722d9e60bb70782f99086267e20f180",
+    "src/labs/chapter3/printing.js": "0f65f78b1808e4dcbd0b54c2f7fd47971d3ff9988ebd3f430b6309a48ba1d427",
+    "src/labs/chapter3/text-editing.js": "8091850d53aa2693c65f928db9e0fdaa932c235e70ae06d05dc584ff76f90547",
+    "src/labs/chapter3/word.js": "075ef5130c4ceecf26c75171acec3829a20803778cf020e16092836c2abed778",
+    "src/labs/chapter4/analysis.js": "546b40aedc2767a99d33d44748be0bc48eb5a3f689fb6f4f1125c00b960066bc",
+    "src/labs/chapter4/excel.js": "2431f9ddd00da4bd788ecee0c16891e7985445b8d3a52fa414a7c6cb4d782aaa",
+    "src/labs/chapter4/syllabus.js": "9276947875d77a5adb453a76026507ad7599d0db41f66359cd376e61c1261d57",
+    "src/labs/chapter4/workbook.js": "1ead5ef14df9c3e406558bd390f9042a387dac96bdb05af2fffbc2c6326c895f",
+    "src/labs/chapter5/editing.js": "564a9b26c46253f0b92887496cac7edb1a194c40d8916b5fa3f8290d9fca96b0",
+    "src/labs/chapter5/output.js": "bf689a0586b527ec069c389dd277d0a411627c0a5117b8de8d513416c8dd8cec",
+    "src/labs/chapter5/presentation.js": "70364482a9cb7f9be9f9618cc5263556fc9aceb2d3788416dbb2f12029e0e027",
+    "src/labs/chapter6/network.js": "b0b75ba543f1c74737b294046878bc34d16ed140c8ba3580a9bade2148dc2a4e",
+    "src/labs/chapter6/printing.js": "645ed3ab7d5cc1c68cd6e8d6cddafb86a7b1d683bd3d86183f056a52dd2102ca",
+    "src/labs/chapter6/topology.js": "875e3d8fe65e03305a403e6fb1e5bc0f4c163b844c4b5831521b001ed4a16b9a",
+    "src/labs/chapter7/image-tools.js": "a17540eb9ac93aed0862efbb7938e08977c4aec240fc95d90dd297b7d7c18fa6",
+    "src/labs/chapter7/media.js": "806e6bb8292a2bd68e3919f53cdf7f93aa5ebd22c9934c7ecaf6a24f394adc1d",
+    "src/labs/chapter7/playback.js": "a0176c615afab7bed2ff132f7c571a016bc6dda4ecb758e90f120c2d46287da6",
+    "src/labs/chapter8/security.js": "264f57a59007e7fc601b6e71a34befff8d6458a1f3ede5e45418effb0977aec9",
+    "src/labs/chapter8/windows-security.js": "4e8ca5912f2cd2da2051d59ff6dc9557b1d6c1e8edcf5b1cea70d99efe3fcb9d",
+    "src/labs/chapter9/chain.js": "9b66be45ac640295cff318956830d6929ae9ea4acca80a1863592c341f26c6f3",
+    "src/labs/chapter9/frontier.js": "ae1d5ec417aaa6fdb13b317b9be201858ad168fd4d656d951a5688acb22f9cb6",
+    "src/labs/manifest.json": "7df77f8447cbbfc135d27a172b3c7e274139f8eb197b34e42b44aeb9c6682207",
+    "src/labs/shared/math.js": "95c609b399be3f807ab685272fea197e01b314b6440107add2b53167a4042718",
+    "src/labs/shared/syllabus.js": "096c1a77bea9fb9ba05b45c6fa7debb7da025391a29df6ef3de4d379e7389131",
+    "templates/chapter.html": "df7ad90261ea1c00c30c2832a9c6651c03a8f047fa3d909fdabb8fa5b92ca1cb",
+    "templates/index.html": "d6fb3f7e54c6587c58ac2a325924cdfa014b7fb29422fe32737c058152937896"
+  },
+  "delta": {
+    "notes": {
+      "y2025q53": {
+        "points": {
+          "before": [
+            "降级改变层级，下移只改变同级顺序。",
+            "给单个节点链接应选形状边框，再选现有文件或网页。",
+            "本地文件链接依赖路径，移动文件后可能失效。",
+            "在SmartArt目标节点后新增同级形状，可选中该节点，再用“SmartArt工具→设计→添加形状→在后面添加形状”；在形状内部按Enter通常增加段落，不等同于新增节点。",
+            "更改节点为圆角矩形：选中目标形状边框→SmartArt工具→格式→更改形状→圆角矩形。",
+            "“插入→SmartArt”选择列表、流程或层次结构等适合任务的布局，再在文本窗格或形状内输入内容。流程强调步骤，层次结构强调上下级；新增节点用SmartArt的添加形状或文本层级操作，不用普通文本换行代替结构变化。",
+            "选中目标节点后，在“SmartArt工具→设计”中使用“降级”改变它的层级，使用“下移”调整其顺序。操作后检查文本窗格的缩进与图形连接关系；同样是视觉向下移动，含义可能不同。",
+            "给目录中各项分别建立链接且不改变文字样式时，先退出文字编辑，选对应节点的外框，再“插入→超链接→现有文件或网页”指定各自目标。文字选区的链接可能带超链接字符样式，整幅SmartArt外框又不能替各节点分别配置不同目标；建立后在放映中逐项核对。"
+          ],
+          "beforeHash": "8ad98cb5ff3fdf40bf198158f1778d0a5e078389b5054b6fbbf5ebf40b93d278",
+          "afterHash": "0f3bdc2125a206714170536b48b7e849f146363f77afe67303f44e5c17aa0802"
+        },
+        "pointGroups": {
+          "before": [
+            {
+              "title": "创建图形并辨认结构",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "title": "调整节点层级、顺序或新增节点",
+              "indices": [
+                6,
+                0,
+                3
+              ]
+            },
+            {
+              "title": "选中节点后改外形或建立链接",
+              "indices": [
+                4,
+                1,
+                7,
+                2
+              ]
+            }
+          ],
+          "beforeHash": "d75cbbc2a7390a549b183deeff27c979dbb0d35a47e8253507e54b9d7a78dda8",
+          "afterHash": "b1c332d85cde5311a5b1550d57888c5f77966d017df21b5ae4fe06d19c047a3c"
+        },
+        "pointPresentation": {
+          "before": {
+            "0": {
+              "title": "调整节点层级、顺序或新增节点",
+              "navigationLabel": "调整节点层级、顺序或新增节点"
+            },
+            "4": {
+              "title": "选中节点后改外形或建立链接",
+              "navigationLabel": "选中节点后改外形或建立链接"
+            },
+            "5": {
+              "title": "先按关系创建SmartArt",
+              "navigationLabel": "先按关系创建SmartArt"
+            },
+            "6": {
+              "title": "降级与下移的操作路径",
+              "navigationLabel": "降级与下移的操作路径"
+            },
+            "7": {
+              "title": "为什么链接要选节点外框",
+              "navigationLabel": "为什么链接要选节点外框"
+            }
+          },
+          "beforeHash": "3f48a38d9e6dec7c01f95e4691ffdb1385f2cd3a63bdd69e8289bd6850960d17",
+          "afterHash": "b783e6b84bc3f8438639c6b7121865713f18c9d254725d5425bf6458caddda8b"
+        }
+      },
+      "merged-11": {
+        "points": {
+          "before": [
+            "切换属于将要进入的页面：修改第2页到第3页的过渡应选第3页；一页同时只有一个切换效果，重新选择效果会替换原切换。",
+            "切换“持续时间”控制过渡本身耗时，数值越大通常越慢；“设置自动换片时间”控制何时前进，不能互换。",
+            "“单击鼠标时”与自动换片条件可同时启用；允许单击时，可以在自动换片前主动前进。微软说明自动换片计时在本页最后一个动画或其他效果结束后开始。",
+            "动画窗格的前后顺序、开始方式、延迟和持续时间共同决定播放过程；位于第2行不代表一定等第1行结束后才运行。",
+            "“单击时”等待放映单击；“与上一动画同时”可与前一效果并行；“上一动画之后”等待前一效果结束。延迟从相应开始条件满足时计算。",
+            "一个对象可通过“添加动画”保留已有动画并新增效果；直接从动画库重新选效果可能替换原效果。“预览”只用于查看效果，“持续时间”控制效果本身耗时。",
+            "普通“单击时”不要理解为必须点击该对象；指定点击某个对象才播放，需要设置相应动画触发器。",
+            "动作设置可分别响应鼠标单击和鼠标悬停；动作、超链接和放映导航可以真正跳到目标幻灯片，包括非相邻页面。",
+            "对象动画改变对象的进入、强调、退出或运动方式，不负责指定另一页为跳转目标；应在放映中实际触发并核对目标内容。",
+            "切换声音可使用受支持的声音文件；同一节内各页仍可采用不同切换效果。“全部应用”会推广到整套演示文稿。",
+            "进入效果让对象出现，强调效果突出已经出现的对象，退出效果让对象离开，动作路径让对象沿指定路径移动。先选页内对象，再“动画→添加动画”选类别；预览后到动画窗格核对是否保留原效果及新效果的顺序。",
+            "要求Logo最先出现时，只把Logo的飞入排第一还不够：其他未设置进入动画的可见对象可能在到达本页时就已经显示。应按任务给相关对象设置进入效果，再让Logo先启动，并检查其余对象的开始方式。",
+            "选择要进入的幻灯片→“切换”中选效果→查看该效果可用的“效果选项”→分别设置持续时间和换片条件。不是每种切换都有同样的方向或效果选项；要统一所有页才使用“全部应用”。",
+            "选中文字或对象→“插入→超链接”，可指向本文档中指定幻灯片、现有文件或网页；需要分别响应单击和鼠标移过时，用“插入→动作”，在对应的鼠标单击/鼠标移过选项中选择“超链接到→幻灯片”，指定目标页后确定。在编辑状态选中对象用于修改，放映时按设定触发跳转；普通视图也可右键打开超链接测试。外部文件链接还要核对目标路径。",
+            "动画选项卡的预览用于检查对象效果及配合，切换选项卡的预览用于检查换页效果。2022年第26题基于PowerPoint 2010，关于“只能预览哪类效果”的绝对范围与配套答案仍待该版本核验；不要由按钮名称推导“必定排除另一类效果”。"
+          ],
+          "beforeHash": "2f81372d8bfb1888a3d8ae93085eb228d0c24398a5257a8f2cca07e74f194e18",
+          "afterHash": "84626a5644289b3a52b89ad6851115fb57eade52006c0bf46b0d5731d4df14d6"
+        },
+        "pointGroups": {
+          "before": [
+            {
+              "title": "先确定整页还是页内对象",
+              "indices": [
+                10,
+                0,
+                12
+              ]
+            },
+            {
+              "title": "切换持续时间与换片条件",
+              "indices": [
+                1,
+                2,
+                9
+              ]
+            },
+            {
+              "title": "对象动画的追加、时序和触发",
+              "indices": [
+                5,
+                3,
+                4,
+                6,
+                11
+              ]
+            },
+            {
+              "title": "动作、超链接与预览边界",
+              "indices": [
+                13,
+                7,
+                8,
+                14
+              ]
+            }
+          ],
+          "beforeHash": "06f84b293340e0bb4c2dec486f27cd29be7ca679053ba054d04cf489a7dccc34",
+          "afterHash": "ff965d4926935412e55ef228b433a48a91ec93120fd29d6362b2b3e7b54ddbb2"
+        },
+        "pointPresentation": {
+          "before": {
+            "1": {
+              "title": "切换持续时间与换片条件",
+              "navigationLabel": "切换持续时间与换片条件"
+            },
+            "5": {
+              "title": "对象动画的追加、时序和触发",
+              "navigationLabel": "对象动画的追加、时序和触发"
+            },
+            "10": {
+              "title": "四类动画先按对象状态判断",
+              "navigationLabel": "四类动画先按对象状态判断"
+            },
+            "11": {
+              "title": "Logo排第一，还要检查其他对象是否已显示",
+              "navigationLabel": "Logo排第一，还要检查其他对象是否已显示"
+            },
+            "12": {
+              "title": "切换的效果选项随效果而变",
+              "navigationLabel": "切换的效果选项随效果而变"
+            },
+            "13": {
+              "title": "建立超链接或动作并在放映中核对",
+              "navigationLabel": "建立超链接或动作并在放映中核对",
+              "blocks": [
+                {
+                  "from": "",
+                  "label": "建立链接"
+                },
+                {
+                  "from": "需要分别",
+                  "label": "动作"
+                },
+                {
+                  "from": "在编辑状态",
+                  "label": "验证与限制"
+                }
+              ]
+            },
+            "14": {
+              "title": "预览按钮与旧版本题的限定",
+              "navigationLabel": "预览按钮与旧版本题的限定"
+            }
+          },
+          "beforeHash": "81329de1f1d38944a473869c2902fdc678d24f23ad79443b58d2e636ca7a6085",
+          "afterHash": "99988dbc5d8d2a476b053d94e52f78594c7421597dac5460f2d0294cee1c98fd"
+        }
+      },
+      "y2023q35": {
+        "points": {
+          "before": [
+            "“在后台播放”会为音频组合跨幻灯片、循环等常用设置。",
+            "视频播放选项可控制自动/单击开始、全屏和循环。",
+            "裁剪只改变媒体使用的起止时间，不改变页面归属。选中本地插入的视频后，用视频工具→播放→裁剪视频设置起止点；在线插入的视频不支持PowerPoint的这套裁剪功能，应先确认媒体来源。",
+            "PowerPoint 2016可在“音频工具→播放”选择跨幻灯片播放，并按需启用“循环播放，直到停止”；“播完返回开头”不是循环播放。",
+            "在“插入→音频/视频”选择本机文件，插入后选媒体对象，才会出现相应播放工具。嵌入内容便于随文稿携带，链接文件或网络媒体则依赖可访问的来源；跨计算机交付前应实际检查媒体能否播放。"
+          ],
+          "beforeHash": "93e7059b0fcd5d6f240c4efb22ed2407ff370ccd1cdb21c5fb59ee43b260fb1f",
+          "afterHash": "757f4e70b06dc774cf60dd5d24fbb0ba1ad3aa153c087224e64a6d3db420db9d"
+        },
+        "pointGroups": {
+          "before": [
+            {
+              "title": "先插入，再设开始与播放范围",
+              "indices": [
+                4,
+                0,
+                1
+              ]
+            },
+            {
+              "title": "裁剪、跨页、循环与返回开头",
+              "indices": [
+                2,
+                3
+              ]
+            }
+          ],
+          "beforeHash": "f6473363093177a9b76c6afb284b55112f4838ce830234768b45d6ae245c3829",
+          "afterHash": "3e3da2a51ade26e255141d58ca4839aa61b4f5b56bd6e5acfb9295dc94bb4468"
+        },
+        "pointPresentation": {
+          "before": {
+            "2": {
+              "title": "裁剪、跨页、循环与返回开头",
+              "navigationLabel": "裁剪、跨页、循环与返回开头"
+            },
+            "4": {
+              "title": "插入媒体前确认来源",
+              "navigationLabel": "插入媒体前确认来源"
+            }
+          },
+          "beforeHash": "0e4018d43819c2c50baa1a65b398ad276f71418ad3bdda62cf70770002f55ed4",
+          "afterHash": "2c6b2bc7babb817ddcb563686571a3b874bc1d6d50e17cd6aace63c5eaaa8f10"
+        }
+      },
+      "syllabus-ppt-output": {
+        "points": {
+          "before": [
+            "文件→打印中，整页幻灯片便于逐页检查画面；讲义可在一张纸上放多张幻灯片；备注页包含当前幻灯片和演讲者备注；大纲侧重文本结构。",
+            "共享前核对目标：发送附件形成副本；共享云端链接仍指向同一文件，并需确认查看或编辑权限。导出后检查页数、字体、图片和超链接等关键结果。",
+            "视频导出需检查旁白、动画和幻灯片计时；PDF不会按放映方式执行全部动画和切换。",
+            "“文件→打印”中选打印机，再选全部、当前、选定或自定义范围。自定义如1,3,5-7表示这些幻灯片，不是讲义的第几张纸；有隐藏页时另核对是否打印隐藏幻灯片。最后看预览、份数和彩色/灰度等设置，再执行打印。",
+            "讲义可按每页1、2、3、4、6、9张等布局排版，3张讲义还带笔记线。例：7张幻灯片按每页3张输出，需要3张纸面，最后一面只排1张；这不会把源文稿减少为3张幻灯片。打印份数和双面方式还会影响实际用纸。",
+            "备注页通常把一张幻灯片和该页演讲者备注放在一页；大纲以标题、正文层级为主，不是完整画面；讲义的笔记线供读者书写，不等于自动印出讲稿。先确认需要画面还是备注，再选输出内容。",
+            "“视图→讲义母版”设置讲义方向、页眉页脚、日期和纸面页码等共用外观；幻灯片母版控制源幻灯片。讲义页码数的是纸面，幻灯片编号数的是文稿页面；不能混作同一个计数对象。",
+            "需要固定画面时，“文件→导出→创建PDF/XPS”并在选项中核对范围及发布内容；需要连续播放成片时选“创建视频”，确认是否使用录制的计时和旁白。两者都应保留.pptx供以后编辑，导出后重新打开检查结果。",
+            "2016桌面共享云端文件通常需要OneDrive或SharePoint位置及相应账户权限；分享链接指向同一文件，发送附件则给出独立副本。需连同外部链接资源移交时可检查“文件→导出→将演示文稿打包成CD”，也可复制到文件夹；打包不是视频转换，也不能保证目标机拥有所有字体和媒体支持。"
+          ],
+          "beforeHash": "3dad4d65801858ec6b06a5fbe009ae93eff6584f27e3f4a18eb5f04801765b89",
+          "afterHash": "d0a4a25e192400d1ae8f3b846671d2f7bf0cc6affece721124228fbe18ed7ef0"
+        },
+        "pointPresentation": {
+          "before": {
+            "1": {
+              "title": "共享与导出后核对",
+              "navigationLabel": "共享与导出后核对"
+            },
+            "3": {
+              "title": "先选打印范围，再选纸面布局",
+              "navigationLabel": "先选打印范围，再选纸面布局",
+              "blocks": [
+                {
+                  "from": "",
+                  "label": "范围"
+                },
+                {
+                  "from": "自定义如",
+                  "label": "编号含义"
+                },
+                {
+                  "from": "最后看",
+                  "label": "预览后输出"
+                }
+              ]
+            },
+            "4": {
+              "title": "讲义每页张数与纸张页数",
+              "navigationLabel": "讲义每页张数与纸张页数"
+            },
+            "5": {
+              "title": "备注、大纲与讲义中的文字",
+              "navigationLabel": "备注、大纲与讲义中的文字"
+            },
+            "6": {
+              "title": "讲义母版与幻灯片母版",
+              "navigationLabel": "讲义母版与幻灯片母版"
+            },
+            "7": {
+              "title": "导出PDF或视频后再核对",
+              "navigationLabel": "导出PDF或视频后再核对",
+              "blocks": [
+                {
+                  "from": "",
+                  "label": "固定画面"
+                },
+                {
+                  "from": "需要连续",
+                  "label": "播放成片"
+                },
+                {
+                  "from": "两者都应",
+                  "label": "交付核对"
+                }
+              ]
+            },
+            "8": {
+              "title": "共享、附件与打包的交付边界",
+              "navigationLabel": "共享、附件与打包的交付边界",
+              "blocks": [
+                {
+                  "from": "",
+                  "label": "共享与附件"
+                },
+                {
+                  "from": "需连同",
+                  "label": "打包"
+                },
+                {
+                  "from": "打包不是",
+                  "label": "限制"
+                }
+              ]
+            }
+          },
+          "beforeHash": "9c33e2ba7f8fb82e2af1baf993c6dd4bb9b012d12acbe3879f8784c3fcf42b71",
+          "afterHash": "b8b8b09211bb1d1f2df8dadd1e8c938873bd41b76a387a2a154a678fd252fbf8"
+        },
+        "pointGroups": {
+          "before": [
+            {
+              "title": "确定范围与输出内容",
+              "indices": [
+                3,
+                0,
+                5
+              ]
+            },
+            {
+              "title": "讲义布局、纸面与母版",
+              "indices": [
+                4,
+                6
+              ]
+            },
+            {
+              "title": "共享与导出后核对",
+              "indices": [
+                1,
+                7,
+                2,
+                8
+              ]
+            }
+          ],
+          "beforeHash": "f35ae7fce96c7d9dd1e46bdef1622997ae6714eab69b9986478ff4f81ad68621",
+          "afterHash": "4e195931b30b130af8da21cc957bf4c81567cea2ff38104f084faa1aaa993cbb"
+        }
+      }
+    },
+    "references": {
+      "merged-11": {
+        "before": [
+          [
+            "Microsoft：添加、更改或移除幻灯片切换",
+            "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides"
+          ],
+          [
+            "Microsoft：设置切换的计时和速度",
+            "https://support.microsoft.com/en-us/powerpoint/set-the-timing-and-speed-of-a-transition"
+          ],
+          [
+            "Microsoft：设置动画效果的开始时间和速度",
+            "https://support.microsoft.com/en-us/powerpoint/set-the-start-time-and-speed-of-an-animation-effect"
+          ],
+          [
+            "Microsoft：为一个对象应用多个动画效果",
+            "https://support.microsoft.com/en-us/powerpoint/apply-multiple-animation-effects-to-one-object"
+          ],
+          [
+            "Microsoft：自定义放映中的动作、超链接与放映后返回",
+            "https://support.microsoft.com/en-us/powerpoint/create-and-present-a-custom-show"
+          ],
+          [
+            "Microsoft：四类动画先按对象状态判断（按正文所述版本条件使用）",
+            "https://support.microsoft.com/en-us/powerpoint/training/animate-text-or-objects"
+          ],
+          [
+            "Microsoft：建立超链接或动作并在放映中核对（按正文所述版本条件使用）",
+            "https://support.microsoft.com/en-us/powerpoint/training/add-a-hyperlink-to-a-slide"
+          ]
+        ],
+        "beforeHash": "65f26e949559d4159ea3f557498e60c47243a2e6831c6523b277f630fec6d9f5",
+        "afterHash": "0b95559590ee4e632a399787073c3ef2a1513630c674c86930b507330666ac21"
+      },
+      "syllabus-ppt-output": {
+        "before": [
+          [
+            "山东省2026年专升本公共基础课考试要求",
+            "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+          ],
+          [
+            "Print your PowerPoint slides, handouts, or notes",
+            "https://support.microsoft.com/en-us/powerpoint/training/print-your-powerpoint-slides-handouts-or-notes"
+          ],
+          [
+            "Turn your presentation into a video",
+            "https://support.microsoft.com/en-us/powerpoint/export-a-presentation"
+          ],
+          [
+            "Microsoft：打印范围、备注和隐藏页（含2016）",
+            "https://support.microsoft.com/en-us/powerpoint/print-your-handouts-notes-or-slides"
+          ],
+          [
+            "Microsoft：讲义布局、母版、页眉页脚（含2016）",
+            "https://support.microsoft.com/en-us/powerpoint/create-or-change-a-presentation-s-handout"
+          ],
+          [
+            "Microsoft：共享、附件与打包的交付边界（按正文所述版本条件使用）",
+            "https://support.microsoft.com/en-us/powerpoint/package-a-presentation-for-cd-or-usb-flash-drive"
+          ]
+        ],
+        "beforeHash": "828c727843dc2eef236f5f9a4cf9229b9a51c8857ccc9e530ce251633d473849",
+        "afterHash": "791e614bbb7e1d4a784ef9fac9243bc59f5589797c387d15c338e21a36257ff5"
+      },
+      "y2023q35": {
+        "before": [
+          [
+            "Microsoft：裁剪视频和音频的入口与本地来源要求",
+            "https://support.microsoft.com/en-us/powerpoint/trim-a-video-music-clip-or-sound-clip-in-powerpoint"
+          ],
+          [
+            "Microsoft：在线插入视频不支持PowerPoint裁剪",
+            "https://support.microsoft.com/en-us/powerpoint/training/insert-a-video-from-youtube-or-another-site"
+          ],
+          [
+            "Microsoft：添加本机音频及播放设置（含2016）",
+            "https://support.microsoft.com/en-us/powerpoint/training/add-or-delete-audio-in-your-powerpoint-presentation"
+          ],
+          [
+            "Microsoft：插入媒体前确认来源（按正文所述版本条件使用）",
+            "https://support.microsoft.com/en-us/powerpoint/insert-and-play-a-video-file-from-your-computer"
+          ]
+        ],
+        "beforeHash": "cb4886b15023d714b12dfec89aa39bba38adb7aac236746f5cde795d926e3e53",
+        "afterHash": "fb95f0dc7f6ae23d0bab49f048cd6413b749b5386d3ab3961723e220579ca19b"
+      },
+      "y2025q53": {
+        "before": [
+          [
+            "Microsoft：先按关系创建SmartArt（按正文所述版本条件使用）",
+            "https://support.microsoft.com/en-us/office/graphics-visuals/learn-more-about-smartart-graphics"
+          ]
+        ],
+        "beforeHash": "d3b110480a79e8a61e0d34418c14b9ac44c6ccdef3462d70984506770f656464",
+        "afterHash": "cfbcff67b3043e091f4cb6c359a501ea6103f639c673b28d2d302a4c12d19826"
+      }
+    },
+    "search": {
+      "merged-11": {
+        "before": {
+          "id": "merged-11",
+          "kind": "note",
+          "chapter": 5,
+          "chapterTitle": "演示文稿软件 PowerPoint 2016",
+          "title": "幻灯片切换、换片条件、对象动画与动作跳转",
+          "aliases": [],
+          "fields": [
+            {
+              "anchor": "merged-11--conclusion",
+              "title": "核心结论",
+              "text": "切换控制整页之间的过渡，动画控制页内对象，动作或超链接可跳到目标页；效果持续时间、动画开始条件和自动换片时间必须分别设置。"
+            },
+            {
+              "anchor": "merged-11--point-0",
+              "title": "先确定整页还是页内对象",
+              "aliases": [
+                "先确定整页还是页内对象"
+              ],
+              "text": "切换属于将要进入的页面：修改第2页到第3页的过渡应选第3页；一页同时只有一个切换效果，重新选择效果会替换原切换。"
+            },
+            {
+              "anchor": "merged-11--point-1",
+              "title": "切换持续时间与换片条件",
+              "aliases": [
+                "切换持续时间与换片条件",
+                "切换持续时间与换片条件"
+              ],
+              "text": "切换“持续时间”控制过渡本身耗时，数值越大通常越慢；“设置自动换片时间”控制何时前进，不能互换。"
+            },
+            {
+              "anchor": "merged-11--point-2",
+              "title": "切换持续时间与换片条件",
+              "aliases": [
+                "切换持续时间与换片条件"
+              ],
+              "text": "“单击鼠标时”与自动换片条件可同时启用；允许单击时，可以在自动换片前主动前进。微软说明自动换片计时在本页最后一个动画或其他效果结束后开始。"
+            },
+            {
+              "anchor": "merged-11--point-3",
+              "title": "对象动画的追加、时序和触发",
+              "aliases": [
+                "对象动画的追加、时序和触发"
+              ],
+              "text": "动画窗格的前后顺序、开始方式、延迟和持续时间共同决定播放过程；位于第2行不代表一定等第1行结束后才运行。"
+            },
+            {
+              "anchor": "merged-11--point-4",
+              "title": "对象动画的追加、时序和触发",
+              "aliases": [
+                "对象动画的追加、时序和触发"
+              ],
+              "text": "“单击时”等待放映单击；“与上一动画同时”可与前一效果并行；“上一动画之后”等待前一效果结束。延迟从相应开始条件满足时计算。"
+            },
+            {
+              "anchor": "merged-11--point-5",
+              "title": "对象动画的追加、时序和触发",
+              "aliases": [
+                "对象动画的追加、时序和触发",
+                "对象动画的追加、时序和触发"
+              ],
+              "text": "一个对象可通过“添加动画”保留已有动画并新增效果；直接从动画库重新选效果可能替换原效果。“预览”只用于查看效果，“持续时间”控制效果本身耗时。"
+            },
+            {
+              "anchor": "merged-11--point-6",
+              "title": "对象动画的追加、时序和触发",
+              "aliases": [
+                "对象动画的追加、时序和触发"
+              ],
+              "text": "普通“单击时”不要理解为必须点击该对象；指定点击某个对象才播放，需要设置相应动画触发器。"
+            },
+            {
+              "anchor": "merged-11--point-7",
+              "title": "动作、超链接与预览边界",
+              "aliases": [
+                "动作、超链接与预览边界"
+              ],
+              "text": "动作设置可分别响应鼠标单击和鼠标悬停；动作、超链接和放映导航可以真正跳到目标幻灯片，包括非相邻页面。"
+            },
+            {
+              "anchor": "merged-11--point-8",
+              "title": "动作、超链接与预览边界",
+              "aliases": [
+                "动作、超链接与预览边界"
+              ],
+              "text": "对象动画改变对象的进入、强调、退出或运动方式，不负责指定另一页为跳转目标；应在放映中实际触发并核对目标内容。"
+            },
+            {
+              "anchor": "merged-11--point-9",
+              "title": "切换持续时间与换片条件",
+              "aliases": [
+                "切换持续时间与换片条件"
+              ],
+              "text": "切换声音可使用受支持的声音文件；同一节内各页仍可采用不同切换效果。“全部应用”会推广到整套演示文稿。"
+            },
+            {
+              "anchor": "merged-11--point-10",
+              "title": "四类动画先按对象状态判断",
+              "aliases": [
+                "四类动画先按对象状态判断",
+                "先确定整页还是页内对象"
+              ],
+              "text": "进入效果让对象出现，强调效果突出已经出现的对象，退出效果让对象离开，动作路径让对象沿指定路径移动。先选页内对象，再“动画→添加动画”选类别；预览后到动画窗格核对是否保留原效果及新效果的顺序。"
+            },
+            {
+              "anchor": "merged-11--point-11",
+              "title": "Logo排第一，还要检查其他对象是否已显示",
+              "aliases": [
+                "Logo排第一，还要检查其他对象是否已显示",
+                "对象动画的追加、时序和触发"
+              ],
+              "text": "要求Logo最先出现时，只把Logo的飞入排第一还不够：其他未设置进入动画的可见对象可能在到达本页时就已经显示。应按任务给相关对象设置进入效果，再让Logo先启动，并检查其余对象的开始方式。"
+            },
+            {
+              "anchor": "merged-11--point-12",
+              "title": "切换的效果选项随效果而变",
+              "aliases": [
+                "切换的效果选项随效果而变",
+                "先确定整页还是页内对象"
+              ],
+              "text": "选择要进入的幻灯片→“切换”中选效果→查看该效果可用的“效果选项”→分别设置持续时间和换片条件。不是每种切换都有同样的方向或效果选项；要统一所有页才使用“全部应用”。"
+            },
+            {
+              "anchor": "merged-11--point-13",
+              "title": "建立超链接或动作并在放映中核对",
+              "aliases": [
+                "建立超链接或动作并在放映中核对",
+                "动作、超链接与预览边界"
+              ],
+              "text": "选中文字或对象→“插入→超链接”，可指向本文档中指定幻灯片、现有文件或网页；需要分别响应单击和鼠标移过时，用“插入→动作”，在对应的鼠标单击/鼠标移过选项中选择“超链接到→幻灯片”，指定目标页后确定。在编辑状态选中对象用于修改，放映时按设定触发跳转；普通视图也可右键打开超链接测试。外部文件链接还要核对目标路径。"
+            },
+            {
+              "anchor": "merged-11--point-14",
+              "title": "预览按钮与旧版本题的限定",
+              "aliases": [
+                "预览按钮与旧版本题的限定",
+                "动作、超链接与预览边界"
+              ],
+              "text": "动画选项卡的预览用于检查对象效果及配合，切换选项卡的预览用于检查换页效果。2022年第26题基于PowerPoint 2010，关于“只能预览哪类效果”的绝对范围与配套答案仍待该版本核验；不要由按钮名称推导“必定排除另一类效果”。"
+            },
+            {
+              "anchor": "merged-11--boundary",
+              "title": "易错边界",
+              "text": "定时值越大不等于切换效果越慢；动画窗格顺序不等于全部效果逐个串行；对象动画也不能代替动作或超链接的目标页跳转。"
+            },
+            {
+              "anchor": "merged-11--comparison",
+              "title": "知识点对照",
+              "text": " 设置 作用对象 决定什么 切换持续时间 进入一页时的过渡 过渡执行多久 自动换片时间 当前页的放映过程 何时自动前进 动画开始、延迟、持续时间 页内对象效果 何时开始、等待多久、执行多久 动作或超链接 可点击或悬停的对象 触发后跳到哪里"
+            },
+            {
+              "anchor": "merged-11--sources",
+              "title": "来源与核验记录",
+              "text": "真题从手动/定时换片、动画顺序和鼠标悬停跳转考查PowerPoint动态效果。 2020 第55题 2023 第25题 2025 第54题 2025 第55题 2026 第10题 2022 第26题 2021 第11题 2021 第12题 Microsoft：添加、更改或移除幻灯片切换 Microsoft：设置切换的计时和速度 Microsoft：设置动画效果的开始时间和速度 Microsoft：为一个对象应用多个动画效果 Microsoft：自定义放映中的动作、超链接与放映后返回 Microsoft：四类动画先按对象状态判断（按正文所述版本条件使用） Microsoft：建立超链接或动作并在放映中核对（按正文所述版本条件使用）"
+            },
+            {
+              "anchor": "merged-11--demo",
+              "title": "真正计时：过渡、对象动画、换片各管一段",
+              "text": "选择页面设置进入过渡，再改变第2页两对象的先后关系；放映会按实际时间推进。"
+            }
+          ]
+        },
+        "beforeHash": "a5c1718c3bb7a325505518ee74006327c461190364acf2424f07dd0efe29ea98",
+        "afterHash": "dc71348ce42f2e076b27034aee6a996621fbf9debd4dc9f8a6b741b7a02e6951"
+      },
+      "syllabus-ppt-output": {
+        "before": {
+          "id": "syllabus-ppt-output",
+          "kind": "note",
+          "chapter": 5,
+          "chapterTitle": "演示文稿软件 PowerPoint 2016",
+          "title": "PPT先按交付目标选择打印、共享或导出",
+          "aliases": [],
+          "fields": [
+            {
+              "anchor": "syllabus-ppt-output--conclusion",
+              "title": "核心结论",
+              "text": "需要继续编辑时保留PPTX；PPSX通常以放映方式打开；固定页面阅读可导出PDF；需要连续播放的成片可导出视频。扩展名与具体保存/导出操作配合决定交付用途。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-0",
+              "title": "确定范围与输出内容",
+              "aliases": [
+                "确定范围与输出内容"
+              ],
+              "text": "文件→打印中，整页幻灯片便于逐页检查画面；讲义可在一张纸上放多张幻灯片；备注页包含当前幻灯片和演讲者备注；大纲侧重文本结构。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-1",
+              "title": "共享与导出后核对",
+              "aliases": [
+                "共享与导出后核对",
+                "共享与导出后核对"
+              ],
+              "text": "共享前核对目标：发送附件形成副本；共享云端链接仍指向同一文件，并需确认查看或编辑权限。导出后检查页数、字体、图片和超链接等关键结果。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-2",
+              "title": "共享与导出后核对",
+              "aliases": [
+                "共享与导出后核对"
+              ],
+              "text": "视频导出需检查旁白、动画和幻灯片计时；PDF不会按放映方式执行全部动画和切换。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-3",
+              "title": "先选打印范围，再选纸面布局",
+              "aliases": [
+                "先选打印范围，再选纸面布局",
+                "确定范围与输出内容"
+              ],
+              "text": "“文件→打印”中选打印机，再选全部、当前、选定或自定义范围。自定义如1,3,5-7表示这些幻灯片，不是讲义的第几张纸；有隐藏页时另核对是否打印隐藏幻灯片。最后看预览、份数和彩色/灰度等设置，再执行打印。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-4",
+              "title": "讲义每页张数与纸张页数",
+              "aliases": [
+                "讲义每页张数与纸张页数",
+                "讲义布局、纸面与母版"
+              ],
+              "text": "讲义可按每页1、2、3、4、6、9张等布局排版，3张讲义还带笔记线。例：7张幻灯片按每页3张输出，需要3张纸面，最后一面只排1张；这不会把源文稿减少为3张幻灯片。打印份数和双面方式还会影响实际用纸。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-5",
+              "title": "备注、大纲与讲义中的文字",
+              "aliases": [
+                "备注、大纲与讲义中的文字",
+                "确定范围与输出内容"
+              ],
+              "text": "备注页通常把一张幻灯片和该页演讲者备注放在一页；大纲以标题、正文层级为主，不是完整画面；讲义的笔记线供读者书写，不等于自动印出讲稿。先确认需要画面还是备注，再选输出内容。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-6",
+              "title": "讲义母版与幻灯片母版",
+              "aliases": [
+                "讲义母版与幻灯片母版",
+                "讲义布局、纸面与母版"
+              ],
+              "text": "“视图→讲义母版”设置讲义方向、页眉页脚、日期和纸面页码等共用外观；幻灯片母版控制源幻灯片。讲义页码数的是纸面，幻灯片编号数的是文稿页面；不能混作同一个计数对象。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-7",
+              "title": "导出PDF或视频后再核对",
+              "aliases": [
+                "导出PDF或视频后再核对",
+                "共享与导出后核对"
+              ],
+              "text": "需要固定画面时，“文件→导出→创建PDF/XPS”并在选项中核对范围及发布内容；需要连续播放成片时选“创建视频”，确认是否使用录制的计时和旁白。两者都应保留.pptx供以后编辑，导出后重新打开检查结果。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--point-8",
+              "title": "共享、附件与打包的交付边界",
+              "aliases": [
+                "共享、附件与打包的交付边界",
+                "共享与导出后核对"
+              ],
+              "text": "2016桌面共享云端文件通常需要OneDrive或SharePoint位置及相应账户权限；分享链接指向同一文件，发送附件则给出独立副本。需连同外部链接资源移交时可检查“文件→导出→将演示文稿打包成CD”，也可复制到文件夹；打包不是视频转换，也不能保证目标机拥有所有字体和媒体支持。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--boundary",
+              "title": "易错边界",
+              "text": "交付文件能打开不等于所有动态效果都已保留；应按目标格式核对。"
+            },
+            {
+              "anchor": "syllabus-ppt-output--sources",
+              "title": "来源与核验记录",
+              "text": "依据山东省2026年专升本公共基础课考试要求补充；下方为教学示例。  山东省2026年专升本公共基础课考试要求 Print your PowerPoint slides, handouts, or notes Turn your presentation into a video Microsoft：打印范围、备注和隐藏页（含2016） Microsoft：讲义布局、母版、页眉页脚（含2016） Microsoft：共享、附件与打包的交付边界（按正文所述版本条件使用）"
+            },
+            {
+              "anchor": "syllabus-ppt-output--demo",
+              "title": "把7张源幻灯片排成讲义、备注页或大纲",
+              "text": "修改范围和输出内容，确认后观察纸面；取消只放弃草稿，源幻灯片保持7张。"
+            }
+          ]
+        },
+        "beforeHash": "f24fc0c8c82411f9e3f2cbd9e06d6162a72e5bf63ec9234f4216ed760e038dc4",
+        "afterHash": "20f3936873465f3d2e23930d6ea531dc819f54463429927a1b04211633bf58a6"
+      },
+      "y2023q35": {
+        "before": {
+          "id": "y2023q35",
+          "kind": "note",
+          "chapter": 5,
+          "chapterTitle": "演示文稿软件 PowerPoint 2016",
+          "title": "PowerPoint音频可跨幻灯片播放，视频通常停留在所在页",
+          "aliases": [],
+          "fields": [
+            {
+              "anchor": "y2023q35--conclusion",
+              "title": "核心结论",
+              "text": "PowerPoint2016可裁剪本地插入的音频和视频；音频可跨幻灯片播放，普通嵌入视频通常在离开其所在幻灯片时停止。"
+            },
+            {
+              "anchor": "y2023q35--point-0",
+              "title": "先插入，再设开始与播放范围",
+              "aliases": [
+                "先插入，再设开始与播放范围"
+              ],
+              "text": "“在后台播放”会为音频组合跨幻灯片、循环等常用设置。"
+            },
+            {
+              "anchor": "y2023q35--point-1",
+              "title": "先插入，再设开始与播放范围",
+              "aliases": [
+                "先插入，再设开始与播放范围"
+              ],
+              "text": "视频播放选项可控制自动/单击开始、全屏和循环。"
+            },
+            {
+              "anchor": "y2023q35--point-2",
+              "title": "裁剪、跨页、循环与返回开头",
+              "aliases": [
+                "裁剪、跨页、循环与返回开头",
+                "裁剪、跨页、循环与返回开头"
+              ],
+              "text": "裁剪只改变媒体使用的起止时间，不改变页面归属。选中本地插入的视频后，用视频工具→播放→裁剪视频设置起止点；在线插入的视频不支持PowerPoint的这套裁剪功能，应先确认媒体来源。"
+            },
+            {
+              "anchor": "y2023q35--point-3",
+              "title": "裁剪、跨页、循环与返回开头",
+              "aliases": [
+                "裁剪、跨页、循环与返回开头"
+              ],
+              "text": "PowerPoint 2016可在“音频工具→播放”选择跨幻灯片播放，并按需启用“循环播放，直到停止”；“播完返回开头”不是循环播放。"
+            },
+            {
+              "anchor": "y2023q35--point-4",
+              "title": "插入媒体前确认来源",
+              "aliases": [
+                "插入媒体前确认来源",
+                "先插入，再设开始与播放范围"
+              ],
+              "text": "在“插入→音频/视频”选择本机文件，插入后选媒体对象，才会出现相应播放工具。嵌入内容便于随文稿携带，链接文件或网络媒体则依赖可访问的来源；跨计算机交付前应实际检查媒体能否播放。"
+            },
+            {
+              "anchor": "y2023q35--boundary",
+              "title": "易错边界",
+              "text": "不要把音频的“跨幻灯片播放”选项套到视频；若需跨页视觉连续，应重新设计媒体或放映结构。"
+            },
+            {
+              "anchor": "y2023q35--sources",
+              "title": "来源与核验记录",
+              "text": "题目判断插入的视频是否既能裁剪又能跨多张幻灯片连续播放。 2023 第35题 2022 第63题 Microsoft：裁剪视频和音频的入口与本地来源要求 Microsoft：在线插入视频不支持PowerPoint裁剪 Microsoft：添加本机音频及播放设置（含2016） Microsoft：插入媒体前确认来源（按正文所述版本条件使用）"
+            },
+            {
+              "anchor": "y2023q35--demo",
+              "title": "跨页音频与留在本页的视频分别播放",
+              "text": "分别启动音频、视频，再切到另一页查看各自状态。"
+            }
+          ]
+        },
+        "beforeHash": "696ce4248ec28a0f9c2d8bfff447f10135f9ec4c12665f9a7a328c4f866191e0",
+        "afterHash": "d0d93e25f59a6bb46c5f8b7e2a2b39b4be11976aa27b2bb593eed04078751a94"
+      },
+      "y2025q53": {
+        "before": {
+          "id": "y2025q53",
+          "kind": "note",
+          "chapter": 5,
+          "chapterTitle": "演示文稿软件 PowerPoint 2016",
+          "title": "SmartArt要先辨认选择层级，再改形状、层级或链接",
+          "aliases": [],
+          "fields": [
+            {
+              "anchor": "y2025q53--conclusion",
+              "title": "核心结论",
+              "text": "先确认选中的是目标形状边框，再按任务使用“更改形状”“升级/降级”或插入超链接；文字光标与整体外框作用范围不同。"
+            },
+            {
+              "anchor": "y2025q53--point-0",
+              "title": "调整节点层级、顺序或新增节点",
+              "aliases": [
+                "调整节点层级、顺序或新增节点",
+                "调整节点层级、顺序或新增节点"
+              ],
+              "text": "降级改变层级，下移只改变同级顺序。"
+            },
+            {
+              "anchor": "y2025q53--point-1",
+              "title": "选中节点后改外形或建立链接",
+              "aliases": [
+                "选中节点后改外形或建立链接"
+              ],
+              "text": "给单个节点链接应选形状边框，再选现有文件或网页。"
+            },
+            {
+              "anchor": "y2025q53--point-2",
+              "title": "选中节点后改外形或建立链接",
+              "aliases": [
+                "选中节点后改外形或建立链接"
+              ],
+              "text": "本地文件链接依赖路径，移动文件后可能失效。"
+            },
+            {
+              "anchor": "y2025q53--point-3",
+              "title": "调整节点层级、顺序或新增节点",
+              "aliases": [
+                "调整节点层级、顺序或新增节点"
+              ],
+              "text": "在SmartArt目标节点后新增同级形状，可选中该节点，再用“SmartArt工具→设计→添加形状→在后面添加形状”；在形状内部按Enter通常增加段落，不等同于新增节点。"
+            },
+            {
+              "anchor": "y2025q53--point-4",
+              "title": "选中节点后改外形或建立链接",
+              "aliases": [
+                "选中节点后改外形或建立链接",
+                "选中节点后改外形或建立链接"
+              ],
+              "text": "更改节点为圆角矩形：选中目标形状边框→SmartArt工具→格式→更改形状→圆角矩形。"
+            },
+            {
+              "anchor": "y2025q53--point-5",
+              "title": "先按关系创建SmartArt",
+              "aliases": [
+                "先按关系创建SmartArt",
+                "创建图形并辨认结构"
+              ],
+              "text": "“插入→SmartArt”选择列表、流程或层次结构等适合任务的布局，再在文本窗格或形状内输入内容。流程强调步骤，层次结构强调上下级；新增节点用SmartArt的添加形状或文本层级操作，不用普通文本换行代替结构变化。"
+            },
+            {
+              "anchor": "y2025q53--point-6",
+              "title": "降级与下移的操作路径",
+              "aliases": [
+                "降级与下移的操作路径",
+                "调整节点层级、顺序或新增节点"
+              ],
+              "text": "选中目标节点后，在“SmartArt工具→设计”中使用“降级”改变它的层级，使用“下移”调整其顺序。操作后检查文本窗格的缩进与图形连接关系；同样是视觉向下移动，含义可能不同。"
+            },
+            {
+              "anchor": "y2025q53--point-7",
+              "title": "为什么链接要选节点外框",
+              "aliases": [
+                "为什么链接要选节点外框",
+                "选中节点后改外形或建立链接"
+              ],
+              "text": "给目录中各项分别建立链接且不改变文字样式时，先退出文字编辑，选对应节点的外框，再“插入→超链接→现有文件或网页”指定各自目标。文字选区的链接可能带超链接字符样式，整幅SmartArt外框又不能替各节点分别配置不同目标；建立后在放映中逐项核对。"
+            },
+            {
+              "anchor": "y2025q53--boundary",
+              "title": "易错边界",
+              "text": "选中文字可能只链接文字，选中整体外框可能作用于整个SmartArt；必须观察选择框。"
+            },
+            {
+              "anchor": "y2025q53--sources",
+              "title": "来源与核验记录",
+              "text": "真题从更改形状、升降级和给单个节点链接本地文件考查SmartArt对象层级。 2023 第64题 2023 第65题 2024 第63题 2025 第53题 2021 第53题 Microsoft：先按关系创建SmartArt（按正文所述版本条件使用）"
+            },
+            {
+              "anchor": "y2025q53--demo",
+              "title": "选择SmartArt节点，再改变结构或外观",
+              "text": "单击节点边框选择；按住Ctrl可多选。切换对应工具选项卡操作。"
+            }
+          ]
+        },
+        "beforeHash": "c542a2be5590ab9b584cdf5659508ff1a017f5dac38df0a4d3da9b55be761739",
+        "afterHash": "33ffa09ba6981499b5e949ae8fa5f6ef344689d087981f6ca96c721688b3ff12"
+      }
+    },
+    "config": {
+      "before": {
+        "version": 72,
+        "years": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "beforeHash": "ce7ccdd621b7cd693148d7d4ba28c9e2450a1335d04b310f14d13dcd1b5dd12f",
+      "afterHash": "2ee01319eaed754848393eafeaf767c23a7ca9ce9f7ffc2173114f0357a7db4a"
+    }
+  },
+  "searchHash": "1c3beae2beb19e6317e6e67b6ae0f28b263a6a9ca863fa8139b33f4098947121",
+  "pointPresentationKeyOrder": {
+    "y2020q10": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "0",
+      "3"
+    ],
+    "y2023q45": [
+      "3",
+      "4",
+      "5",
+      "2",
+      "0",
+      "1"
+    ],
+    "y2024q12": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "y2020q12": [
+      "0",
+      "2"
+    ],
+    "y2025q10": [
+      "0",
+      "3",
+      "5",
+      "6"
+    ],
+    "y2021q10": [
+      "4",
+      "5",
+      "6"
+    ],
+    "y2026q54": [],
+    "y2026q53": [
+      "4",
+      "5",
+      "2"
+    ],
+    "y2024q26": [
+      "3",
+      "4",
+      "5",
+      "0",
+      "2",
+      "6",
+      "7",
+      "8"
+    ],
+    "y2025q53": [
+      "5",
+      "0",
+      "4",
+      "6",
+      "7"
+    ],
+    "y2022q72": [],
+    "y2020q53": [
+      "5",
+      "6",
+      "0",
+      "3"
+    ],
+    "y2020q11": [
+      "8",
+      "0",
+      "4",
+      "9"
+    ],
+    "y2020q54": [
+      "5",
+      "6",
+      "0",
+      "3"
+    ],
+    "merged-11": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "1",
+      "5"
+    ],
+    "merged-12": [
+      "4",
+      "3"
+    ],
+    "y2023q13": [
+      "6",
+      "7",
+      "8",
+      "0",
+      "3",
+      "9"
+    ],
+    "y2026q55": [
+      "0",
+      "4"
+    ],
+    "y2023q35": [
+      "4",
+      "2"
+    ],
+    "y2024q65": [
+      "0",
+      "3"
+    ],
+    "syllabus-ppt-output": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "1"
+    ],
+    "y2024q46": []
+  }
+}
