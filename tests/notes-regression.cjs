@@ -2265,6 +2265,7 @@ test('v72 Goal Seek rejects non-finite model inputs without a candidate or commi
 
 // v73 adds seven explanations to four existing cards; no model or old identity changes.
 const pptV72=require('./powerpoint-v72-protection.json');
+const {fileToV73,searchToV73}=require('./v74-protection.cjs');
 const pptV73Additions={'merged-11':2,'syllabus-ppt-output':2,'y2023q35':2,'y2025q53':1};
 test('v73 seven appended points retain all v72 point identities and unchanged product bytes',()=>{
  const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter5.json')));
@@ -2277,8 +2278,8 @@ test('v73 seven appended points retain all v72 point identities and unchanged pr
   const groups=n.pointGroups?.flatMap(g=>g.indices)||n.points.map((_,i)=>i);assert.deepEqual([...groups].sort((a,b)=>a-b),n.points.map((_,i)=>i));
   for(const old of b.groups||[]){const current=n.pointGroups.find(g=>g.title===old.title);assert.ok(current,n.id+' old group');assert.deepEqual(current.indices.filter(i=>i<b.count),old.indices);}
  }
- for(const [file,hash]of Object.entries(pptV72.protectedFiles))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));
+ for(const [file,hash]of Object.entries(pptV72.protectedFiles))assert.equal(digest(fileToV73(file)),hash,file);
+ const refs=JSON.parse(fileToV73('content/references.json'));
  for(const [id,rows]of Object.entries(pptV72.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' reference prefix');if(!pptV73Additions[id])assert.deepEqual(refs[id],rows);}
  assert.deepEqual(Object.keys(refs),Object.keys(pptV72.referencePrefixes));
 });
@@ -2300,12 +2301,92 @@ test('v73 exact inverse rejects altered approved fields and leaves unauthorized 
  const target=notes.find(n=>n.id==='merged-11');
  for(const mutate of [n=>n.points[0]+='changed',n=>n.points[15]+='changed',n=>n.pointGroups.at(-1).indices.reverse(),n=>n.pointPresentation[15].title+='changed',n=>n.trigger+='changed']){const n=structuredClone(target);mutate(n);assert.throws(()=>validateNote(n));}
  const other=structuredClone(notes.find(n=>n.id==='y2020q10'));other.points[0]+='changed';assert.throws(()=>validateNote(other));
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json'))),validateRefs=r=>{const old=JSON.parse(projection.projectFileToV72('content/references.json',JSON.stringify(r,null,2)+'\n'));assert.deepEqual(old,pptV72.referencePrefixes);};validateRefs(refs);
+ const refs=JSON.parse(fileToV73('content/references.json')),validateRefs=r=>{const old=JSON.parse(projection.projectFileToV72('content/references.json',JSON.stringify(r,null,2)+'\n'));assert.deepEqual(old,pptV72.referencePrefixes);};validateRefs(refs);
  for(const i of [0,refs['merged-11'].length-1]){const r=structuredClone(refs);r['merged-11'][i][1]+='changed';assert.throws(()=>validateRefs(r));}
- const index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV72(x))),pptV72.searchHash);validateSearch(index);
+ const index=searchToV73(),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV72(x))),pptV72.searchHash);validateSearch(index);
  for(const id of ['merged-11',index.find(x=>!pptV73Additions[x.id]).id]){const changed=structuredClone(index);changed.find(x=>x.id===id).title+='changed';assert.throws(()=>validateSearch(changed));}
- const config=fs.readFileSync(path.join(root,'site.config.json'));assert.equal(JSON.parse(config).version,73);assert.equal(JSON.parse(projection.projectFileToV72('site.config.json',config)).version,72);
+ const config=fileToV73('site.config.json');assert.equal(JSON.parse(config).version,73);assert.equal(JSON.parse(projection.projectFileToV72('site.config.json',config)).version,72);
  for(const version of [72,74])assert.throws(()=>projection.projectFileToV72('site.config.json',JSON.stringify({...JSON.parse(config),version},null,2)+'\n'));
  assert.throws(()=>projection.projectFileToV72('content/chapter5.json',JSON.stringify(notes)),'noncanonical JSON');
  assert.throws(()=>projection.noteToV72(projection.noteToV72(target)),'double projection');
+});
+
+// v74 appends ten bounded explanations to five Chapter 6 cards, without models.
+const networkV73=require('./network-v73-protection.json');
+const networkV74Additions={'y2020q26':5,'y2021q15':2,'y2020q15':1,'y2026q13':1,'y2025q13':1};
+test('v74 ten appended points preserve exact v73 identities groups references and model bytes',()=>{
+ const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter6.json')));
+ assert.equal(notes.length,26);assert.deepEqual(notes.map(n=>n.id),networkV73.chapter6.map(n=>n.id));
+ let added=0;
+ for(const [i,n]of notes.entries()){
+  const b=networkV73.chapter6[i],increment=networkV74Additions[n.id]||0;added+=n.points.length-b.count;
+  assert.equal(n.points.length,b.count+increment,n.id+' exact increment');
+  assert.equal(digest(JSON.stringify(n.points.slice(0,b.count))),b.pointsHash,n.id+' old point prefix');
+  assert.deepEqual(n.points.slice(0,b.count).map(digest),b.pointHashes,n.id+' old individual points');
+  assert.equal(digest(JSON.stringify(['sources','keys','searchAliases','related'].map(k=>n[k]??null))),b.identityHash,n.id+' provenance and links');
+  assert.equal(digest(JSON.stringify(Object.fromEntries(Object.entries(n).filter(([k])=>!['points','pointGroups','pointPresentation'].includes(k))))),b.immutableHash,n.id+' unapproved fields');
+  if(!increment)assert.equal(digest(JSON.stringify(n)),b.noteHash,n.id+' unchanged card');
+  assert.deepEqual((n.pointGroups||[]).slice(0,b.groups.length),b.groups,n.id+' old groups and order');
+  for(const [key,value]of Object.entries(b.presentation))assert.deepEqual(n.pointPresentation[key],value,n.id+' old presentation '+key);
+  const groups=n.pointGroups?.flatMap(g=>g.indices)||n.points.map((_,i)=>i);assert.deepEqual([...groups].sort((a,b)=>a-b),n.points.map((_,i)=>i),n.id+' exact coverage');
+ }
+ assert.equal(added,10);
+ for(const [file,hash]of Object.entries(networkV73.protectedFiles))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
+ for(const [file,hash]of Object.entries(networkV73.labBundleHashes))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json')));assert.deepEqual(manifest,networkV73.manifest);assert.equal(manifest.chapters[6].models,15);assert.equal(manifest.chapters[6].ids.length,15);
+ const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));assert.deepEqual(Object.keys(refs),Object.keys(networkV73.referencePrefixes));
+ for(const [id,rows]of Object.entries(networkV73.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' reference prefix');if(!networkV74Additions[id])assert.deepEqual(refs[id],rows,id+' unchanged references');}
+});
+test('v74 new network explanations retain technical conditions and independent BER arithmetic',()=>{
+ const notes=allNotes(),point=(id,i)=>notes.find(n=>n.id===id).points[i];
+ const bandwidth=point('y2020q26',5);assert.match(bandwidth,/上限频率.*下限频率.*Hz/);assert.match(bandwidth,/1 kb\/s=1000 bit\/s/);assert.match(bandwidth,/数字信号也有频谱/);assert.match(bandwidth,/不能.*固定比例/);
+ const serial=point('y2020q26',6);assert.match(serial,/一条数据通路.*先后/);assert.match(serial,/多条.*通路.*同时/);assert.match(serial,/PCI Express.*高速.*机内/);assert.match(serial,/不是.*电线/);
+ const duplex=point('y2020q26',7);assert.match(duplex,/单工.*固定单向/);assert.match(duplex,/半双工.*交替/);assert.match(duplex,/全双工.*同时/);assert.match(duplex,/电缆.*不能.*所有网络/);
+ const ber=point('y2020q26',8);assert.match(ber,/条件.*时间.*错误比特数÷.*总比特数/);assert.match(ber,/不是每秒错误数/);assert.match(ber,/不能与丢包率互换/);assert.match(ber,/不能单凭.*整网/);
+ assert.equal(10/1000000,0.00001);assert.equal((10/1000000)*100,0.001);assert.match(ber,/1000000 bit.*10 bit.*0\.00001.*0\.001%/);
+ const use=point('y2020q26',9);assert.match(use,/链路.*方向.*观测时间/);assert.match(use,/相同口径.*传输速率÷链路容量/);assert.match(use,/比例.*百分数.*不是bit\/s/);assert.match(use,/吞吐量.*应用有效速率.*不同/);assert.match(use,/有效载荷比例.*不是/);assert.match(use,/高不自动.*性能好/);
+ const subnet=point('y2021q15',7);assert.match(subnet,/传统教材.*逻辑功能/);assert.match(subnet,/通信子网.*传输.*转发.*资源子网/);assert.match(subnet,/不是.*IP.*前缀.*不能.*掩码/);assert.match(subnet,/不要求.*两套.*物理/);
+ const roles=point('y2021q15',8);assert.match(roles,/客户机.*请求.*服务器.*提供/);assert.match(roles,/同一设备或程序.*不同服务或连接.*不同角色/);assert.match(roles,/不是.*中央控制机/);
+ const scope=point('y2020q15',6);assert.match(scope,/公众.*组织.*群体/);assert.match(scope,/付费.*不能/);assert.match(scope,/LAN.*MAN.*WAN.*介质.*拓扑/);assert.match(scope,/Windows.*防火墙.*公网.*私网IP/);
+ const reliability=point('y2026q13',5);assert.match(reliability,/冗余.*备份.*故障切换.*可用性/);assert.match(reliability,/联网.*不保证/);assert.match(reliability,/单点故障.*共同故障/);assert.match(reliability,/备份.*不等于.*无中断自动接管/);
+ const modem=point('y2025q13',5);assert.match(modem,/传统电话拨号.*Modem.*数字数据.*模拟信号.*恢复/);assert.match(modem,/调制.*解调/);assert.match(modem,/不能把所有调制.*数字转模拟/);assert.match(modem,/模拟声音.*载波/);
+});
+test('v74 all ten new anchors are searchable and focusable while old order and live state survive',()=>{
+ const e=env(6),index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),c=open(e,'y2020q15');click(c,'link','A-S');const lab=c.querySelector('[data-lab]');
+ const cases=[['y2020q26',5,'频率带宽'],['y2020q26',6,'PCI Express'],['y2020q26',7,'半双工'],['y2020q26',8,'误码率'],['y2020q26',9,'利用率'],['y2021q15',7,'通信子网'],['y2021q15',8,'客户机'],['y2020q15',6,'公用网'],['y2026q13',5,'故障切换'],['y2025q13',5,'传统电话拨号']];
+ for(const [id,i,keyword]of cases){const anchor=`${id}--point-${i}`,p=e.d.getElementById(anchor),n=e.w.NOTES.notes.find(n=>n.id===id);assert.ok(p,anchor);assert.equal(p.closest('details'),null);assert.ok(p.textContent.includes(keyword),anchor+' rendered keyword');assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i]);
+  assert.ok(e.w.NOTE_SEARCH.search(index,keyword).find(n=>n.id===id)?.matches.some(m=>m.anchor===anchor),anchor+' real search');
+  const input=e.d.getElementById('search-input');input.value=keyword;input.dispatchEvent(new e.w.Event('input',{bubbles:true}));const target=e.d.getElementById(id);assert.ok(!target.classList.contains('hidden'));assert.ok(target.querySelector(`.note-search-jumps a[href="#${anchor}"]`));
+  e.d.getElementById('open-drawer').click();const link=e.d.querySelector(`#drawer a[href="#${anchor}"]`);assert.ok(link,anchor+' directory');link.click();assert.equal(e.w.location.hash,'#'+anchor);assert.equal(e.d.activeElement.id,anchor,anchor+' focus');
+ }
+ e.d.getElementById('clear-search').click();assert.equal(c.querySelector('[data-lab]'),lab);assert.equal(c.querySelector('[data-route="A-B"]').textContent,'不可达');
+ const body=[...e.d.querySelectorAll('#notes-root article')].map(n=>n.id),toc=[...e.d.querySelectorAll('#note-list .note-list > li > a')].map(a=>a.hash.slice(1));assert.deepEqual(body,networkV73.chapter6.map(n=>n.id));assert.deepEqual(toc,body);
+ for(const b of networkV73.chapter6){const n=e.w.NOTES.notes.find(n=>n.id===b.id),order=Array.from(e.w.NOTE_PRESENTATION.pointOrder(n));assert.deepEqual(order.filter(i=>i<b.count),b.groups.length?b.groups.flatMap(g=>g.indices):Array.from({length:b.count},(_,i)=>i),b.id+' historical order');for(let i=0;i<b.count;i++)assert.ok(e.d.getElementById(`${b.id}--point-${i}`));}
+ e.dom.window.close();
+});
+test('v74 exact inverse rejects target and unrelated tampering malformed bytes wrong versions and repeat projection',()=>{
+ const projection=require('./v74-protection.cjs'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter6.json')));
+ const validateNote=n=>{const old=projection.noteToV73(n),row=networkV73.chapter6.find(r=>r.id===n.id);assert.ok(row);assert.equal(digest(JSON.stringify(old)),row.noteHash,n.id+' exact v73 note');};
+ for(const n of notes)validateNote(n);
+ const target=notes.find(n=>n.id==='y2020q26');
+ for(const mutate of [n=>n.points[0]+='changed',n=>n.points[5]+='changed',n=>n.points.pop(),n=>n.points.push('extra'),n=>n.pointGroups.at(-1).indices.reverse(),n=>n.pointGroups[0].title+='changed',n=>n.pointPresentation[5].title+='changed',n=>n.title+='changed',n=>n.trigger+='changed',n=>n.searchAliases=['unauthorized'],n=>n.related.push({id:'y2021q15',reason:'unauthorized'}),n=>n.unapproved=true]){const n=structuredClone(target);mutate(n);assert.throws(()=>validateNote(n));}
+ const other=structuredClone(notes.find(n=>!networkV74Additions[n.id]));other.points[0]+='changed';assert.throws(()=>validateNote(other));
+ const currentBytes=fs.readFileSync(path.join(root,'content/chapter6.json')),validateBytes=bytes=>assert.equal(digest(projection.projectFileToV73('content/chapter6.json',bytes)),networkV73.chapter6BytesHash);validateBytes(currentBytes);
+ for(const text of [JSON.stringify(notes),currentBytes.toString()+' ',currentBytes.toString().replace(/\n/g,'\r\n'),'[',currentBytes.toString().replace('"q": 13','"q": 13,\n    "q": 13')])assert.throws(()=>validateBytes(text));
+ assert.throws(()=>validateBytes(currentBytes.toString().replace('带宽、吞吐量、时延与单位','被改动的标题')));
+ assert.throws(()=>validateBytes(projection.projectFileToV73('content/chapter6.json',currentBytes)),'double file projection');
+ const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json'))),validateRefs=r=>assert.deepEqual(JSON.parse(projection.projectFileToV73('content/references.json',JSON.stringify(r,null,2)+'\n')),networkV73.referencePrefixes);validateRefs(refs);
+ for(const id of Object.keys(networkV74Additions))for(const i of [0,refs[id].length-1]){const r=structuredClone(refs);r[id][i][1]+='changed';assert.throws(()=>validateRefs(r));}
+ for(const mutate of [r=>r['merged-3'][0][0]+='changed',r=>r['unapproved']=[['extra','https://example.com']],r=>delete r['y2020q26']]){const r=structuredClone(refs);mutate(r);assert.throws(()=>validateRefs(r));}
+ const index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV73(x))),networkV73.searchHash);validateSearch(index);
+ for(const id of [...Object.keys(networkV74Additions),index.find(x=>!networkV74Additions[x.id]).id]){const x=structuredClone(index);x.find(n=>n.id===id).title+='changed';assert.throws(()=>validateSearch(x));}
+ for(const mutate of [x=>x.reverse(),x=>x.pop(),x=>x.push(structuredClone(x[0]))]){const x=structuredClone(index);mutate(x);assert.throws(()=>validateSearch(x));}
+ assert.throws(()=>validateSearch(projection.searchEntriesToV73(index)),'double search projection');
+ const config=fs.readFileSync(path.join(root,'site.config.json'));assert.equal(JSON.parse(config).version,74);assert.equal(JSON.parse(projection.projectFileToV73('site.config.json',config)).version,73);
+ for(const version of [72,73,75,'74'])assert.throws(()=>projection.projectFileToV73('site.config.json',JSON.stringify({...JSON.parse(config),version},null,2)+'\n'));
+ assert.throws(()=>projection.projectFileToV73('site.config.json',JSON.stringify({...JSON.parse(config),extra:true},null,2)+'\n'));
+ for(const file of ['content/references.json','site.config.json']){const text=fs.readFileSync(path.join(root,file),'utf8');assert.throws(()=>projection.projectFileToV73(file,text.trim()));assert.throws(()=>projection.projectFileToV73(file,JSON.stringify(JSON.parse(text))));}
+ assert.throws(()=>projection.noteToV73(projection.noteToV73(target)),'double note projection');
+ for(const change of [projection.base.delta.notes.y2020q26.points,projection.base.delta.references.y2020q26,projection.base.delta.search.y2020q26,projection.base.delta.config]){const saved=change.beforeHash;try{change.beforeHash='invalid';assert.throws(()=>{if(change===projection.base.delta.notes.y2020q26.points)projection.noteToV73(target);else if(change===projection.base.delta.references.y2020q26)validateRefs(refs);else if(change===projection.base.delta.search.y2020q26)projection.searchEntriesToV73(index);else projection.projectFileToV73('site.config.json',config);},/before/);}finally{change.beforeHash=saved;}}
+ const untouched=Buffer.from('arbitrary bytes\n');assert.equal(projection.projectFileToV73('unrelated.file',untouched),untouched,'unrelated bytes pass through');
 });

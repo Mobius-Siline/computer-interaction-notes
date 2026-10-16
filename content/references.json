@@ -1245,6 +1245,26 @@
     [
       "IETF RFC 5325：发送时延与传播时延",
       "https://www.rfc-editor.org/rfc/rfc5325.html"
+    ],
+    [
+      "Keysight：按上下截止频率之差计算频率带宽",
+      "https://helpfiles.keysight.com/csg/e5071c/measurement/data_analysis/determining_the_bandwidth_of_the_trace_bandwidth_search.htm"
+    ],
+    [
+      "Intel / PCI-SIG：PCI Express高速串行与机内连接",
+      "https://www.intel.com/pressroom/archive/releases/2002/20020417net.htm"
+    ],
+    [
+      "Cisco：以太网半双工、全双工与协商条件",
+      "https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html"
+    ],
+    [
+      "Keysight：误码率与测量累计窗口",
+      "https://helpfiles.keysight.com/csg/89600B/Webhelp/Subsystems/dvbs2x/content/dvbs2x_symtblerrdata_biterrors.htm"
+    ],
+    [
+      "Cisco：链路利用率的方向、百分比与容量口径",
+      "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/crosswork-optimization-engine/1-1/UserGuide/b_Cisco_Crosswork_Optimization_Engine_User_Guide_1_1/b_Cisco_Crosswork_Optimization_Engine_User_Guide_1_1_chapter_01001.html"
     ]
   ],
   "merged-13": [
@@ -1999,6 +2019,14 @@
     [
       "IBM：网络拓扑、介质及故障影响",
       "https://www.ibm.com/think/topics/network-topology"
+    ],
+    [
+      "清华大学出版社公开样章§3.1.1：通信子网与资源子网的功能划分",
+      "https://www.tup.tsinghua.edu.cn/upload/books/yz/053600-01.pdf"
+    ],
+    [
+      "RFC9110 §3.3：客户与服务器角色随连接而定",
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3"
     ]
   ],
   "y2025q13": [
@@ -2025,6 +2053,14 @@
     [
       "Cisco：二层表与未知单播泛洪的条件",
       "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.html"
+    ],
+    [
+      "清华大学出版社公开样章第3页：传统电话调制解调器示例",
+      "https://www.tup.tsinghua.edu.cn/upload/books/yz/053600-01.pdf"
+    ],
+    [
+      "Keysight：基带声音、音乐和数据的调制与解调",
+      "https://www.keysight.com/gb/en/assets/7018-01563/technical-overviews/5989-6535.pdf"
     ]
   ],
   "y2021q28": [
@@ -3083,6 +3119,10 @@
     [
       "Cisco：交换机与路由器的任务",
       "https://www.cisco.com/site/us/en/learn/topics/small-business/network-switch-how.html"
+    ],
+    [
+      "Cisco：可用性、冗余与故障条件",
+      "https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15117-sla.html"
     ]
   ],
   "y2020q15": [
@@ -3093,6 +3133,10 @@
     [
       "IBM：网络拓扑、介质及故障影响",
       "https://www.ibm.com/think/topics/network-topology"
+    ],
+    [
+      "ITU IP Handbook §2.2.1：公用与专用按访问群体区分",
+      "https://www.itu.int/net/wsis/docs2/pc3/contributions/co50-itu-ip-manual.pdf"
     ]
   ],
   "y2024q48": [
