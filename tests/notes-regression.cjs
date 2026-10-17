@@ -2313,9 +2313,10 @@ test('v73 exact inverse rejects altered approved fields and leaves unauthorized 
 
 // v74 appends ten bounded explanations to five Chapter 6 cards, without models.
 const networkV73=require('./network-v73-protection.json');
+const {fileToV74,searchToV74}=require('./v75-protection.cjs');
 const networkV74Additions={'y2020q26':5,'y2021q15':2,'y2020q15':1,'y2026q13':1,'y2025q13':1};
 test('v74 ten appended points preserve exact v73 identities groups references and model bytes',()=>{
- const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter6.json')));
+ const notes=JSON.parse(fileToV74('content/chapter6.json'));
  assert.equal(notes.length,26);assert.deepEqual(notes.map(n=>n.id),networkV73.chapter6.map(n=>n.id));
  let added=0;
  for(const [i,n]of notes.entries()){
@@ -2334,7 +2335,7 @@ test('v74 ten appended points preserve exact v73 identities groups references an
  for(const [file,hash]of Object.entries(networkV73.protectedFiles))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
  for(const [file,hash]of Object.entries(networkV73.labBundleHashes))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json')));assert.deepEqual(manifest,networkV73.manifest);assert.equal(manifest.chapters[6].models,15);assert.equal(manifest.chapters[6].ids.length,15);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));assert.deepEqual(Object.keys(refs),Object.keys(networkV73.referencePrefixes));
+ const refs=JSON.parse(fileToV74('content/references.json'));assert.deepEqual(Object.keys(refs),Object.keys(networkV73.referencePrefixes));
  for(const [id,rows]of Object.entries(networkV73.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' reference prefix');if(!networkV74Additions[id])assert.deepEqual(refs[id],rows,id+' unchanged references');}
 });
 test('v74 new network explanations retain technical conditions and independent BER arithmetic',()=>{
@@ -2365,28 +2366,31 @@ test('v74 all ten new anchors are searchable and focusable while old order and l
  e.dom.window.close();
 });
 test('v74 exact inverse rejects target and unrelated tampering malformed bytes wrong versions and repeat projection',()=>{
- const projection=require('./v74-protection.cjs'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter6.json')));
- const validateNote=n=>{const old=projection.noteToV73(n),row=networkV73.chapter6.find(r=>r.id===n.id);assert.ok(row);assert.equal(digest(JSON.stringify(old)),row.noteHash,n.id+' exact v73 note');};
+ const projection=require('./v74-protection.cjs'),notes=JSON.parse(fileToV74('content/chapter6.json'));
+ const validateNote=n=>{const old=projection.projectNoteToV73(n),row=networkV73.chapter6.find(r=>r.id===n.id);assert.ok(row);assert.equal(digest(JSON.stringify(old)),row.noteHash,n.id+' exact v73 note');};
  for(const n of notes)validateNote(n);
  const target=notes.find(n=>n.id==='y2020q26');
  for(const mutate of [n=>n.points[0]+='changed',n=>n.points[5]+='changed',n=>n.points.pop(),n=>n.points.push('extra'),n=>n.pointGroups.at(-1).indices.reverse(),n=>n.pointGroups[0].title+='changed',n=>n.pointPresentation[5].title+='changed',n=>n.title+='changed',n=>n.trigger+='changed',n=>n.searchAliases=['unauthorized'],n=>n.related.push({id:'y2021q15',reason:'unauthorized'}),n=>n.unapproved=true]){const n=structuredClone(target);mutate(n);assert.throws(()=>validateNote(n));}
  const other=structuredClone(notes.find(n=>!networkV74Additions[n.id]));other.points[0]+='changed';assert.throws(()=>validateNote(other));
- const currentBytes=fs.readFileSync(path.join(root,'content/chapter6.json')),validateBytes=bytes=>assert.equal(digest(projection.projectFileToV73('content/chapter6.json',bytes)),networkV73.chapter6BytesHash);validateBytes(currentBytes);
+ const currentBytes=fileToV74('content/chapter6.json'),validateBytes=bytes=>assert.equal(digest(projection.projectFileToV73('content/chapter6.json',bytes)),networkV73.chapter6BytesHash);validateBytes(currentBytes);
  for(const text of [JSON.stringify(notes),currentBytes.toString()+' ',currentBytes.toString().replace(/\n/g,'\r\n'),'[',currentBytes.toString().replace('"q": 13','"q": 13,\n    "q": 13')])assert.throws(()=>validateBytes(text));
  assert.throws(()=>validateBytes(currentBytes.toString().replace('带宽、吞吐量、时延与单位','被改动的标题')));
  assert.throws(()=>validateBytes(projection.projectFileToV73('content/chapter6.json',currentBytes)),'double file projection');
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json'))),validateRefs=r=>assert.deepEqual(JSON.parse(projection.projectFileToV73('content/references.json',JSON.stringify(r,null,2)+'\n')),networkV73.referencePrefixes);validateRefs(refs);
+ const refs=JSON.parse(fileToV74('content/references.json')),validateRefs=r=>assert.deepEqual(JSON.parse(projection.projectFileToV73('content/references.json',JSON.stringify(r,null,2)+'\n')),networkV73.referencePrefixes);validateRefs(refs);
  for(const id of Object.keys(networkV74Additions))for(const i of [0,refs[id].length-1]){const r=structuredClone(refs);r[id][i][1]+='changed';assert.throws(()=>validateRefs(r));}
  for(const mutate of [r=>r['merged-3'][0][0]+='changed',r=>r['unapproved']=[['extra','https://example.com']],r=>delete r['y2020q26']]){const r=structuredClone(refs);mutate(r);assert.throws(()=>validateRefs(r));}
- const index=JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV73(x))),networkV73.searchHash);validateSearch(index);
+ const index=searchToV74(),validateSearch=x=>assert.equal(digest(JSON.stringify(projection.searchEntriesToV73(x))),networkV73.searchHash);validateSearch(index);
  for(const id of [...Object.keys(networkV74Additions),index.find(x=>!networkV74Additions[x.id]).id]){const x=structuredClone(index);x.find(n=>n.id===id).title+='changed';assert.throws(()=>validateSearch(x));}
  for(const mutate of [x=>x.reverse(),x=>x.pop(),x=>x.push(structuredClone(x[0]))]){const x=structuredClone(index);mutate(x);assert.throws(()=>validateSearch(x));}
  assert.throws(()=>validateSearch(projection.searchEntriesToV73(index)),'double search projection');
- const config=fs.readFileSync(path.join(root,'site.config.json'));assert.equal(JSON.parse(config).version,74);assert.equal(JSON.parse(projection.projectFileToV73('site.config.json',config)).version,73);
+ const config=fileToV74('site.config.json');assert.equal(JSON.parse(config).version,74);assert.equal(JSON.parse(projection.projectFileToV73('site.config.json',config)).version,73);
  for(const version of [72,73,75,'74'])assert.throws(()=>projection.projectFileToV73('site.config.json',JSON.stringify({...JSON.parse(config),version},null,2)+'\n'));
  assert.throws(()=>projection.projectFileToV73('site.config.json',JSON.stringify({...JSON.parse(config),extra:true},null,2)+'\n'));
- for(const file of ['content/references.json','site.config.json']){const text=fs.readFileSync(path.join(root,file),'utf8');assert.throws(()=>projection.projectFileToV73(file,text.trim()));assert.throws(()=>projection.projectFileToV73(file,JSON.stringify(JSON.parse(text))));}
- assert.throws(()=>projection.noteToV73(projection.noteToV73(target)),'double note projection');
- for(const change of [projection.base.delta.notes.y2020q26.points,projection.base.delta.references.y2020q26,projection.base.delta.search.y2020q26,projection.base.delta.config]){const saved=change.beforeHash;try{change.beforeHash='invalid';assert.throws(()=>{if(change===projection.base.delta.notes.y2020q26.points)projection.noteToV73(target);else if(change===projection.base.delta.references.y2020q26)validateRefs(refs);else if(change===projection.base.delta.search.y2020q26)projection.searchEntriesToV73(index);else projection.projectFileToV73('site.config.json',config);},/before/);}finally{change.beforeHash=saved;}}
+ for(const file of ['content/references.json','site.config.json']){const text=fileToV74(file).toString();assert.throws(()=>projection.projectFileToV73(file,text.trim()));assert.throws(()=>projection.projectFileToV73(file,JSON.stringify(JSON.parse(text))));}
+ assert.throws(()=>projection.projectNoteToV73(projection.projectNoteToV73(target)),'double note projection');
+ for(const change of [projection.base.delta.notes.y2020q26.points,projection.base.delta.references.y2020q26,projection.base.delta.search.y2020q26,projection.base.delta.config]){const saved=change.beforeHash;try{change.beforeHash='invalid';assert.throws(()=>{if(change===projection.base.delta.notes.y2020q26.points)projection.projectNoteToV73(target);else if(change===projection.base.delta.references.y2020q26)validateRefs(refs);else if(change===projection.base.delta.search.y2020q26)projection.searchEntriesToV73(index);else projection.projectFileToV73('site.config.json',config);},/before/);}finally{change.beforeHash=saved;}}
  const untouched=Buffer.from('arbitrary bytes\n');assert.equal(projection.projectFileToV73('unrelated.file',untouched),untouched,'unrelated bytes pass through');
 });
+
+// Current-release checks consume the real v75 source and generated DOM.
+require("./v75-regression.cjs")({env,open,click,change,allNotes});
