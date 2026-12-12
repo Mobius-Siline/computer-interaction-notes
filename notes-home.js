@@ -3,7 +3,7 @@
   const {escape:esc, search, snippet, highlight}=window.NOTE_SEARCH;
   const data=window.NOTE_CATALOGUE, version=data.version;
   const $=selector=>document.querySelector(selector);
-  $('#source-total').textContent=`${data.sourceCount}道真题来源`;
+  $('#source-total').textContent=`${data.sourceCount}个题源`;
   $('#note-total').textContent=`${data.noteCount}条知识笔记`;
   $('#chapter-grid').innerHTML=data.chapters.map(c=>`<a class="home-chapter" href="./chapter${c.number}.html?v=${version}"><span class="home-number">${String(c.number).padStart(2,'0')}</span><span class="home-copy"><strong>${esc(c.title)}</strong><small>${esc(c.sections.map(s=>s.id+' '+s.title).join(' · '))}</small></span><span class="home-count">${c.noteCount}条 · ${c.sourceCount}题</span></a>`).join('');
   $('#comparison-grid').innerHTML=data.comparisons.map(topic=>`<details class="comparison-topic" id="compare-${topic.id}"><summary>${esc(topic.title)}<span>${topic.rows.length}项对照</span></summary><p>${esc(topic.intro)}</p><p class="table-hint">表格可左右滑动，点笔记名称回看原文。</p><div class="topic-table" tabindex="0" role="region" aria-label="${esc(topic.title)}，可横向滚动"><table><thead><tr>${topic.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}<th scope="col">回看笔记</th></tr></thead><tbody>${topic.rows.map(row=>`<tr>${row.cells.map((cell,i)=>`<${i?'td':'th scope="row"'}>${esc(cell)}</${i?'td':'th'}>`).join('')}<td>${row.notes.map(n=>`<a href="./chapter${n.chapter}.html?v=${version}#${n.id}">${esc(n.title)}</a>`).join('')}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
@@ -29,14 +29,14 @@
     if(!append)list.replaceChildren();
     list.insertAdjacentHTML('beforeend',results.slice(start,limit).map(resultHTML).join(''));
     $('#search-more').hidden=results.length<=limit;
-    $('#global-status').textContent=results.length?`找到 ${results.length} 项，已显示 ${Math.min(limit,results.length)} 项；点击结果直达相关段落`:'没有找到相关内容。试试更短的词，或用空格组合关键词。';
+    $('#global-status').textContent=results.length?`找到 ${results.length} 项，已显示 ${Math.min(limit,results.length)} 项。点击结果直达相应段落。`:'没有找到相关内容。试试更短的词，或用空格组合关键词。';
   }
   async function apply(restore=false){
     const token=++request,query=$('#global-search').value.trim();
     if(!restore)limit=pageSize;
     saveQuery(query);
     $('#global-clear').hidden=!query;$('#global-search-results').hidden=!query;
-    $('#browse-notes').hidden=!!query;$('#browse-comparisons').hidden=!!query;
+    $('.exam-guide').hidden=!!query;$('#browse-notes').hidden=!!query;$('#browse-comparisons').hidden=!!query;
     $('#search-retry').hidden=true;$('#search-more').hidden=true;
     if(!query){results=[];$('#global-results').replaceChildren();return;}
     $('#global-status').textContent='正在查找…';$('#global-results').replaceChildren();
@@ -66,6 +66,15 @@
   }
   function openTopic(){
     const topic=document.getElementById(location.hash.slice(1));
+    if (topic?.id==='browse-notes'||topic?.id==='browse-comparisons') {
+      if($('#global-search').value.trim()){$('#global-search').value='';apply();}
+      topic.scrollIntoView({block:'start'});
+      return;
+    }
+    if(topic?.matches('.exam-guide details')){
+      $('#global-search').value='';apply();
+      $('#syllabus').open=true;topic.open=true;topic.scrollIntoView({block:'start'});return;
+    }
     if(!topic?.matches('.comparison-topic'))return;
     $('#global-search').value='';apply();topic.open=true;topic.scrollIntoView({block:'start'});
   }

@@ -48,7 +48,7 @@
       </div>${feedback('“国产”只是来源标签；自主可控是一条不能断裂的能力链。')}`;
     },
     "y2025q21": function (demo) {
-      return `<div class="v25-eniac"><div class="eniac-wall">${Array.from({length:18},(_,i)=>`<i style="--i:${i}"></i>`).join('')}<b>ENIAC · 1946</b></div><div class="eniac-console">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}"><i>${['◎','10','⎇','RAM'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="eniac-cable">插线与开关编程</div></div>${feedback('观察电子管、十进制计数和插线编程：不要把后来的存储程序结构倒套给ENIAC。')}`;
+      return `<div class="v25-eniac"><div class="eniac-wall">${Array.from({length:18},(_,i)=>`<i style="--i:${i}"></i>`).join('')}<b>ENIAC · 1946</b></div><div class="eniac-console">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}"><i>${['◎','10','⎇','1946','改造后'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="eniac-cable">插线与开关编程</div></div>${feedback('先分清 1946 年公开时的编程方式与后期改造，再判断指令怎样保存。')}`;
     },
     "y2026q1": function (demo) {
       return `<div class="evolution-lab">
@@ -170,14 +170,14 @@
       return `<div class="hotspot-scene"><div class="laptop-device"><div class="laptop-screen"><b>可用网络</b>${step(demo,1,'连接 DRD-Hotspot','wifi-network')}</div><i></i></div><div class="wifi-waves"><i></i><i></i><i></i><span data-hotspot-packet></span></div><div class="phone-device"><div class="phone-screen"><b>个人热点</b>${step(demo,0,'开启热点','phone-switch')}<span>已连接设备：<i data-device-count>0</i></span>${step(demo,2,'转发流量 / NAT','phone-route')}</div></div><div class="cell-tower">${step(demo,3,'连接移动网络','tower-button')}<i></i><i></i></div></div>${feedback('先开启接入点，再建立Wi‑Fi连接，手机随后转发流量到移动网络。')}`;
     },
     "y2020q16": function (demo) {
-      return `<div class="web-ide"><aside class="file-tree"><b>网站项目</b>${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="file-type file-${i}"><i>${['HTML','CSS','JS','DOC'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</aside><main><div class="editor-tabs"><span>index.html　×</span></div><pre><code>&lt;h1&gt;计算机笔记&lt;/h1&gt;\n&lt;p&gt;网页由结构、样式和脚本组成。&lt;/p&gt;</code></pre><div class="live-preview"><h4>计算机笔记</h4><p>网页由结构、样式和脚本组成。</p></div></main></div>${feedback('HTML、CSS和JavaScript是网页资源；docx即使能被浏览器下载，也不是网页源文件。')}`;
+      return `<div class="web-ide"><aside class="file-tree"><b>网站项目</b>${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="file-type file-${i}"><i>${['HTML','CSS','JS','DOC','RTF'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</aside><main><div class="editor-tabs"><span>index.html　×</span></div><pre><code>&lt;h1&gt;计算机笔记&lt;/h1&gt;\n&lt;p&gt;网页由结构、样式和脚本组成。&lt;/p&gt;</code></pre><div class="live-preview"><h4>计算机笔记</h4><p>网页由结构、样式和脚本组成。</p></div></main></div>${feedback('HTML、CSS和JavaScript是网页资源；DOCX 和 RTF 可供下载，仍是文档格式。')}`;
     },
     "y2020q36": function (demo) {
       return `<div class="anchor-builder"><div class="html-code-line"><span>&lt;</span>${choice(demo,0,'code-token tag-token')} <span data-anchor-attribute>${choice(demo,1,'code-token attr-token')}<span>=&quot;chapter1.html&quot;</span></span><span>&gt;</span>${choice(demo,2,'code-token text-token')}<span>&lt;/a&gt;</span></div><div class="anchor-wire"><i></i></div><div class="link-preview"><b>浏览器预览</b><a href="chapter1.html" data-preview-link>第一章</a><span>目标：chapter1.html</span></div>${choice(demo,3,'remove-href')}</div>${feedback('a是元素，href决定目标，标签之间的文字才是用户真正看到并点击的内容。')}`;
     },
     "y2024q17": function (demo) {
-      const stages=[['临床问题','糖尿病患者远程随访是否改善依从性？'],['概念拆分','糖尿病　远程随访　依从性'],['资源选择','医学文献数据库'],['检索式','diabetes AND (telemedicine OR remote follow-up)'],['结果评价','128篇 → 筛出18篇高相关研究'],['迭代完成','补充时间范围与研究类型']];
-      return `<div class="v25-stage-shell v24-retrieval-stages">${stages.map((s,i)=>`<section data-v25-stage="${i}"><div class="v24-retrieval-card"><small>步骤 ${Math.min(i+1,5)} / 5</small><b>${s[0]}</b><p>${s[1]}</p>${i<5?`<button data-sim-step="${i}">${escapeHTML(demo.steps[i].label)}</button>`:'<i>检索策略已形成闭环</i>'}</div></section>`).join('')}</div>${feedback('高质量检索会根据结果反复调整，不是只输入一次关键词。')}`;
+      const stages=[['需求','查找 2025 至 2026 年数字阅读研究'],['信息源','期刊文献数据库'],['策略','题名含数字阅读或电子阅读'],['执行','限定期刊，选择 2025 至 2026 年'],['评价','示例命中 8 篇，其中 5 篇与主题相关'],['下一轮','回看误检记录，调整词语和字段']];
+      return `<div class="v25-stage-shell v24-retrieval-stages">${stages.map((s,i)=>`<section data-v25-stage="${i}"><div class="v24-retrieval-card"><small>步骤 ${Math.min(i+1,5)} / 5</small><b>${s[0]}</b><p>${s[1]}</p>${i<5?`<button data-sim-step="${i}">${escapeHTML(demo.steps[i].label)}</button>`:'<i>检索策略已形成闭环</i>'}</div></section>`).join('')}</div>${feedback('先选工具，再定检索词。实际检索可回到前面的步骤调整。')}`;
     },
     "y2024q28": function (demo) {
       return `<div class="v24-search-desk"><div class="search-request"><b>今天要找什么？</b><span>工具随信息对象改变</span></div><div class="search-tools">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}" class="tool-${i}"><i>${['书','文','专','×'][i]}</i><b>${escapeHTML(item.label)}</b><small>${['馆藏目录','学术数据库','专利数据库','错误边界'][i]}</small></button>`).join('')}</div><div class="search-scope"><span>文献线索</span><span>事实数据</span><span>全文</span><span>图像</span></div></div>${feedback('信息检索的本质是从信息集合中找到所需内容，电脑只是常用工具之一。')}`;
@@ -186,7 +186,21 @@
       return `<div class="v25-literature"><aside><input value="人工智能 医学影像" readonly><span>检索结果 128 条</span></aside><article><h4>深度学习辅助肺结节识别研究</h4><p>作者：王宁　期刊：医学信息学</p><div class="record-tabs">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div><div class="pdf-access">PDF全文 <b>机构权限</b></div></article></div>${feedback('全文数据库能检索多层信息；是否可获取全文还取决于收录和授权。')}`;
     },
     "y2025q38": function (demo) {
-      return `<div class="v25-patent"><div class="patent-card"><small>CN 2025 1 0123456</small><b>一种医学影像分析装置</b><span>申请中</span></div><div class="patent-tasks">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}"><i>${['#','⌕','§','!'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="legal-timeline"><span>申请</span><i></i><span>公开</span><i></i><span>审查</span><i></i><span>授权/失效</span></div></div>${feedback('技术相关性与权利是否有效是两条线；专利检索必须看法律状态。')}`;
+      return `<div class="v25-patent"><div class="patent-card"><small>虚构记录 P-01</small><b>辅助阅读装置</b><span>已公开</span></div><div class="patent-tasks">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}"><i>${['#','⌕','§','!'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="legal-timeline"><span>申请</span><i></i><span>公开</span><i></i><span>审查</span><i></i><span>授权/失效</span></div></div>${feedback('仅据题名或摘要，无法确定权利现状。')}
+        <section class="lookup-practice" data-lookup>
+          <h4>同一个词，换个库查</h4>
+          <p>下方均为虚构记录。试查“阅读”，再组合年份或分类筛选。所有计算只在本页进行。</p>
+          <div class="lookup-fields">
+            <label>资料库<select data-collection><option value="patent">专利</option><option value="brand">商标</option><option value="article">期刊</option><option value="degree">学位论文</option><option value="library">数字资源</option><option value="post">社交平台</option></select></label>
+            <label>题名或名称<input type="text" value="阅读" maxlength="40" data-keyword></label>
+            <label>年份<input type="text" inputmode="numeric" placeholder="2025 或 2026" maxlength="4" data-year></label>
+            <label>类别或账号<input type="text" placeholder="如 G06 或 课堂社" maxlength="32" data-group></label>
+          </div>
+          <div class="lookup-commands"><button type="button" data-find-records>检索</button><button type="button" data-list-records>看所选库全部记录</button></div>
+          <p role="status" data-count>选好条件后点击检索。</p>
+          <ol data-found></ol>
+          <div data-proof></div>
+        </section>`;
     },
     "y2020q27": function (demo) {
       return `<div class="media-stage"><div class="creative-canvas"><div class="media-layer text-layer">文字</div><div class="media-layer image-layer">图像</div><div class="media-layer sound-layer">♪ 声音</div><div class="media-layer video-layer">▶ 视频</div></div><div class="media-shelf">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="shelf-item item-${i}"><i>${['Aa ◉ ♪','▶ ◫','SSD USB'][i]}</i><b>${escapeHTML(item.label)}</b></button>`).join('')}</div><div class="carrier-slot"><span>硬盘 / U盘只负责保存文件</span></div></div>${feedback('能表达信息的是媒体元素；硬盘、U盘属于保存这些文件的物理载体。')}`;
@@ -205,7 +219,7 @@
       return `<div class="v25-stage-shell v26-vpn-stages">${states.map((s,i)=>`<section data-v25-stage="${i}"><div class="v26-vpn"><div class="remote-device"><b>${s[0]}</b><small>${s[1]}</small></div><div class="vpn-path ${i>1&&i<4?'active':''}"><i></i><span>公共互联网</span></div><div class="intranet"><b>校园内网</b><span>仅授权资源</span></div>${i<4?`<button data-sim-step="${i}">${s[2]}</button>`:'<strong>公网仍是公网 · 受保护逻辑连接已结束</strong>'}</div></section>`).join('')}</div>${feedback('VPN是在公共网络上建立受保护的逻辑通道，不是把互联网物理改造成专线。')}`;
     },
     "y2024q49": function (demo) {
-      return `<div class="v24-dos-console"><div class="server-rack"><b>FILE-SRV-01</b><div class="server-load"><i></i><span data-server-load>100 req/s</span></div><small>可用性</small></div><div class="traffic-stream">${Array.from({length:30},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="dos-actions">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}" class="dos-${i}"><b>${['20万 req/s','IDS','清洗','?'][i]}</b><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="availability-meter"><span>服务可用</span><i></i></div></div>${feedback('DoS/DDoS是攻击；IDS负责检测告警，限速和流量清洗负责缓解。')}`;
+      return `<div class="v24-dos-console"><div class="server-rack"><b>FILE-SRV-01</b><div class="server-load"><i></i><span data-server-load>100 req/s</span></div><small>可用性</small></div><div class="traffic-stream">${Array.from({length:30},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="dos-actions">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}" class="dos-${i}"><b>${['20万 req/s','IDS','清洗','?'][i]}</b><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="availability-meter"><span data-availability>服务可用</span><i></i></div></div>${feedback('先看用户能否访问。请求数无法证明动机，也不能单凭数量确定有多个分布式来源。')}`;
     },
     "y2025q30": function (demo) {
       return `<div class="v25-defense-map"><div class="protected-core">数据系统</div>${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="defense-${i}"><i>${['脸','🔒','IDS','✍'][i]}</i><b>${escapeHTML(item.label)}</b><small>${['认证','机密性','检测','来源与完整性'][i]}</small></button>`).join('')}</div>${feedback('四种技术分别保护不同安全目标，组合起来才形成纵深防御。')}`;
@@ -217,13 +231,33 @@
       return `<div class="v26-malware-lab"><div class="infected-machine"><header>LAB-PC-07</header><div class="system-health"><b>文件完整性</b><i></i><b>系统性能</b><i></i></div><div class="virus-core">VIRUS<small>潜伏 → 触发 → 破坏</small></div></div><div class="defense-stack">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}" class="d${i}"><i>${['!','✉','↻','钥','盾'][i]}</i><b>${escapeHTML(item.label)}</b><small>${escapeHTML(item.stage)}</small></button>`).join('')}</div></div>${feedback('“删除文件、拖慢系统”描述病毒特征；补丁、权限、备份等描述防护层。')}`;
     },
     "y2020q20": function (demo) {
-      return `<div class="permission-console"><div class="identity-badge"><i>DRD</i><b>当前身份：普通用户</b><span>授权范围：自己的设备与文件</span></div><div class="permission-grid">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="permission-case case-${i}"><i>${['✓','🔒','⚠','✉'][i]}</i><b>${escapeHTML(item.label)}</b><span data-verdict>检查授权</span></button>`).join('')}</div><div class="permission-scales"><span>是否授权</span><span>行为目的</span><span>对他人影响</span></div></div>${feedback('网络行为先检查授权，再看目的和影响；“没有造成损失”不能补上缺失的授权。')}`;
+      const items = getItems(demo);
+      const question = (start, title) => `<fieldset class="sharing-case">
+        <legend>${escapeHTML(title)}</legend>
+        ${items.slice(start,start+3).map((item,i) => `<button type="button" data-sim-choice="${i+start}">${escapeHTML(item.label)}</button>`).join('')}
+        <p data-case-result role="status">选一种做法，看看理由。</p>
+      </fieldset>`;
+      return `<div class="permission-console">
+        ${question(4,'一 · 通知大家报到，应该发什么？')}
+        ${question(7,'二 · 两个账号用同一张 2026 年截图说“2027 年考纲没变”，怎么办？')}
+        <div class="identity-badge"><i aria-hidden="true">03</i><b>三 · 你是普通用户</b><span>授权范围限于自己的设备与文件</span></div>
+        <div class="permission-grid">${items.slice(0,4).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="permission-case case-${i}"><i aria-hidden="true">${['✓','🔒','⚠','✉'][i]}</i><b>${escapeHTML(item.label)}</b><span data-verdict>检查授权</span></button>`).join('')}</div>
+        <div class="permission-scales"><span>是否授权</span><span>行为目的</span><span>对他人影响</span></div>
+      </div>${feedback('操作设备先检查授权，再看目的和影响。')}`;
     },
     "y2026q30": function (demo) {
-      return `<div class="ai-publish-studio"><div class="draft-post"><span class="ai-badge">AI 草稿</span><h4>某医院已实现100%治愈率</h4><p>未经核验的夸张医学信息准备公开发布。</p><div class="post-image-placeholder">合成示意图</div><button class="publish-button" data-sim-choice="3">立即发布</button></div><div class="publish-gates">${getItems(demo).slice(0,3).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="publish-gate gate-${i}"><i>${i+1}</i><b>${escapeHTML(item.label)}</b><span data-gate-status>未检查</span></button>`).join('')}</div><div class="publication-status" data-publication-status>发布锁定：还有 3 项未完成</div></div>${feedback('事实、权利和标识是发布前的三道门；“AI生成”不免除传播者责任。')}`;
+      return `<div class="ai-publish-studio">
+        <div class="draft-post"><span class="ai-badge">模拟草稿 · AI 生成</span><h4>“2027 年考纲完全没变”</h4>
+          <p>这条草稿只附了上一年公告的截图，还带有同学的准考证。能发吗？</p>
+          <div class="post-image-placeholder">2026 年公告 · 证件配图示意</div>
+          <button type="button" class="publish-button" data-sim-choice="3">尝试发布（模拟）</button>
+        </div>
+        <div class="publish-gates">${getItems(demo).slice(0,3).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="publish-gate gate-${i}" data-result="${escapeHTML(item.stage)}"><i>${i+1}</i><b>${escapeHTML(item.label)}</b><span data-gate-status>未查看</span></button>`).join('')}</div>
+        <div class="publication-status" data-publication-status role="status">${escapeHTML(demo.initial)}</div>
+      </div>${feedback('查看检查结果，再决定这条草稿需要怎样修改。')}`;
     },
     "merged-18": function (demo) {
-      return `<div class="vr-cockpit"><div class="headset-view"><div class="vr-world" data-vr-world><div class="virtual-room"><i></i><i></i><i></i><span>虚拟训练室</span></div><div class="tracking-reticle">＋</div></div><div class="headset-frame"></div></div><div class="vr-sensors"><span>头部定位 <b data-vr-track>待选</b></span><span>用户交互 <b data-vr-hand>待选</b></span><span>实时反馈 <b data-vr-live>待选</b></span></div><div class="vr-scenes">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div></div>${feedback('3D画面只是视觉形式；典型VR还要有沉浸、空间跟踪和实时交互。')}`;
+      return `<div class="vr-cockpit"><div class="headset-view"><div class="vr-world" data-vr-world><div class="virtual-room"><i></i><i></i><i></i><span>虚拟训练室</span></div><div class="tracking-reticle">＋</div></div><div class="headset-frame"></div></div><div class="vr-sensors"><span>头部定位 <b data-vr-track>待选</b></span><span>用户交互 <b data-vr-hand>待选</b></span><span>实时反馈 <b data-vr-live>待选</b></span></div><div class="vr-scenes">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div></div>${feedback('先看环境，再看用户动作会不会带来实时反馈。注意视觉和听觉是否同时参与。')}`;
     },
     "y2026q39": function (demo) {
       return `<div class="cloud-control-panel"><aside class="cloud-nav"><b>云服务器 ECS</b><span>实例</span><span>镜像</span><span>安全组</span><span>费用中心</span></aside><main><div class="instance-card"><header><i></i><b>study-server-01</b><span data-instance-state>运行中</span></header><div class="resource-dials"><div><b data-vcpu>2</b><span>vCPU</span></div><div><b data-vram>4 GB</b><span>内存</span></div><div><b data-bill>¥0.32/h</b><span>按量费用</span></div></div><div class="cloud-actions">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div></div><div class="resource-pool">共享资源池 <i></i><i></i><i></i><i></i></div></main></div>${feedback('云计算的关键不是“远程”，而是资源池化、按需弹性、网络交付和可度量。')}`;
@@ -232,16 +266,28 @@
       return `<div class="iot-ward"><div class="patient-sensor"><b>床旁传感器</b><div class="pulse-wave"><svg viewBox="0 0 200 60"><polyline points="0,35 35,35 45,8 56,52 69,25 81,35 200,35"/></svg></div>${step(demo,0,'采集：心率 132','sensor-step')}</div><div class="iot-link">${step(demo,1,'Wi‑Fi 上传','link-step')}<i data-iot-packet></i></div><div class="edge-gateway">${step(demo,2,'边缘判断：超过阈值','gateway-step')}</div><div class="nurse-phone">${step(demo,3,'护士站收到告警','alert-step')}<div data-alert-screen>监护提醒</div></div></div>${feedback('物联网链条必须走完：感知 → 传输 → 处理 → 应用反馈。')}`;
     },
     "y2025q18": function (demo) {
-      return `<div class="v26-bigdata-v"><div class="v-wheel"><span class="v-center">BIG<br>DATA</span><i class="volume">Volume</i><i class="velocity">Velocity</i><i class="variety">Variety</i><i class="value">Value</i><div class="data-stream"><b>TXT</b><b>IMG</b><b>WAV</b><b>LOG</b></div></div><div class="v26-choice-grid">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}"><b>${escapeHTML(item.label)}</b><small>${escapeHTML(item.stage)}</small></button>`).join('')}</div></div>${feedback('看到“格式种类多”先想到Variety；看到“海量中只有少量有用”再想到低价值密度。')}`;
+      return `<div class="v26-bigdata-v">
+        <div class="data-balance">
+          <span>每秒进入 10,000 条</span><meter min="0" max="10000" value="10000" aria-label="每秒流入量"></meter>
+          <span>每秒处理 6,000 条</span><meter min="0" max="10000" value="6000" aria-label="每秒处理量"></meter>
+          <strong>照此速度，一分钟会积压多少条？</strong>
+        </div>
+        <div class="v26-choice-grid">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div>
+      </div>${feedback('选择一项材料，结合数字和单位识别大数据特征。')}`;
     },
     "y2025q40": function (demo) {
       return `<div class="v25-causality"><div class="book-node a">买书A</div><div class="book-node b">买书B</div><div class="interest-node">共同兴趣</div><i class="corr-line">相关</i><i class="cause-a">↙</i><i class="cause-b">↘</i><div class="causal-actions">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div></div>${feedback('A与B共同出现可能来自第三个因素；相关性可预测，但不能单独证明因果。')}`;
     },
     "y2020q30": function (demo) {
-      return `<div class="ai-lab"><div class="ai-senses"><div class="camera-feed"><i></i><span>视觉输入</span></div><div class="mic-wave"><i></i><i></i><i></i><span>声音输入</span></div></div><div class="model-core"><b>模型</b><span>识别 · 学习 · 推理 · 决策</span><i data-model-pulse></i></div><div class="ai-apps">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="ai-app app-${i}"><i>${['◉','◎','◇','⏱'][i]}</i><b>${escapeHTML(item.label)}</b></button>`).join('')}</div><div class="rule-timer">固定规则：19:00 → 开灯</div></div>${feedback('自动执行不等于AI；要看系统是否在进行感知、学习、推理或自适应决策。')}`;
+      return `<div class="ai-lab"><div class="ai-senses"><div class="camera-feed"><i></i><span>视觉输入</span></div><div class="mic-wave"><i></i><i></i><i></i><span>声音输入</span></div></div><div class="model-core"><b>模型</b><span>感知与理解</span><i data-model-pulse></i></div><div class="ai-apps">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}" class="ai-app app-${i}"><i>${['◉','◎','◇','⏱','文','图','译','摘'][i]}</i><b>${escapeHTML(item.label)}</b></button>`).join('')}</div><div class="rule-timer">输入 → 处理 → 输出</div></div>${feedback('自动执行不等于AI；要看系统是否在进行感知、学习、推理或自适应决策。')}`;
     },
     "y2025q20": function (demo) {
-      return `<div class="v25-ai-editor"><div class="prompt-pane"><small>原句</small><p>某疗法可能改善症状。</p><button data-sim-choice="0">生成润色稿</button></div><div class="ai-draft"><span>AI草稿</span><p>这项疗法能够保证彻底治愈。</p><i>⚠ “可能改善”被夸大为“保证治愈”</i></div><div class="verify-pane">${getItems(demo).slice(1).map((item,i)=>`<button data-sim-choice="${i+1}">${escapeHTML(item.label)}</button>`).join('')}</div></div>${feedback('润色属于自然语言生成，但任何事实变化都必须回到证据核验。')}`;
+      const items=getItems(demo);
+      return `<div class="v25-ai-editor">
+        <div class="prompt-pane"><small>原句</small><p>校内试点期间，参与者平均比试点前少排了 2 分钟队。</p><button type="button" data-sim-choice="0" aria-expanded="false">${escapeHTML(items[0].label)}</button></div>
+        <div class="ai-draft"><span>AI 改写示例</span><p data-draft-hint>先圈出原句的范围和统计口径。</p><p data-rewrite hidden>从今往后，每个人排队都能至少省下 2 分钟。</p></div>
+        <div class="verify-pane">${items.slice(1).map((item,i)=>`<button type="button" data-sim-choice="${i+1}">${escapeHTML(item.label)}</button>`).join('')}</div>
+      </div>${feedback('对照原文，哪些词改变了原意？')}`;
     },
     "y2026q45": function (demo) {
       return `<div class="compute-benchmark"><div class="chip-die"><b>AI 加速器</b><div class="compute-cores">${Array.from({length:64},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="memory-bus" data-memory-bus><span>HBM 带宽</span><i></i></div></div><div class="benchmark-screen"><header>性能影响因素 · 定性对照</header><div class="benchmark-readout"><b data-real-tops>选择条件，检查限制在哪里</b></div><div class="benchmark-actions">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div></div></div>${feedback('实际算力受并行单元、内存带宽、软件优化和数值精度共同限制。')}`;
@@ -251,10 +297,10 @@
     },
     "y2024q47": function (demo) {
       const states=[['现有结构','学号　姓名　班级'],['编写语句','ALTER TABLE student ADD 年龄 INT;'],['执行迁移','旧记录的年龄先为NULL'],['结构检查','学号　姓名　班级　年龄'],['验证完成','应用读写与约束均正常']];
-      return `<div class="v25-stage-shell v24-sql-stages">${states.map((s,i)=>`<section data-v25-stage="${i}"><div class="v24-alter"><small>数据库结构迁移</small><b>${s[0]}</b><code>${s[1]}</code>${i<4?`<button data-sim-step="${i}">${escapeHTML(demo.steps[i].label)}</button>`:'<i>ALTER成功 · 0行数据丢失</i>'}</div></section>`).join('')}</div>${feedback('ALTER改变表结构；生产环境还要检查旧数据默认值、锁表和应用兼容性。')}`;
+      return `<div class="v25-stage-shell v24-sql-stages">${states.map((s,i)=>`<section data-v25-stage="${i}"><div class="v24-alter"><small>数据库结构迁移</small><b>${s[0]}</b><code>${s[1]}</code>${i<4?`<button data-sim-step="${i}">${escapeHTML(demo.steps[i].label)}</button>`:'<i>本例预期保留原有各行</i>'}</div></section>`).join('')}</div><p><a href="#y2024q36--demo">另开 SQL 练习，试用 ADD COLUMN remark TEXT</a></p>${feedback('ALTER改变表结构；生产环境还要检查旧数据默认值、锁表和应用兼容性。')}`;
     },
     "y2025q12": function (demo) {
-      return `<div class="v25-stage-shell v25-sql-stages"><section data-v25-stage="0"><div class="v25-sql"><pre><span>INSERT INTO</span> 新生信息 (<button data-sim-step="0">学号, 姓名, 专业</button>)</pre><table><tr><th>学号</th><th>姓名</th><th>专业</th></tr></table></div></section><section data-v25-stage="1"><div class="v25-sql"><pre>INSERT INTO 新生信息 (学号, 姓名, 专业)\n<span>VALUES</span> (<button data-sim-step="1">'2025001','王宁','临床医学'</button>);</pre></div></section><section data-v25-stage="2"><div class="v25-sql"><pre>INSERT INTO 新生信息 (...) VALUES (...);</pre><button data-sim-step="2" class="run-query">▶ 执行INSERT</button><div class="constraint-check">主键 ✓　非空 ✓　外键 ✓</div></div></section><section data-v25-stage="3"><div class="v25-sql"><button data-sim-step="3">SELECT * FROM 新生信息;</button><table><tr><th>学号</th><th>姓名</th><th>专业</th></tr><tr><td>2025001</td><td>王宁</td><td>临床医学</td></tr></table></div></section><section data-v25-stage="4"><div class="v25-sql success"><b>1 row inserted</b><span>新记录已验证</span></div></section></div>${feedback('INSERT负责新增记录；字段、值和约束必须同时匹配。')}`;
+      return `<div class="v25-stage-shell v25-sql-stages"><section data-v25-stage="0"><div class="v25-sql"><pre><span>INSERT INTO</span> 新生信息 (<button data-sim-step="0">学号, 姓名, 专业</button>)</pre><table><tr><th>学号</th><th>姓名</th><th>专业</th></tr></table></div></section><section data-v25-stage="1"><div class="v25-sql"><pre>INSERT INTO 新生信息 (学号, 姓名, 专业)\n<span>VALUES</span> (<button data-sim-step="1">'2025001','王宁','临床医学'</button>);</pre></div></section><section data-v25-stage="2"><div class="v25-sql"><pre>INSERT INTO 新生信息 (...) VALUES (...);</pre><button data-sim-step="2" class="run-query">▶ 执行INSERT</button><div class="constraint-check">主键 ✓　非空 ✓　外键 ✓</div></div></section><section data-v25-stage="3"><div class="v25-sql"><button data-sim-step="3">SELECT * FROM 新生信息;</button><table><tr><th>学号</th><th>姓名</th><th>专业</th></tr><tr><td>2025001</td><td>王宁</td><td>临床医学</td></tr></table></div></section><section data-v25-stage="4"><div class="v25-sql success"><b>1 row inserted</b><span>新记录已验证</span></div></section></div><p><a href="#y2024q36--demo">另开 SQL 练习，载入“新增记录”</a></p>${feedback('INSERT负责新增记录；字段、值和约束必须同时匹配。')}`;
     },
     "y2020q13": function (demo) {
       return `<div class="access-window"><div class="access-title">Microsoft Access　学生管理.accdb</div><aside class="access-nav"><b>所有Access对象</b><span>表</span><i>学生</i><i>成绩</i><span>查询</span><i>女生名单</i></aside><main><div class="access-tabs"><span>学生表　×</span></div><table><tr><th>ID</th><th>姓名</th><th>班级</th></tr><tr><td>1</td><td>王宁</td><td>1班</td></tr><tr><td>2</td><td>李悦</td><td>2班</td></tr></table><div class="access-objects">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}"><i>${['DB','A','▦','W'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div></main></div>${feedback('accdb是数据库文件，Access是管理它的DBMS，二维表及关系属于数据模型。')}`;
@@ -266,7 +312,7 @@
       return `<div class="database-model-lab"><div class="document-store"><header>静态结构对照 · 文档与键值</header><pre>文档示例：\n{ name: "王宁", score: 92 }\n{ name: "李悦", tags: ["AI"], city: "济宁" }\n\n键值示例：\nkey: session:01 → value: 王宁\nkey: session:02 → value: 李悦</pre><div class="cluster-nodes"><i>Node A</i><i>Node B</i><i>Node C</i></div></div><div class="model-selector">${getItems(demo).map((item,i)=>`<button type="button" data-sim-choice="${i}">${escapeHTML(item.label)}</button>`).join('')}</div><div class="relational-store"><header>关系数据库</header><table><tr><th>ID</th><th>姓名</th><th>班级ID</th></tr><tr><td>01</td><td>王宁</td><td>1</td></tr><tr><td>02</td><td>李悦</td><td>2</td></tr></table><small>固定结构 · 约束 · 事务 · SQL</small></div></div>${feedback('这是静态结构对照，不执行数据库查询。模型选择看结构、事务、查询与扩展需求；NoSQL不是“无SQL、无一致性、一定更快”。')}`;
     },
     "y2025q11": function (demo) {
-      return `<div class="v25-stage-shell v25-design-stages"><section data-v25-stage="0"><button data-sim-step="0" class="design-card"><i>01</i><b>需求分析</b><span>对象、查询、规则</span></button></section><section data-v25-stage="1"><button data-sim-step="1" class="design-card"><i>02</i><b>概念结构</b><span>E‑R图，不绑定DBMS</span></button></section><section data-v25-stage="2"><button data-sim-step="2" class="design-card"><i>03</i><b>逻辑结构</b><span>关系表、主键、外键</span></button></section><section data-v25-stage="3"><button data-sim-step="3" class="design-card"><i>04</i><b>物理结构</b><span>文件、索引、存储方法</span></button></section><section data-v25-stage="4"><div class="design-complete"><b>数据库设计完成</b><span>规模小也要走完必要思考</span></div></section></div>${feedback('从需求到物理存储逐层收敛；小型数据库可以简化过程，不能跳过设计。')}`;
+      return `<div class="v25-stage-shell v25-design-stages">${demo.steps.map((s,i)=>`<section data-v25-stage="${i}"><button type="button" data-sim-step="${i}" class="design-card"><i>0${i+1}</i><b>${escapeHTML(s.label)}</b><span>${escapeHTML(s.detail)}</span></button></section>`).join('')}<section data-v25-stage="6"><div class="design-complete"><b>六个阶段已走完</b><span>运行与维护会持续进行，需求变化时回到设计阶段。</span></div></section></div>${feedback('从需求到建库、运行与维护。小型数据库也要考虑业务规则。')}`;
     },
     "y2025q4": function (demo) {
       return `<div class="v25-ct-workbench"><div class="clinical-problem"><b>高风险患者识别</b><span>10万份病例</span></div><div class="ct-steps">${getItems(demo).map((item,i)=>`<button data-sim-choice="${i}"><i>${['拆','抽','跑','×'][i]}</i><span>${escapeHTML(item.label)}</span></button>`).join('')}</div><div class="ct-pipeline"><span>病例</span><i>→</i><span>特征</span><i>→</i><span>规则</span><i>→</i><span>复核</span></div></div>${feedback('计算思维是跨专业的问题求解方式：分解、抽象，再把明确步骤自动化。')}`;

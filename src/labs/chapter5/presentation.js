@@ -5,9 +5,9 @@
 const {register,registry,ui}=window.NOTE_LABS;
 const {btn,field,select,table,coach,output,office,dialog,paper,esc,number,money}=ui;
 const textsForOutline=['年度销售总结','总销量增长15%','下一年度计划','提高服务质量'];
-register(['y2022q72'],'Word大纲如何变成一套幻灯片','改变段落层级，导入后点击缩略图，检查内容属于哪一页。',{levels:[1,2,1,2],slides:[],page:0},s=>{
+register(['y2022q72'],'Word大纲如何变成一套幻灯片','模拟标题样式导入。先混用标题和正文，再试全部选正文，比较两次生成的页数。',{levels:[1,2,1,2],slides:[],page:0},s=>{
     const texts=['年度销售总结','总销量增长15%','下一年度计划','提高服务质量'];
-    return `<div class="lab-outline-source"><b>源文档 · 标题层级</b>${texts.map((t,i)=>select('level'+i,t,s.levels[i],[[1,'标题1'],[2,'标题2'],[0,'正文']])).join('')}</div>`+office('PowerPoint','开始',btn('新建幻灯片 ▾ → 幻灯片（从大纲）','import'),`<div class="lab-deck"><aside>${s.slides.map((x,i)=>btn(`${i+1}　${esc(x.title)}`,'page',i,`aria-pressed="${s.page===i}"`)).join('')||'尚未导入'}</aside><div class="lab-slide">${s.slides[s.page]?`<h3>${esc(s.slides[s.page].title)}</h3><ul>${s.slides[s.page].items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'空白演示文稿'}</div></div>`)+output(s.slides.length?`已生成${s.slides.length}张幻灯片。改变源大纲后可再次导入观察。`:'标题1拆分页面，标题2附属于最近的标题1；全文没有标题1/2时，每段生成一页。');
+    return `<div class="lab-outline-source"><b>源文档 · 标题层级</b>${texts.map((t,i)=>select('level'+i,t,s.levels[i],[[1,'标题1'],[2,'标题2'],[0,'正文']])).join('')}</div>`+office('PowerPoint','开始',btn('新建幻灯片 ▾ → 幻灯片（从大纲）','import'),`<div class="lab-deck"><aside>${s.slides.map((x,i)=>btn(`${i+1}　${esc(x.title)}`,'page',i,`aria-pressed="${s.page===i}"`)).join('')||'尚未导入'}</aside><div class="lab-slide">${s.slides[s.page]?`<h3>${esc(s.slides[s.page].title)}</h3><ul>${s.slides[s.page].items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'空白演示文稿'}</div></div>`)+output(s.slides.length?`已生成${s.slides.length}张幻灯片。改变源大纲后可再次导入观察。`:'标题1拆分页面，标题2附属于最近的标题1；本例按帮助文档推演，全选普通正文时每段生成一页。');
   },(s,a,v)=>{if(a==='page')s.page=Number(v);if(a==='import'){s.slides=[];['年度销售总结','总销量增长15%','下一年度计划','提高服务质量'].forEach((t,i)=>{if(s.levels[i]===1)s.slides.push({title:t,items:[]});else if(s.levels[i]===2&&s.slides.length)s.slides.at(-1).items.push(t);});if(s.levels.every(level=>level===0))s.slides=textsForOutline.map(title=>({title,items:[]}));s.page=0;}},(s,k,v)=>{s.levels[Number(k.slice(5))]=Number(v);});
 })();
 
@@ -29,9 +29,17 @@ registry.y2021q10.gesture=(s,g)=>{if(g.kind==='box'&&s.tool&&g.box){const b=g.bo
 const {register,registry,ui,clusteredChart,daysBetween}=window.NOTE_LABS;
 const {btn,field,select,table,coach,output,office,dialog,paper,esc,number,money}=ui;
 const controls=x=>`<div class="lab-controls">${x}</div>`;
-register(['y2023q35'],'跨页音频与留在本页的视频分别播放','分别启动音频、视频，再切到另一页查看各自状态。',{cross:true,loop:false,rewind:false,page:1,audio:{playing:false,time:0},video:{playing:false,time:0}},s=>
- office('PowerPoint','音频工具 · 播放',select('cross','跨幻灯片播放',String(s.cross),[['true','启用'],['false','关闭']])+select('loop','循环播放直到停止',String(s.loop),[['false','关闭'],['true','启用']])+select('rewind','播完返回开头',String(s.rewind),[['false','关闭'],['true','启用']]),`<div class="lab-slide"><h3>第${s.page}页</h3>${s.page===1?`<div class="lab-video-frame">视频：${s.video.playing?'播放':'停止'} ${s.video.time}/20秒</div>`:'<p>此页没有视频对象。</p>'}<p>音频：${s.audio.playing?'播放':'停止'} ${s.audio.time}/20秒</p></div>`)+controls(btn('播放音频','audio')+btn('播放视频','video','',s.page===1?'':'disabled')+btn('推进5秒（学习控制）','tick')+btn('下一页','next')+btn('返回第1页','first'))+output('音频的跨页、循环、返回开头是三个独立设置；换页后的视频不会自动继续或在返回时自动重播。'),
- (s,a)=>{if(a==='audio'){s.audio.playing=true;if(s.audio.time===20)s.audio.time=0;}if(a==='video'&&s.page===1){s.video.playing=true;if(s.video.time===20)s.video.time=0;}if(a==='tick'){for(const k of ['audio','video']){const m=s[k];if(!m.playing)continue;m.time+=5;if(m.time>=20){if(k==='audio'&&s.loop)m.time=0;else{m.playing=false;m.time=k==='audio'&&s.rewind?0:20;}}}}if(a==='next'||a==='first'){s.page=a==='first'?1:s.page%3+1;s.video.playing=false;s.video.time=0;if(!s.cross){s.audio.playing=false;s.audio.time=0;}}},(s,k,v)=>{s[k]=v==='true';});
+function trimLength(a,b){
+  const millis=v=>/^\d{1,3}(?:\.\d{1,3})?$/.test(String(v).trim())?Math.round(Number(v)*1000):NaN;
+  const start=millis(a),end=millis(b);
+  return start>=0&&start<end&&end<=120000?`目标片段长 ${(end-start)/1000} 秒`:'请输入 0 到 120 之间的秒数，最多 3 位小数。终点须晚于起点。';
+}
+register(['y2023q35'],'跨页音频与留在本页的视频分别播放','使用 20 秒示例，比较跨页、循环和回到开头。下方还可独立计算目标剪裁长度。',{cross:true,loop:false,rewind:false,page:1,trimStart:'5',trimEnd:'110',audio:{playing:false,time:0},video:{playing:false,time:0}},s=>
+ office('PowerPoint','音频工具 · 播放',select('cross','跨幻灯片播放',String(s.cross),[['true','启用'],['false','关闭']])+select('loop','循环播放直到停止',String(s.loop),[['false','关闭'],['true','启用']])+select('rewind','播完返回开头',String(s.rewind),[['false','关闭'],['true','启用']]),`<div class="lab-slide"><h3>第${s.page}页</h3>${s.page===1?`<div class="lab-video-frame">视频：${s.video.playing?'播放':'停止'} ${s.video.time}/20秒</div>`:'<p>此页没有视频对象。</p>'}<p>音频：${s.audio.playing?'播放':'停止'} ${s.audio.time}/20秒</p></div>`)+controls(btn('播放音频','audio','',s.page===1?'':'disabled')+btn('播放视频','video','',s.page===1?'':'disabled')+btn('推进5秒（学习控制）','tick')+btn('下一页','next')+btn('返回第1页','first'))+output('本例仅在第 1 页放置媒体对象。跨页、循环和返回开头分别设置。')+
+ controls(field('trimStart','另一个 120 秒片段 · 起点（秒）',s.trimStart)+field('trimEnd','终点（秒）',s.trimEnd))+
+ `<p data-trim-length>${trimLength(s.trimStart,s.trimEnd)}</p>`+
+ coach('上方计时器仍使用 20 秒样例。这里只算目标区间，未模拟剪裁后的跨页实际输出。'),
+ (s,a)=>{if(a==='audio'&&s.page===1){s.audio.playing=true;if(s.audio.time===20)s.audio.time=0;}if(a==='video'&&s.page===1){s.video.playing=true;if(s.video.time===20)s.video.time=0;}if(a==='tick'){for(const k of ['audio','video']){const m=s[k];if(!m.playing)continue;m.time+=5;if(m.time>=20){if(k==='audio'&&s.loop)m.time=0;else{m.playing=false;m.time=k==='audio'&&s.rewind?0:20;}}}}if(a==='next'||a==='first'){s.page=a==='first'?1:s.page%3+1;s.video.playing=false;s.video.time=0;if(!s.cross){s.audio.playing=false;s.audio.time=0;}}},(s,k,v)=>{if(k==='trimStart'||k==='trimEnd')s[k]=v;else if(['cross','loop','rewind'].includes(k))s[k]=v==='true';});
 register(['y2026q54'],'保持混合字号关系，处理文字溢出','先看对象是正文占位符还是普通文本框，再比较缩小文字与扩大形状。',{object:'placeholder',menu:false,format:false,mode:'none',page:1},s=>{
  const scale=s.mode==='shrink'?2/3:1,lines=[['研究背景',24],['数据来源与分析过程',18],['结果讨论与后续计划',18]],shown=s.mode==='split'?(s.page===1?lines.slice(0,1):lines.slice(1)):lines;
  return controls(select('object','对象类型',s.object,[['placeholder','正文占位符'],['textbox','普通文本框']]))+office('PowerPoint','开始',btn('右击对象 → 设置形状格式…','format'),
@@ -46,9 +54,20 @@ register(['y2025q10'],'组织节，再放映并用画笔标注','编辑节会改
 registry.y2025q10.gesture=(s,g)=>{if(g.kind==='ink'&&s.show&&s.pen&&!s.black&&g.points)s.strokes.push({page:s.page,color:s.color,points:g.points});};
 registry.y2025q10.afterRender=(s,root)=>{if(!s.renaming)return;root.querySelectorAll('button,input,select,textarea').forEach(el=>{if(!el.closest('.lab-dialog'))el.disabled=true;});};
 registry.y2025q10.keydown=(s,e)=>{if(s.show&&!e.target.closest('input,textarea,select')&&e.key.toLowerCase()==='b'){e.preventDefault();s.black=!s.black;return true;}};
-register(['y2025q53'],'选择SmartArt节点，再改变结构或外观','单击节点边框选择；按住Ctrl可多选。切换对应工具选项卡操作。',{tab:'design',selected:[1],nodes:[{id:1,text:'公共基础',level:0,shape:'rect',link:false},{id:2,text:'专业基础',level:0,shape:'rect',link:false},{id:3,text:'实践课程',level:0,shape:'rect',link:false}],next:4,linkedView:false},s=>
- controls(btn('SmartArt工具：设计','tab','design')+btn('SmartArt工具：格式','tab','format')+btn('插入','tab','insert'))+office('PowerPoint',s.tab==='design'?'SmartArt工具 · 设计':s.tab==='format'?'SmartArt工具 · 格式':'插入',s.tab==='design'?btn('添加形状 → 在后面添加','add')+btn('降级','demote')+btn('升级','promote'):s.tab==='format'?btn('更改形状 → 圆角矩形','round'):btn('超链接 → 课程体系.docx','link'),`<div class="lab-smartart"><h4>课程体系</h4>${s.nodes.map(n=>btn(esc(n.text)+(n.link?' ↗':''),'select',n.id,`class="lab-smart-node" style="margin-left:${n.level*22}px;border-radius:${n.shape==='round'?'18':'2'}px" aria-pressed="${s.selected.includes(n.id)}"`)).join('')}</div>${s.linkedView?dialog('课程体系.docx · 模拟打开','<p>课程体系说明文档的独立内容。</p>',btn('返回演示文稿','back')):''}`)+controls(btn('放映中打开所选节点的链接','follow'))+output(s.message||'节点边框的选择范围决定命令作用对象；更改形状在“格式”，添加和升降级在“设计”。'),
- (s,a,v)=>{if(a==='tab')s.tab=v;if(a==='select'){const id=Number(v);s.selected=s._ctrl?[...new Set([...s.selected,id])]:[id];}const chosen=s.nodes.filter(n=>s.selected.includes(n.id));if(a==='round')chosen.forEach(n=>n.shape='round');if(a==='demote')chosen.forEach(n=>n.level=Math.min(2,n.level+1));if(a==='promote')chosen.forEach(n=>n.level=Math.max(0,n.level-1));if(a==='add'&&chosen.length){const n=chosen[chosen.length-1],i=s.nodes.indexOf(n),id=s.next++;s.nodes.splice(i+1,0,{id,text:'新节点',level:n.level,shape:'rect',link:false});s.selected=[id];}if(a==='link')chosen.forEach(n=>n.link=true);if(a==='follow'){s.linkedView=chosen.some(n=>n.link);if(!s.linkedView)s.message='所选节点还没有链接。';}if(a==='back')s.linkedView=false;});
+register(['y2025q53'],'选择SmartArt节点，再改变结构或外观','单击节点边框选择；按住Ctrl可多选。切换对应工具选项卡操作。',{tab:'design',selected:[1],nodes:[{id:1,text:'公共基础',level:0,shape:'rect',link:false},{id:2,text:'专业基础',level:0,shape:'rect',link:false},{id:3,text:'实践课程',level:0,shape:'rect',link:false}],next:4,linkedView:false,copy:null},s=>s.copy?
+ office('PowerPoint','转换练习 · 幻灯片副本',btn('回到原件','restore')+(s.copy.kind==='diagram'?btn('转换为文本','convertText')+btn('转换为形状','convertShapes'):s.copy.kind==='text'?btn('按缩进重建图形','rebuildArt'):''),
+   `<div class="lab-smartart" data-art-copy="${s.copy.kind}"><h4>${{diagram:'SmartArt 副本',text:'带缩进的文本',shapes:'独立形状'}[s.copy.kind]}</h4>${s.copy.items.map(n=>s.copy.kind==='shapes'?`<span class="lab-smart-node">${esc(n.text)}</span>`:`<p style="padding-left:${n.level*18}px">${s.copy.kind==='text'?'• ':''}${esc(n.text)}</p>`).join('')}</div>`)+output(s.message):
+ controls(btn('SmartArt工具：设计','tab','design')+btn('SmartArt工具：格式','tab','format')+btn('插入','tab','insert'))+office('PowerPoint',s.tab==='design'?'SmartArt工具 · 设计':s.tab==='format'?'SmartArt工具 · 格式':'插入',s.tab==='design'?btn('添加形状 → 在后面添加','add')+btn('降级','demote')+btn('升级','promote'):s.tab==='format'?btn('更改形状 → 圆角矩形','round'):btn('超链接 → 课程体系.docx','link'),`<div class="lab-smartart"><h4>课程体系</h4>${s.nodes.map(n=>btn(esc(n.text)+(n.link?' ↗':''),'select',n.id,`class="lab-smart-node" style="margin-left:${n.level*22}px;border-radius:${n.shape==='round'?'18':'2'}px" aria-pressed="${s.selected.includes(n.id)}"`)).join('')}</div>${s.linkedView?dialog('课程体系.docx · 模拟打开','<p>课程体系说明文档的独立内容。</p>',btn('返回演示文稿','back')):''}`)+controls(btn('放映中打开所选节点的链接','follow')+btn('复制一页，练习转换','duplicateArt'))+output(s.message||'节点边框的选择范围决定命令作用对象；更改形状在“格式”，添加和升降级在“设计”。'),
+ (s,a,v)=>{
+    if(s.copy){
+      if(a==='restore'){s.copy=null;s.message='回到原件。原图的层级和链接保持不变。';}
+      else if(s.copy.kind==='diagram'&&a==='convertText'){s.copy.kind='text';s.message='文字列表保留了缩进。重建时检查层次，外形和链接需另核对。';}
+      else if(s.copy.kind==='diagram'&&a==='convertShapes'){s.copy={kind:'shapes',items:s.copy.items.map(({text})=>({text}))};s.message='副本已拆成形状，无法通过反向转换自动还原 SmartArt。可以回到原件。';}
+      else if(s.copy.kind==='text'&&a==='rebuildArt'){s.copy.kind='diagram';s.message='按列表缩进重建了副本的层次。请对照原图逐级检查。';}
+      return;
+    }
+    if(a==='duplicateArt'&&!s.linkedView){s.copy={kind:'diagram',items:s.nodes.map(({text,level})=>({text,level}))};s.message='只在副本练习转换。这里演示层次变化，不模拟完整布局。';return;}
+    if(a==='tab')s.tab=v;if(a==='select'){const id=Number(v);s.selected=s._ctrl?[...new Set([...s.selected,id])]:[id];}const chosen=s.nodes.filter(n=>s.selected.includes(n.id));if(a==='round')chosen.forEach(n=>n.shape='round');if(a==='demote')chosen.forEach(n=>n.level=Math.min(2,n.level+1));if(a==='promote')chosen.forEach(n=>n.level=Math.max(0,n.level-1));if(a==='add'&&chosen.length){const n=chosen[chosen.length-1],i=s.nodes.indexOf(n),id=s.next++;s.nodes.splice(i+1,0,{id,text:'新节点',level:n.level,shape:'rect',link:false});s.selected=[id];}if(a==='link')chosen.forEach(n=>n.link=true);if(a==='follow'){s.linkedView=chosen.some(n=>n.link);if(!s.linkedView)s.message='所选节点还没有链接。';}if(a==='back')s.linkedView=false;});
 })();
 
 /* Source provenance: note-labs-presentation.js:2. Preserve this closure. */
@@ -105,32 +124,77 @@ register(['y2020q11'],'改母版或版式，观察哪些页面继承','选择母
   },(s,a,v)=>{if(a==='view')s.mode=s.mode==='normal'?'master':'normal';if(a==='node'){s.node=v;s.message=v.includes('/')?'正在修改指定版式，只影响使用该版式的页面。':'正在修改母版'+v+'，另一组母版的页面不会跟着改变。';}if(a==='page')s.page=Number(v);},
   (s,k,v)=>{if(k==='masterText'){if(s.node.includes('/'))s.layout[s.node]=v;else s.master[s.node]=v;s.message='固定文字已改变，下面各页按其母版与版式归属继承。';}if(k==='color'){s.colors[s.node.split('/')[0]]=v;s.message='已修改该母版标识的颜色。';}if(k==='hide'){s.hide[s.page]=v;s.message=`第${s.page}页${v?'隐藏':'显示'}继承的背景图形，本页自己的内容保留。`;}});
 register(['y2020q53'],'自己多选页面，再限定主题应用范围','按 Ctrl 多选或启用触屏辅助；主题可右击或长按，打开“应用于选定幻灯片”。',{
-    slides:newSlides(),selected:[1],active:1,assist:false,theme:'violet',menu:false,background:null,message:'先任意选择目标页面；主题左键单击与菜单的选定范围要分清。'
+    slides:newSlides(),selected:[1],active:1,assist:false,theme:'violet',menu:false,message:'先选第 2、3 页，单击紫藤。随后只选第 2 页，单击晴空，观察同组页面。'
   },s=>{
     const slide=s.slides.find(x=>x.id===s.active),t=themes[slide.theme];
     return controls(check('assist','辅助多选（作用等同按住 Ctrl）',s.assist)+select('theme','键盘或触屏菜单目标',s.theme,Object.entries(themes).map(([k,v])=>[k,v.name]))+btn('打开主题菜单','menu'))+
-      office('PowerPoint','设计',`<div class="core-theme-gallery">${Object.entries(themes).map(([k,t])=>btn(t.name,'allTheme',k,`data-lab-drag="hold" data-theme="${k}" style="border-bottom:5px solid ${t.accent}"`)).join('')}</div>`+
-      (s.menu?`<div class="lab-context-menu" aria-label="主题菜单"><b>${themes[s.theme].name}</b>${btn('应用于选定幻灯片','selectedTheme','',s.selected.length?'':'disabled')}${btn('应用于所有幻灯片','allTheme',s.theme)}${btn('取消','cancel')}</div>`:''),
+      office('PowerPoint','设计',`<div class="core-theme-gallery">${Object.entries(themes).map(([k,t])=>btn(t.name,'chooseTheme',k,`data-lab-drag="hold" data-theme="${k}" style="border-bottom:5px solid ${t.accent}"`)).join('')}</div>`+
+      (s.menu?`<div class="lab-context-menu" aria-label="主题菜单"><b>${themes[s.theme].name}</b>${btn('应用于相应幻灯片','groupTheme','',s.selected.length===1?'':'disabled')}${btn('应用于选定幻灯片','selectedTheme','',s.selected.length?'':'disabled')}${btn('应用于所有幻灯片','allTheme',s.theme)}${btn('取消','cancel')}</div>`:''),
       `${thumbs(s.slides,s.selected)}${canvas(slide,`<p>${esc(slide.body)}</p><p class="core-caption">主题：${t.name} · ${t.font==='serif'?'衬线字体':'无衬线字体'}</p>`,`style="background:${slide.background||t.bg};color:${t.ink};font-family:${t.font};border-top:7px solid ${t.accent}"`)}${table(['页面','主题','独立背景'],s.slides.map(x=>[x.id,themes[x.theme].name,x.background?'已单独修改':'跟随主题']))}`)+
-      controls(btn('对照：只改当前页背景','background'))+output(s.message)+coach('左键点击主题在本例应用到全部页面；要明确限定范围，请右击、长按或用外部辅助入口选择“应用于选定幻灯片”。主题会改变颜色、字体与效果；这里只用颜色、字体和装饰样式呈现这些差别。');
+      controls(btn('对照：只改当前页背景','background'))+output(s.message)+coach('按 PowerPoint 2016 空白样例练习。单击主题时，单选改同组，多选改所选。这里用相同主题代表同一母版组。“相应”练习限单选。只改一页请用菜单中的“选定”。');
   },(s,a,v)=>{
-    if(a==='page'){const id=Number(v);if(s.assist||s._ctrl){s.selected=s.selected.includes(id)?s.selected.filter(x=>x!==id):[...s.selected,id];}else s.selected=[id];s.active=id;s.message='已选页：'+(s.selected.join('、')||'无')+'。';}
-    if(a==='menu')s.menu=true;if(a==='cancel')s.menu=false;
-    if(a==='allTheme'||a==='selectedTheme'){const theme=a==='allTheme'?v:s.theme;s.slides.filter(x=>a==='allTheme'||s.selected.includes(x.id)).forEach(x=>{x.theme=theme;delete x.background;});s.menu=false;s.message=`已将“${themes[theme].name}”应用于${a==='allTheme'?'全部页面':'第'+s.selected.join('、')+'页'}。`;}
+    if(a==='page'){
+      const id=Number(v);
+      if(!s.slides.some(x=>x.id===id))return;
+      s.selected=s.assist||s._ctrl?(s.selected.includes(id)?s.selected.filter(x=>x!==id):[...s.selected,id]):[id];
+      s.active=s.selected.includes(id)?id:(s.selected.at(-1)??id);
+      s.menu=false;
+      s.message=s.selected.length?`已选第${s.selected.join('、')}页。单击新主题将修改${s.selected.length===1?'同组页面':'所选页面'}。`:'没有选中页面。请重新选择。';
+    }
+    if(a==='menu')s.menu=true;
+    if(a==='cancel')s.menu=false;
+    if(['chooseTheme','allTheme','selectedTheme','groupTheme'].includes(a)){
+      const theme=a==='chooseTheme'||a==='allTheme'?v:s.theme;
+      const scope=a==='chooseTheme'?(s.selected.length===1?'groupTheme':'selectedTheme'):a;
+      if(!Object.hasOwn(themes,theme)||scope==='groupTheme'&&s.selected.length!==1)return;
+      const current=s.slides.find(x=>x.id===s.active).theme;
+      const targets=s.slides.filter(x=>scope==='allTheme'||(scope==='groupTheme'?x.theme===current:s.selected.includes(x.id)));
+      if(!targets.length){s.message='请先选中目标幻灯片。';return;}
+      for(const slide of targets)slide.theme=theme;
+      s.theme=theme;
+      s.menu=false;
+      const how={groupTheme:'相应主题组',selectedTheme:'所选页面',allTheme:'全部页面'}[scope];
+      s.message=`${how} · 第${targets.map(x=>x.id).join('、')}页应用“${themes[theme].name}”。${targets.some(x=>x.background)?'练习保留了手工设置的独立背景。':''}`;
+    }
     if(a==='background'){s.slides.find(x=>x.id===s.active).background='#fffbe9';s.message='只改当前页背景色，主题字体及强调色保持原值。';}
   });
 registry.y2020q53.afterRender=(s,root)=>root.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('pointerdown',()=>{s.theme=b.dataset.theme;}));
 const showTitles=['开场','数据','结论'];
+const routeSlides=[1,4,5,6];
+function routePractice(s){
+  const list=s.route==='custom'?routeSlides:[1,2,3,4,5,6];
+  const canReturn=s.route==='full'&&s.at>=4;
+  return `<h4>另练 · 展台的两轮验收</h4>
+    <p>本例有六张源页。先按方案放映，再改为全稿测试第 4 到 6 页的目录按钮。计时与导航分别控制。</p>`+
+    controls(btn('第一轮 · 自定义方案','routeStart','custom')+btn('第二轮 · 全部页面','routeStart','full')+check('timing','每页 5 秒并使用计时',s.timing))+
+    (s.route?`<p data-route>${list.join(' → ')}　当前第 ${s.at} 页${s.at===2?'（目录）':''}</p>`+
+      controls(btn('经过 5 秒','routeTime')+btn('导航到下一页','routeNext')+btn('模拟移过目录按钮','routeReturn','',canReturn?'':'disabled')):'')+
+    output(s.hint);
+}
+
 register(['y2026q55'],'编辑放映清单，再按它真正播放','从源页添加、移除或调整顺序；取消不会覆盖已保存的方案。',{
-    pane:'none',saved:[0,1,2],draft:[],source:0,selected:0,page:0,show:false,playing:0,message:'源文稿始终保留3张幻灯片。'
+    pane:'none',saved:[0,1,2],draft:[],route:'',at:1,timing:false,hint:'展台循环本身不会设定每页停留时间。',source:0,selected:0,page:0,show:false,playing:0,message:'源文稿始终保留3张幻灯片。'
   },s=>{
     const id=s.show?s.saved[s.playing]:s.page;
     const content=canvas({title:showTitles[id]},`<p>源幻灯片 ${id+1} · ${['欢迎进入计算机复习。','比较实际结果，理解操作范围。','回顾本次放映的要点。'][id]}</p>`);
     const edit=dialog('定义自定义放映',`<div class="core-show-editor"><section><h4>源幻灯片</h4>${showTitles.map((t,i)=>btn(t,'source',i,`aria-pressed="${s.source===i}"`)).join('')}${btn('添加 →','add')}</section><section><h4>自定义放映中的幻灯片</h4>${s.draft.map((x,i)=>btn(`${i+1}. ${showTitles[x]}`,'select',i,`aria-pressed="${s.selected===i}"`)).join('')}${controls(btn('上移','up','',s.selected>0?'':'disabled')+btn('下移','down','',s.selected<s.draft.length-1?'':'disabled')+btn('移除','remove','',s.draft.length?'':'disabled'))}</section></div>`,btn('确定','save','',s.draft.length?'':'disabled')+btn('取消','cancel'));
     return office('PowerPoint','幻灯片放映',btn(s.show?'结束放映':'自定义幻灯片放映','open','',s.pane!=='none'?'disabled':''),`<div ${s.pane!=='none'?'inert':''}>${s.show?'':thumbs(showTitles.map((title,id)=>({id,title})),s.page)}${content}</div>`+
       (s.pane==='manage'?dialog('自定义放映',`<p>已保存：${s.saved.map(i=>showTitles[i]).join(' → ')}</p>`,btn('编辑…','edit')+btn('放映','show','',s.saved.length?'':'disabled')+btn('关闭','close')):s.pane==='edit'?edit:''))+
-      (s.show?controls(btn('上一页','previous','',s.playing?'':'disabled')+btn('下一页','next')):'')+output(s.message)+coach('右侧清单只保存对源页的引用及顺序。相同源页可重复加入；这不会复制源幻灯片。放映结束后，普通视图的真实页序仍是开场、数据、结论。');
+      (s.show?controls(btn('上一页','previous','',s.playing?'':'disabled')+btn('下一页','next')):'')+output(s.message)+coach('右侧清单只保存对源页的引用及顺序。相同源页可重复加入；这不会复制源幻灯片。放映结束后，普通视图的真实页序仍是开场、数据、结论。')+(s.pane==='none'&&!s.show?routePractice(s):'');
   },(s,a,v)=>{
+    if(a.startsWith('route')&&s.pane==='none'&&!s.show){
+      if(a==='routeStart'&&['custom','full'].includes(v)){
+        s.route=v;s.at=1;s.hint=v==='custom'?'检查 1、4、5、6 的顺序。本轮不推断方案之外的链接行为。':'全部六页参与放映。从第 4 页起可测试指定回目录。';
+      }else if(s.route&&a==='routeReturn'&&s.route==='full'&&s.at>=4){
+        s.at=2;s.hint='鼠标移过触发了到第 2 页的指定链接。';
+      }else if(s.route&&['routeNext','routeTime'].includes(a)){
+        if(a==='routeTime'&&!s.timing){s.hint='尚未设置自动换片，5 秒后仍停在原页。';return;}
+        const list=s.route==='custom'?routeSlides:[1,2,3,4,5,6];
+        s.at=list[(list.indexOf(s.at)+1)%list.length];
+        s.hint=s.at===1?'展台循环回到开头。':a==='routeTime'?'计时推进了一页。':'使用导航按钮前进了一页。';
+      }
+      return;
+    }
     if(a==='open'){if(s.show){s.show=false;s.message='已结束自定义放映。';}else s.pane='manage';}
     if(a==='page')s.page=Number(v);if(a==='edit'){s.draft=[...s.saved];s.selected=0;s.pane='edit';}
     if(a==='source')s.source=Number(v);if(a==='select')s.selected=Number(v);
@@ -148,13 +212,13 @@ const baseDate=new Date(2026,8,5);
 const dateLabel=day=>{const d=new Date(baseDate);d.setDate(d.getDate()+day);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;};
 const footerDefaults={footer:false,number:false,date:false,hideTitle:false,kind:'fixed',text:'课程笔记',fixed:'2026/9/5'};
 register(['y2024q65'],'标题版式不一定在第1页，编号也不会重排','把任意一页切成标题版式；应用页脚后观察标题页隐藏规则和固定日期。',{
-    pane:false,page:0,day:0,layouts:['content','title','content'],applied:[null,null,null],draft:footerDefaults,message:'第2页使用标题版式，第1页使用内容版式。'
+    pane:false,page:0,day:0,startAt:1,layouts:['content','title','content'],applied:[null,null,null],draft:footerDefaults,message:'第2页使用标题版式，第1页使用内容版式。'
   },s=>{
     const a=s.applied[s.page],hidden=a?.hideTitle&&s.layouts[s.page]==='title';
-    return office('PowerPoint','插入',btn('页眉和页脚','open','',s.pane?'disabled':''),`<div ${s.pane?'inert':''}>${thumbs(showTitles.map((title,id)=>({title,id})),s.page)}${canvas({title:showTitles[s.page]},`<p>第${s.page+1}页 · ${s.layouts[s.page]==='title'?'标题幻灯片':'标题和内容'}版式</p><div class="core-slide-footer">${a&&!hidden?`${a.date?'<span>'+esc(a.kind==='auto'?dateLabel(s.day):a.fixed)+'</span>':''}${a.footer?'<span>'+esc(a.text)+'</span>':''}${a.number?'<span data-slide-number>'+String(s.page+1)+'</span>':''}`:''}</div>`)}</div>`+
+    return office('PowerPoint','插入',btn('页眉和页脚','open','',s.pane?'disabled':''),`<div ${s.pane?'inert':''}>${thumbs(showTitles.map((title,id)=>({title,id})),s.page)}${canvas({title:showTitles[s.page]},`<p>第${s.page+1}页 · ${s.layouts[s.page]==='title'?'标题幻灯片':'标题和内容'}版式</p><div class="core-slide-footer">${a&&!hidden?`${a.date?'<span>'+esc(a.kind==='auto'?dateLabel(s.day):a.fixed)+'</span>':''}${a.footer?'<span>'+esc(a.text)+'</span>':''}${a.number?'<span data-slide-number>'+String(s.page+s.startAt)+'</span>':''}`:''}</div>`)}</div>`+
       (s.pane?dialog('页眉和页脚',check('date','日期和时间',s.draft.date)+select('kind','日期方式',s.draft.kind,[['fixed','固定'],['auto','自动更新']])+(s.draft.kind==='fixed'?field('fixed','固定日期文字',s.draft.fixed):'')+check('number','幻灯片编号',s.draft.number)+check('footer','页脚',s.draft.footer)+field('text','页脚文字',s.draft.text)+check('hideTitle','标题幻灯片中不显示',s.draft.hideTitle),btn('应用','apply')+btn('全部应用','all')+btn('取消','cancel')):''))+
-      `<fieldset class="core-controls" ${s.pane?'disabled':''}>`+controls(select('layout','当前页版式（模拟“开始 → 版式”）',s.layouts[s.page],[['content','标题和内容'],['title','标题幻灯片']])+btn('学习时钟：推进一天','day','',s.pane?'disabled':''))+'</fieldset>'+output(s.message)+coach('标题幻灯片由版式决定，可以不在第一页。“标题幻灯片中不显示”隐藏日期、页脚、编号的显示，不会重新排列源页编号。固定日期是保存的文字；自动日期随本例时钟更新。');
-  },(s,a,v)=>{if(a==='page'&&!s.pane)s.page=Number(v);if(a==='open'){s.draft=clone(s.applied[s.page]||footerDefaults);s.pane=true;}if(a==='cancel')s.pane=false;if(a==='apply'||a==='all'){s.applied=s.applied.map((old,i)=>a==='all'||i===s.page?clone(s.draft):old);s.pane=false;s.message=a==='all'?'设置已应用到3页，分别按各页版式判断是否显示。':'只更新当前第'+(s.page+1)+'页。';}if(a==='day')s.day++;},(s,k,v)=>{if(s.pane)s.draft[k]=v;else if(k==='layout')s.layouts[s.page]=v;});
+      `<fieldset class="core-controls" ${s.pane?'disabled':''}>`+controls(select('startAt','自定义幻灯片大小 · 起始编号',s.startAt,[[0,'0'],[1,'1'],[5,'5']])+select('layout','当前页版式（模拟“开始 → 版式”）',s.layouts[s.page],[['content','标题和内容'],['title','标题幻灯片']])+btn('学习时钟：推进一天','day','',s.pane?'disabled':''))+'</fieldset>'+output(s.message)+coach('标题幻灯片由版式决定，可以不在第一页。“标题幻灯片中不显示”隐藏日期、页脚、编号的显示，不会重新排列源页编号。固定日期是保存的文字；自动日期随本例时钟更新。');
+  },(s,a,v)=>{if(a==='page'&&!s.pane)s.page=Number(v);if(a==='open'){s.draft=clone(s.applied[s.page]||footerDefaults);s.pane=true;}if(a==='cancel')s.pane=false;if(a==='apply'||a==='all'){s.applied=s.applied.map((old,i)=>a==='all'||i===s.page?clone(s.draft):old);s.pane=false;s.message=a==='all'?'设置已应用到3页，分别按各页版式判断是否显示。':'只更新当前第'+(s.page+1)+'页。';}if(a==='day')s.day++;},(s,k,v)=>{if(s.pane&&Object.hasOwn(footerDefaults,k))s.draft[k]=v;else if(!s.pane&&k==='layout')s.layouts[s.page]=v;else if(!s.pane&&k==='startAt'&&[0,1,5].includes(Number(v)))s.startAt=Number(v);});
 function rehearsalUpdate(s,now){
     if(!['rehearse','play'].includes(s.phase)||s.paused)return false;
     const delta=Math.max(0,now-s.last)/1000;s.last=now;s.elapsed+=delta;
@@ -269,8 +333,13 @@ const subjects=['数学','英语','计算机'];
 const classes=['一班','二班','三班','四班'];
 const scores=[[80,75,90],[72,85,78],[90,80,88],[82,92,84]];
 const colors=['#527eaa','#bc7750','#558777','#9b6694'];
+function triggerExercise(s){
+  const parts=['网格和图例','一季度','二季度','三季度','四季度'];
+  return `<h4>另练 · 四个季度按类别出现</h4><p>触发器设为单击标题，后续各项均选“上一动画之后”。</p><div class="lab-controls">${btn('进入该页','enterScene')}${btn('单击标题的非链接区','titleClick','',s.sequence==='waiting'?'':'disabled')}${btn('观察下一个时刻','clockStep','',s.sequence==='running'?'':'disabled')}</div>
+    <p data-sequence>${s.sequence==='idle'?'先进入该页。':s.sequence==='waiting'?'仍在等待标题触发。进入页面本身不会启动。':parts.slice(0,s.part+1).join(' → ')+(s.sequence==='done'?'。序列结束。':'。时间推进，无需再单击标题。')}</p>`;
+}
 register(['merged-12'],'按类别和按系列，出现的是哪一组柱','同一张3门课×4个班的图，切换分组方式并逐组播放。',{
-    mode:'category',playing:false,step:0
+    mode:'category',playing:false,step:0,sequence:'idle',part:-1
   },s=>{
     const groups=s.mode==='category'?subjects:classes;
     const bars=subjects.flatMap((subject,ci)=>classes.map((name,si)=>{
@@ -281,6 +350,11 @@ register(['merged-12'],'按类别和按系列，出现的是哪一组柱','同�
     return office('PowerPoint','动画 · 效果选项',select('mode','图表分组',s.mode,[['category','按类别'],['series','按系列']])+btn(s.playing?'重新播放':'预览动画','start')+btn('下一组','next','',!s.playing||s.step>=groups.length-1?'disabled':''),
       `<svg class="lab-data-chart" viewBox="0 0 500 260" role="img" aria-label="三门课程、四个班级的簇状柱形图">${bars}${subjects.map((name,i)=>`<text x="${97+i*145}" y="240" text-anchor="middle">${name}</text>`).join('')}</svg><p>${classes.map((name,i)=>`<span style="color:${colors[i]}">■ ${name}</span>`).join('　')}</p>`)+
       table(['播放方式','一次出现的对象'],[['按类别','一门课程下，4个班的柱一起出现'],['按系列','同一个班在3门课程下的柱一起出现']])+
-      output(s.playing?`第${s.step+1}/${groups.length}组：${groups[s.step]}。${s.mode==='category'?'本组出现4根柱，分别代表4个班。':'本组出现3根柱，分别属于3门课程。'}`:'横轴是课程类别，图例是班级系列。预览中的淡柱表示尚未出现的位置，背景和坐标轴保留。');
-  },(s,a)=>{if(a==='start'){s.playing=true;s.step=0;}if(a==='next'&&s.playing)s.step=Math.min(s.mode==='category'?2:3,s.step+1);},(s,k,v)=>{s.mode=v;s.playing=false;s.step=0;});
+      output(s.playing?`第${s.step+1}/${groups.length}组：${groups[s.step]}。${s.mode==='category'?'本组出现4根柱，分别代表4个班。':'本组出现3根柱，分别属于3门课程。'}`:'横轴是课程类别，图例是班级系列。预览中的淡柱表示尚未出现的位置，背景和坐标轴保留。')+
+      triggerExercise(s);
+  },(s,a)=>{if(a==='start'){s.playing=true;s.step=0;}if(a==='next'&&s.playing)s.step=Math.min(s.mode==='category'?2:3,s.step+1);
+    if(a==='enterScene'){s.part=-1;s.sequence='waiting';}
+    if(a==='titleClick'&&s.sequence==='waiting'){s.part=0;s.sequence='running';}
+    if(a==='clockStep'&&s.sequence==='running'&&++s.part===4)s.sequence='done';
+  },(s,k,v)=>{s.mode=v;s.playing=false;s.step=0;});
 })();

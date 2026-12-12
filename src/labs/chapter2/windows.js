@@ -104,14 +104,14 @@ register(['y2025q33'],'粘贴文本与移动文件，不是同一条规则','先
     mode:'text',sourceText:'复习计算机基础',targetText:'',sourceFile:true,targetFile:false,cut:false,buffer:null,sleeping:false,message:'选择文本或文件场景。当前剪贴板为空。'
   },s=>{
     const buffer=s.buffer?s.buffer.kind==='text'?`文本：${esc(s.buffer.value)}`:`文件传输信息：C:\\资料\\笔记.txt（${s.buffer.op==='cut'?'待移动':'复制'}）`:'空';
-    return controls(select('mode','观察场景',s.mode,[['text','文本编辑'],['file','文件资源管理器']]))+
+    return controls(select('mode','观察场景',s.mode,[['text','文本编辑'],['file','文件资源管理器']],s.sleeping?'disabled':''))+
       `<div class="core-clipboard"><section><h4>源内容</h4>${s.mode==='text'?area('sourceText','源文本',s.sourceText,s.sleeping?'disabled':''):s.sourceFile?`<p class="core-file-token ${s.cut?'core-cut':''}">笔记.txt</p><p>C:\\资料</p>`:'<p>源文件已移走</p>'}</section><section><h4>当前剪贴板</h4><p data-clipboard>${buffer}</p></section><section><h4>目标位置</h4>${s.mode==='text'?area('targetText','目标文本',s.targetText,s.sleeping?'disabled':''):`<p>D:\\复习</p><p>${s.targetFile?'笔记.txt':'没有文件'}</p>`}</section></div>`+
-      controls(btn(s.mode==='text'?'复制整段文本':'复制文件','copy','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'剪切整段文本':'剪切文件','cut','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'粘贴到目标末尾':'粘贴到目标文件夹','paste','',s.sleeping?'disabled':'')+btn(s.sleeping?'唤醒':'模拟正常睡眠','sleep')+btn('清空当前剪贴板','clear'))+
+      controls(btn(s.mode==='text'?'复制整段文本':'复制文件','copy','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'剪切整段文本':'剪切文件','cut','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'粘贴到目标末尾':'粘贴到目标文件夹','paste','',s.sleeping?'disabled':'')+btn(s.sleeping?'唤醒':'模拟正常睡眠','sleep')+btn('清空当前剪贴板','clear','',s.sleeping?'disabled':''))+
       output(s.message)+coach('文件剪切先标记待移动，粘贴成功才移走源文件。本卡片的文件目标已有同名文件时会阻止重复复制；不会静默新增副本。这里只观察当前剪贴板，Windows历史与Office剪贴板的规则见正文。');
   },(s,a)=>{
     if(a==='sleep'){s.sleeping=!s.sleeping;s.message=s.sleeping?'进入正常睡眠，当前会话的剪贴板内容保留。':'已唤醒，可继续使用之前的当前剪贴板内容。';return;}
-    if(a==='clear'){s.buffer=null;s.cut=false;s.message='已清空当前剪贴板；源文件或目标内容不会因此被删除。';return;}
     if(s.sleeping)return;
+    if(a==='clear'){s.buffer=null;s.cut=false;s.message='已清空当前剪贴板；源文件或目标内容不会因此被删除。';return;}
     if(a==='copy'||a==='cut'){
       s.cut=false;
       if(s.mode==='text'){if(!s.sourceText){s.message='源文本为空，没有可复制的文字。';return;}s.buffer={kind:'text',value:s.sourceText};if(a==='cut')s.sourceText='';s.message=a==='cut'?'所选整段文字已离开源位置，内容保存在剪贴板中。':'文本已复制，源文字保留。';}
@@ -125,6 +125,10 @@ register(['y2025q33'],'粘贴文本与移动文件，不是同一条规则','先
       else if(s.targetFile){s.message='目标已有同名文件，本次未执行。';}
       else{s.targetFile=true;if(s.buffer.op==='cut'){s.sourceFile=false;s.cut=false;s.buffer=null;s.message='粘贴成功，文件已移动到D盘，待移动操作完成。';}else s.message='目标建立文件副本，源文件保留。';}
     }
+  },(s,k,v)=>{
+    if(s.sleeping)return;
+    if(k==='mode'&&['file','text'].includes(v))s.mode=v;
+    if(k==='sourceText'||k==='targetText')s[k]=String(v);
   });
 register(['y2020q2'],'切换窗口状态，核对文本与运行状态','先输入文字，再最小化、还原或关闭；B置顶时仍可把键盘焦点送到A。',{
     active:'A',top:true,textA:'A中的笔记',textB:'B中的笔记',savedA:'A中的笔记',savedB:'B中的笔记',stateA:'normal',stateB:'normal',beforeA:'normal',beforeB:'normal',closing:null,focusWindow:null,message:'B当前置顶；置顶和活动是两个维度。'

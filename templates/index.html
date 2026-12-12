@@ -5,31 +5,55 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f4f7">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="山东专升本计算机真题来源笔记：按教材11章统一整理，每个知识点配有根据真实考法单独设计的拟真演示。">
-  <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="山东专升本计算机系统笔记"><meta property="og:description" content="按教材章节归纳计算机知识，配合可操作的文档、表格与系统演示。"><meta property="og:image" content="https://mobius-siline.github.io/computer-interaction-notes/og.png">
+  <meta name="description" content="面向山东专升本 {{examYear}} 年计算机考试的 11 章复习笔记，按考纲、关键词和历年题号查找讲解与练习。">
+  <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="山东专升本计算机系统笔记"><meta property="og:description" content="{{examYear}} 年考纲导航、历年题源与 11 章可操作练习。"><meta property="og:image" content="https://mobius-siline.github.io/computer-interaction-notes/og.png?v={{version}}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="山东专升本计算机系统笔记 · {{examYear}} 年备考">
   <link rel="canonical" href="https://mobius-siline.github.io/computer-interaction-notes/">
   <title>山东专升本计算机系统笔记</title>
-  <script>(function(){var q=new URLSearchParams(location.search),c=Number(q.get('chapter'));if(c>=1&&c<=11){location.replace('./chapter'+c+'.html?v={{version}}#chapter-top');}})();</script>
+  <script>
+    (function(){
+      const params=new URLSearchParams(location.search),chapter=params.get('chapter');
+      if(!/^(?:[1-9]|1[01])$/.test(chapter)||params.getAll('chapter').length!==1)return;
+      const url=new URL('./chapter'+chapter+'.html',location.href);
+      url.searchParams.set('v','{{version}}');
+      if(params.has('q'))url.searchParams.set('q',params.get('q'));
+      url.hash=location.hash||'chapter-top';
+      location.replace(url.href);
+    })();
+  </script>
   <link rel="stylesheet" href="./notes-2020.css?v={{version}}">
   <link rel="stylesheet" href="./notes-learning.css?v={{version}}">
 </head>
 <body class="home-page">
   <header class="site-header">
     <a class="brand" href="./index.html?v={{version}}"><span class="brand-mark">11</span><span class="brand-copy"><strong>计算机系统笔记</strong><small>教材统一目录</small></span></a>
-    <a class="official-link" href="https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&amp;CID=1133&amp;NewsID=7081" target="_blank" rel="noreferrer">现行考试要求</a>
+    <a class="official-link" href="{{examNotice}}" target="_blank" rel="noreferrer">{{examYear}} 年考试要求 ↗</a>
   </header>
   <main class="home-main">
     <section class="home-intro">
       <p class="chapter-kicker">山东专升本计算机</p>
       <h1>计算机系统笔记</h1>
-      <p>按教材章节学习。真题只用于发现和校验知识点；相同考点合并，每个知识点都有依据真实考法单独设计的拟真场景。</p>
-      <div class="chapter-meta"><span id="source-total"></span><span id="note-total"></span><span>教材11章</span></div>
+      <p>按教材学习，按考纲查漏。结合 2020–2026 年真题整理，同一考点合并讲解，考纲补充单独标明。每条笔记都有练习或示意，部分共用场景。</p>
+      <div class="chapter-meta"><span id="source-total"></span><span id="note-total"></span><a href="#browse-notes">查看 11 章 ↓</a></div>
     </section>
     <section class="discovery-search" aria-label="全站搜索">
       <label for="global-search">想查哪个知识点？</label>
-      <div class="search"><input id="global-search" type="search" placeholder="搜索全部11章，如：Delete、绝对引用" autocomplete="off"><button id="global-clear" aria-label="清空全站搜索" type="button" hidden>×</button></div>
-      <p>可用空格组合关键词，直接定位到相关段落。</p>
+      <div class="search"><input id="global-search" type="search" placeholder="输入知识点、年份或题号" autocomplete="off"><button id="global-clear" aria-label="清空全站搜索" type="button" hidden>×</button></div>
+      <p>多个关键词用空格分开。也可搜“2023 第32题”。</p>
       <div id="global-search-results" hidden><p id="global-status" role="status" aria-live="polite"></p><ol id="global-results"></ol><button id="search-more" type="button" hidden>显示更多结果</button><button id="search-retry" type="button" hidden>重新载入搜索</button></div>
+    </section>
+    <section class="exam-guide" aria-labelledby="exam-title">
+      <div class="guide-heading"><h2 id="exam-title">{{examYear}} 年考纲变化</h2><a href="{{examDocument}}" target="_blank" rel="noreferrer">考试院原文 PDF ↗</a></div>
+      <div class="guide-highlights">
+        <a href="./chapter11.html?v={{version}}#syllabus-algorithm-strategies--point-8"><small>掌握 · 第 11 章</small><strong>枚举、贪心与分治</strong><span>怎样安排最多场活动？</span></a>
+        <a href="./chapter8.html?v={{version}}#y2020q20--point-8"><small>掌握 · 第 8 章</small><strong>隐私保护与辨谣</strong><span>只遮住姓名就够了吗？</span></a>
+        <a href="./chapter9.html?v={{version}}#y2020q30--point-7"><small>了解 · 第 9 章</small><strong>语言处理与计算机视觉</strong><span>听写、识图、翻译怎么分？</span></a>
+      </div>
+      <details id="syllabus"><summary>按考纲查笔记 <small>共 {{syllabusCount}} 项</small></summary>
+        <p>按考试要求的顺序简述学习目标。展开分组，选笔记直达正文。章节号沿用教材，具体要求以考试院原文为准。</p>
+        {{syllabusSections}}
+      </details>
     </section>
     <section class="home-catalogue" id="browse-notes" aria-labelledby="catalogue-title">
       <div class="catalogue-heading"><p>教材目录</p><h2 id="catalogue-title">选择章节</h2></div>

@@ -27,15 +27,16 @@
     <button class="scrim" id="scrim" type="button" aria-label="关闭目录" tabindex="-1" aria-hidden="true"></button>
     <main id="main-content">
       <section class="chapter-intro" id="chapter-top">
+        <p class="anchor-notice" id="anchor-notice" role="status" hidden>这个位置暂时找不到，已回到本章开头。可用目录或搜索继续查找。</p>
         <p class="chapter-kicker" id="chapter-kicker"></p><h1 id="chapter-title"></h1><p class="chapter-summary" id="chapter-summary"></p>
         <div class="chapter-meta"><span id="chapter-count"></span><span id="source-count"></span></div>
       </section>
-      <section class="chapter-tools" aria-label="搜索本章笔记"><div class="search"><span aria-hidden="true">⌕</span><label class="sr-only" for="search-input">搜索本章</label><input id="search-input" type="search" placeholder="搜索本章知识点" title="多个关键词用空格分隔" autocomplete="off"><button id="clear-search" type="button" aria-label="清空搜索" hidden>×</button></div><span class="count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></section>
-      <section id="search-empty" class="search-empty" hidden><p>本章没有找到相关笔记。</p><p>试试更短的关键词，或从顶部切换到相关章节。</p><button id="restore-notes" type="button" class="shell-btn shell-btn-primary">清空搜索，显示本章全部笔记</button></section>
-      <nav class="learning-links learning-toolbar" aria-label="继续查找"><a id="search-all" href="${homeUrl}">搜索全部11章</a><a href="${homeUrl}#browse-comparisons">易混知识对照</a></nav>
+      <section class="chapter-tools" aria-label="搜索本章笔记"><div class="search"><span aria-hidden="true">⌕</span><label class="sr-only" for="search-input">搜索本章</label><input id="search-input" type="search" placeholder="搜本章知识点或题号" title="如 2023年第32题，多个关键词可用空格分隔" autocomplete="off"><button id="clear-search" type="button" aria-label="清空搜索" hidden>×</button></div><span class="count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></section>
+      <section id="search-empty" class="search-empty" hidden><p>本章没有找到相关笔记。</p><p>这里仅检索本章笔记。可以试试更短的词，或转到下方的全站搜索和易混知识对照。</p><button id="restore-notes" type="button" class="shell-btn shell-btn-primary">清空搜索，显示本章全部笔记</button></section>
+      <nav class="learning-links learning-toolbar" aria-label="继续查找"><a id="search-all" href="${homeUrl}">搜索全部11章</a><a href="${homeUrl}#browse-comparisons">易混知识对照</a>${chapterNumber===6?`<a href="${homeUrl}#compare-cmp-retrieval-recall-precision">查全率与查准率</a>`:''}<a href="${homeUrl}#syllabus">按考纲查笔记</a></nav>
       <div id="notes-root"></div>
     </main>
-    <footer class="site-footer"><a href="${homeUrl}">全部章节</a><a href="https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&amp;CID=1133&amp;NewsID=7081" target="_blank" rel="noreferrer">现行考试要求</a></footer>`);
+    <footer class="site-footer"><a href="${homeUrl}">全部章节</a><a href="${simulation.escapeHTML(data.exam.notice)}" target="_blank" rel="noreferrer">${data.exam.year} 年考试要求 ↗</a></footer>`);
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -104,7 +105,7 @@
 
   function renderWorked(note,example,index) {
     const esc=simulation.escapeHTML;
-    return `<section class="note-worked" id="${note.id}--worked-${index}"><h4>真题怎么判断 · ${example.year}年第${example.q}题</h4><p>${esc(example.questionSummary)}</p><ol>${example.reasoning.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p><b>易误判：</b>${esc(example.pitfall)}</p><p><b>换个条件：</b>${esc(example.transfer)}</p>${example.historicalVersionNote?`<p class="worked-source">${esc(example.historicalVersionNote)}</p>`:''}<p class="worked-source"><a href="${esc(example.sourceURL)}" target="_blank" rel="noreferrer">题面来源 ↗</a> · ${esc(example.sourceStatus)}</p></section>`;
+    return `<section class="note-worked" id="${note.id}--worked-${index}"><h4>真题怎么判断 · ${example.year}年第${example.q}题</h4><p>${esc(example.questionSummary)}</p><ol>${example.reasoning.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p><b>易误判：</b>${esc(example.pitfall)}</p><p><b>换个条件：</b>${esc(example.transfer)}</p>${example.historicalVersionNote?`<p class="worked-source">${esc(example.historicalVersionNote)}</p>`:''}<p class="worked-source"><a href="${esc(example.sourceURL)}" target="_blank" rel="noreferrer">${esc(example.linkLabel||"题面来源")} ↗</a> · ${esc(example.sourceStatus)}</p></section>`;
   }
 
   function renderRelated(note) {
@@ -139,7 +140,7 @@
     return `<section id="${note.id}--demo" class="reality-demo chapter-sim-${note.chapter} ${operation ? 'is-operation' : 'is-concept'}" data-sim-id="${note.id}" data-state="-1" data-progress="0" data-tone="">
       <button class="simulation-toggle" type="button" aria-expanded="false" aria-controls="${bodyId}">
         ${refined ? '' : `<span class="simulation-icon" aria-hidden="true"><i></i><b>${String(note.chapter).padStart(2,'0')}</b></span>`}
-        <span class="simulation-heading"><small>${operation ? '拟真操作演示' : '拟真概念演示'} · ${appNames[note.chapter]}</small><b>${simulation.escapeHTML(demo.title)}</b></span>
+        <span class="simulation-heading"><small>${operation ? '操作练习' : '概念练习'} · ${appNames[note.chapter]}</small><b>${simulation.escapeHTML(demo.title)}</b></span>
         <span class="simulation-open"><i>打开</i><b>›</b></span>
       </button>
       <div class="simulation-body" id="${bodyId}" hidden>
@@ -191,6 +192,10 @@
       return;
     }
 
+    if (id==='y2025q38' && event.target.closest('[data-lookup]')) {
+      lookupAction(card,event.target);
+      return;
+    }
     const chosen = event.target.closest('[data-sim-choice]');
     if (chosen) {
       const index = Number(chosen.dataset.simChoice);
@@ -243,6 +248,9 @@
     card.dataset.tone = item.tone || '';
     $$('[data-sim-choice]', card).forEach(button => {
       let active = chosen ? button === chosen : Number(button.dataset.simChoice) === index;
+      if (id === 'y2020q20' && chosen && button.closest('.sharing-case') !== chosen.closest('.sharing-case')) {
+        active = button.classList.contains('active');
+      }
       if (id === 'y2026q30') {
         const gate = button.classList.contains('publish-gate');
         active = gate ? button.classList.contains('active') || button === chosen : index === 3 && button === chosen;
@@ -256,7 +264,13 @@
         $$('[data-demo-window]', card).forEach(win => win.classList.toggle('active', index !== 1 && win === currentWindow));
       }
     }
-    updateFeedback(card, item.result, item.stage || item.label);
+    if (id === 'y2020q20' && chosen?.closest('.sharing-case')) {
+      const result = chosen.closest('.sharing-case').querySelector('[data-case-result]');
+      result.dataset.tone = item.tone;
+      result.textContent = item.result;
+    } else {
+      updateFeedback(card, item.result, item.stage || item.label);
+    }
     applyChoiceEffect(card, id, index);
   }
 
@@ -709,7 +723,11 @@
     const text = (selector, value) => { const node = $(selector, card); if (node) node.textContent = value; };
     const html = (selector, value) => { const node = $(selector, card); if (node) node.innerHTML = value; };
     switch (id) {
-      case 'merged-18': { const values=[['有','有','有'],['通常无头部跟踪','有','有'],['设备位置跟踪','可交互','有'],['无','无','预先录制']][index]; ['track','hand','live'].forEach((key,i)=>text('[data-vr-'+key+']',values[i])); break; }
+      case 'y2025q21':
+        text('.eniac-wall b',index===4?'ENIAC · 改造后':'ENIAC · 1946');
+        text('.eniac-cable',index===4?'函数表保存指令':'插线与开关编程');
+        break;
+      case 'merged-18': { const values=[['有','有','画面和空间音效'],['通常无头部跟踪','有','有'],['设备位置跟踪','可交互','有'],['无','无','预先录制']][index]; ['track','hand','live'].forEach((key,i)=>text('[data-vr-'+key+']',values[i])); break; }
       case 'y2020q36': { const attribute=$('[data-anchor-attribute]',card);if(attribute)attribute.hidden=index===3;const link=$('[data-preview-link]',card); if(index===3)link?.removeAttribute('href');else link?.setAttribute('href','chapter1.html');text('.link-preview > span',index===3?'没有href：不执行链接导航':'目标：chapter1.html'); break; }
       case 'y2026q18': text('[data-sim-gauge]', ['能理解与修改','权利与授权','替代与供应','维护与演进'][index]); break;
       case 'y2026q9':
@@ -722,15 +740,20 @@
       case 'y2026q16':
         text('[data-cia-a]',index===0?'受损':'未直接受损'); text('[data-cia-c]',index===1?'受损':'未直接受损'); text('[data-cia-i]',index===2?'受损':'未直接受损'); html('[data-service-screen]',index===0?'<b>服务不可用</b><span>授权用户无法访问</span>':index===1?'<b>发生未授权读取</b><span>机密信息已泄露</span>':'<b>记录被篡改</b><span>数据可信性受损</span>'); break;
       case 'y2026q30': {
-        const done = $$('.publish-gate.active',card).length;
-        if(index<3){ const gate=$(`.gate-${index} [data-gate-status]`,card); if(gate)gate.textContent='已检查'; text('[data-publication-status]',done===3?'检查完成：可以审慎发布':`发布锁定：还有 ${3-done} 项未完成`); }
-        if(index===3){
-          const allowed = done === 3;
-          text('[data-publication-status]', allowed ? '已通过三道检查：进入人工复核后发布' : `发布被拦截：还有 ${3-done} 项未完成`);
-          updateFeedback(card, allowed ? '三项发布前检查均完成；仍应由发布者进行最终人工复核。' : '事实核验、权利检查和AI标识没有全部完成，系统拒绝直接发布。', allowed ? '进入人工复核' : '发布已拦截', allowed ? 'good' : 'bad');
-        }
+        // Reading a result does not resolve the problem in the draft.
+        const gate = $(`.gate-${index}`,card);
+        if (gate) $('[data-gate-status]',gate).textContent = gate.dataset.result;
+        const left = $$('.publish-gate:not(.active)',card).length;
+        const reason = left ? `还剩 ${left} 项未查看，先核实依据与配图权限` : '年份不符，配图未获授权，须修改后重新核验';
+        text('[data-publication-status]', `${index===3?'已拦截':'暂缓发布'} · ${reason}`);
         break;
       }
+      case 'y2025q20':
+        $('[data-draft-hint]',card).hidden=true;
+        $('[data-rewrite]',card).hidden=false;
+        $('[data-sim-choice="0"]',card).setAttribute('aria-expanded','true');
+        text('[data-sim-choice="0"]','已展开改写稿');
+        break;
       case 'y2026q45': text('[data-real-tops]', ['并行任务吞吐可能提高','带宽不足：等待数据','软件适配不足：单元空闲','不同数值精度不能直接混比'][index]); break;
       case 'y2023q45': {
         const states = [
@@ -746,7 +769,8 @@
         text('[data-op-readout]', ['ADD → 算术加法','R1 → 寄存器操作数','2048 → 存储器地址','字段职责混淆：无法正确译码'][index]);
         break;
       case 'y2024q49':
-        text('[data-server-load]', ['200,000 req/s · 过载','异常流量已告警','恶意流量被清洗','等待日志证据'][index]);
+        text('[data-server-load]', ['200,000 req/s · 过载','出现告警','已采取缓解措施','等待证据'][index]);
+        text('[data-availability]', ['服务不可用','待核实','待复查','原因未知'][index]);
         break;
       default: break;
     }
@@ -778,11 +802,86 @@
     });
   }
 
-  function initialiseSpecialScene(card) { window.NOTE_LABS?.mount(card); }
+  // Read-only teaching records. The last field is shown only after inspecting a result.
+  const collections = {
+    patent: [
+      ['P-01','辅助阅读装置',2026,'G06','示例登记处甲 · 2026-05-01 公开。公开本身不能证明授权或当前有效。'],
+      ['P-02','阅读灯遮光板',2025,'F21','示例登记处乙 · 2025-08-12 收录。须对照申请号核对之后的状态。'],
+      ['P-03','图书分类推车',2026,'B62','示例登记处甲 · 2026-03-05 收录。先核对文献号，再查最新登记。']
+    ],
+    brand: [
+      ['M-01','阅读小亭',2025,'16','示例登记处甲 · 2025-06-10 登记。另核准商品、地区与后续变更。'],
+      ['M-02','阅读小亭',2026,'41','示例登记处乙 · 2026-03-02 收录。名称相同，类别和登记信息须分别查。']
+    ],
+    article: [
+      ['J-01','数字阅读与笔记习惯',2026,'期刊','示例期刊甲 · 第 3 期，第 5 至 10 页。只有摘要，全文需另查。'],
+      ['J-02','纸书阅读时间调查',2025,'期刊','示例期刊乙 · 第 6 期，第 8 至 12 页。例中提供全文。']
+    ],
+    degree: [
+      ['D-01','数字阅读行为研究',2025,'硕士','示例大学甲 · 2025-06 学位论文。再次核对授予单位与开放期限。'],
+      ['D-02','阅读笔记的代际差异',2026,'博士','示例大学乙 · 2026-06 学位论文。摘要可见，全文受限。']
+    ],
+    library: [
+      ['R-01','阅读方法公开课',2025,'视频','示例图书馆 · 2025-11-05，限馆内播放。'],
+      ['R-02','阅读入门手册',2026,'电子书','示例图书馆 · 2026-01-07，读者授权范围内可阅。']
+    ],
+    post: [
+      ['S-01','阅读会通知（原帖）',2026,'课堂社','课堂社原帖 S-01 · 2026-03-08 更新。活动延期，原时间作废。'],
+      ['S-02','阅读会通知（转载）',2026,'读书角','读书角 2026-03-06 转载，未包含更新。应返回课堂社 S-01 核对新通知。']
+    ]
+  };
+  function lookupAction(card,target) {
+    const scope=target.closest('[data-lookup]');
+    const records=collections[scope.querySelector('[data-collection]').value];
+    const list=scope.querySelector('[data-found]'),proof=scope.querySelector('[data-proof]');
+    const count=scope.querySelector('[data-count]');
+    if (target.closest('[data-inspect]')) {
+      const key=target.closest('[data-inspect]').dataset.inspect;
+      const item=records.find(r=>r[0]===key);
+      if (item) proof.textContent=key+' · '+item[4];
+      return;
+    }
+    if (!target.closest('[data-find-records],[data-list-records]')) return;
+    list.replaceChildren();
+    proof.textContent='';
+    const inputs=['[data-keyword]','[data-year]','[data-group]'].map(q=>scope.querySelector(q));
+    if (target.closest('[data-list-records]')) for (const input of inputs) input.value='';
+    const [word,year,group]=inputs.map(n=>n.value.normalize('NFKC').trim().toLowerCase());
+    if (year&&!/^[0-9]{4}$/.test(year)) {
+      count.textContent='年份请填四位数字，或留空。';return;
+    }
+    const rows=records.filter(r=>r[1].toLowerCase().includes(word)&&(!year||String(r[2])===year)&&(!group||r[3].toLowerCase()===group));
+    count.textContent=`匹配 ${rows.length} 条，共 ${records.length} 条示例记录。`+(rows.length?'选中一条复核。':'试着去掉年份或查看所选库的全部记录。');
+    for (const [id,title,date,kind] of rows) {
+      const row=document.createElement('li'),open=document.createElement('button');
+      open.type='button';open.dataset.inspect=id;open.textContent=`${id} · ${title} · ${date} · ${kind}`;
+      row.append(open);list.append(row);
+    }
+  }
+  function initialiseSpecialScene(card) {
+    window.NOTE_LABS?.mount(card);
+    const scope=card.querySelector('[data-lookup]');
+    if(!scope)return;
+    const reset=event=>{
+      if (event.target.matches('[data-collection]')) scope.querySelector('[data-group]').value='';
+      scope.querySelector('[data-found]').replaceChildren();
+      scope.querySelector('[data-proof]').textContent='';
+      scope.querySelector('[data-count]').textContent='检索条件已更改，请重新检索。';
+    };
+    scope.addEventListener('input',reset);
+    scope.addEventListener('change',reset);
+    scope.addEventListener('keydown',event=>{
+      if (event.key==='Enter'&&!event.isComposing&&event.target.matches('input')) {
+        event.preventDefault();scope.querySelector('[data-find-records]').click();
+      }
+    });
+  }
 
   function revealNote(hash, focus=false){
-    let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}
-    const target=document.getElementById(id);if(!target)return;
+    let id;try{id=decodeURIComponent(hash.slice(1));}catch{id='';}
+    const candidate=document.getElementById(id);
+    const target=candidate||$('#chapter-top');
+    $('#anchor-notice').hidden=!!candidate||!hash;
     if(target.closest('.hidden')||target.classList.contains('hidden')){chapterSearch.clear(false);}
     chapterSearch.claim(target);
     for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;

@@ -8,11 +8,11 @@
   const windowBox=(title,body)=>`<div class="lab-browser"><header>Windows 10 · ${title}</header><div class="lab-browser-page">${body}</div></div>`;
 
   register(['y2026q33'],'还原系统状态，保留个人文档','先改变示例驱动和个人文档，再选择还原点；比较系统状态与个人文件。',{
-    enabled:true,quota:6,points:[{id:1,label:'安装驱动前',size:1.2,driver:'1.0'},{id:2,label:'更新前',size:.8,driver:'1.1'}],next:3,confirm:false,restore:false,target:'1',driver:'2.0',personal:'今天补写的复习笔记',message:'系统盘100 GB；点大小与驱动版本均为教学示例。'
+    enabled:true,quota:6,quotaDraft:'6',points:[{id:1,label:'安装驱动前',size:1.2,driver:'1.0'},{id:2,label:'更新前',size:.8,driver:'1.1'}],next:3,confirm:false,restore:false,target:'1',driver:'2.0',personal:'今天补写的复习笔记',message:'系统盘100 GB；点大小与驱动版本均为教学示例。'
   },s=>{
     const used=s.points.reduce((sum,p)=>sum+p.size,0);
     return windowBox('系统保护与系统还原',`<p>保护状态：<b>${s.enabled?'已启用':'已关闭'}</b></p>`+
-      controls(field('quota','最大用量（GB）',s.quota,'number','min="1" max="20" step="1"')+btn(s.enabled?'关闭系统保护…':'启用系统保护','toggle')+btn('创建还原点','create','',s.enabled?'':'disabled'))+
+      controls(field('quota','新上限（1–20 GB）',s.quotaDraft,'number','min="1" max="20" step="1"')+btn('应用上限','applyQuota')+btn(s.enabled?'关闭系统保护…':'启用系统保护','toggle')+btn('创建还原点','create','',s.enabled?'':'disabled'))+
       `<p>当前占用 <b>${used.toFixed(1)} GB</b> / 最大用量 <b>${s.quota} GB</b></p><progress max="${s.quota}" value="${used}"></progress>`+
       table(['还原点','占用','该点的示例驱动'],s.points.map(p=>[esc(p.label),p.size.toFixed(1)+' GB',esc(p.driver)]))+(!s.points.length?'<p class="lab-empty">没有可用还原点</p>':'')+
       `<p>当前系统驱动：<b data-current-driver>${esc(s.driver)}</b></p>`+field('personal','当前个人文档',s.personal)+controls(btn('安装示例驱动3.0','install')+btn('系统还原…','restore','',s.points.length?'':'disabled')+btn('删除所有还原点','delete','',s.points.length?'':'disabled'))+
@@ -26,11 +26,26 @@
     if(a==='confirm'){s.enabled=false;s.points=[];s.confirm=false;s.message='保护已关闭，还原点已删除，当前系统驱动未回退。';}
     if(a==='cancel')s.confirm=false;
     if(a==='delete'){s.points=[];s.message='还原点已删除，最大用量与当前驱动保持不变。';}
-    if(a==='create'&&s.enabled){s.points.push({id:s.next,label:'手动创建 #'+s.next++,size:1,driver:s.driver});trim(s);s.message='保存当前示例驱动快照；超出最大用量时移除最旧的点。';}
+    if(a==='applyQuota'){
+      const value=Number(s.quotaDraft);
+      if(!Number.isInteger(value)||value<1||value>20){s.message='请填 1 到 20 的整数。当前上限和还原点未改变。';return;}
+      const old=s.quota;
+      s.quota=value;
+      s.message=`上限从 ${old} GB 调到 ${value} GB。`+trim(s);
+    }
+    if(a==='create'&&s.enabled){
+      s.points.push({id:s.next,label:'手动创建 #'+s.next++,size:1,driver:s.driver});
+      s.message='已保存当前示例驱动快照。'+trim(s);
+    }
     if(a==='install'){s.driver='3.0';s.message='当前驱动改为3.0；已有还原点的快照保持不变。';}
     if(a==='restore'&&s.points.length){s.target=String(s.points[0].id);s.restore=true;}
-  },(s,k,v)=>{if(s.confirm)return;if(s.restore){if(k==='target'&&s.points.some(p=>String(p.id)===v))s.target=v;return;}if(k==='personal')s.personal=String(v);if(k==='quota'){s.quota=Math.round(number(v,1,20));trim(s);s.message='只调整空间上限；没有创造还原点或回退系统状态。';}});
-  function trim(s){while(s.points.reduce((sum,p)=>sum+p.size,0)>s.quota)s.points.shift();}
+  },(s,k,v)=>{if(s.confirm)return;if(s.restore){if(k==='target'&&s.points.some(p=>String(p.id)===v))s.target=v;return;}if(k==='personal')s.personal=String(v);if(k==='quota'){s.quotaDraft=String(v);s.message='上限尚未应用。若超出新上限，将从最旧的还原点开始清理。';}});
+  function trim(s){
+    const count=s.points.length,removed=[];
+    while(s.points.reduce((sum,p)=>sum+p.size,0)>s.quota)removed.push(s.points.shift().label);
+    const effect=removed.length?`因超出上限，已移除“${removed.join('”“')}”。还原点从 ${count} 个减至 ${s.points.length} 个。`:'未移除还原点。';
+    return effect+'当前驱动和个人文档未改变。';
+  }
 
   register(['y2026q35'],'快速访问入口与原文件夹分别变化','取消固定后检查原位置，再删除原文件夹，比较两种结果。',{
     exists:true,pinned:true,opened:false,message:'“复习资料”位于 D:\\资料；快速访问只保存导航入口。'

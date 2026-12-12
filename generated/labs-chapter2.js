@@ -176,14 +176,14 @@ register(['y2025q33'],'粘贴文本与移动文件，不是同一条规则','先
     mode:'text',sourceText:'复习计算机基础',targetText:'',sourceFile:true,targetFile:false,cut:false,buffer:null,sleeping:false,message:'选择文本或文件场景。当前剪贴板为空。'
   },s=>{
     const buffer=s.buffer?s.buffer.kind==='text'?`文本：${esc(s.buffer.value)}`:`文件传输信息：C:\\资料\\笔记.txt（${s.buffer.op==='cut'?'待移动':'复制'}）`:'空';
-    return controls(select('mode','观察场景',s.mode,[['text','文本编辑'],['file','文件资源管理器']]))+
+    return controls(select('mode','观察场景',s.mode,[['text','文本编辑'],['file','文件资源管理器']],s.sleeping?'disabled':''))+
       `<div class="core-clipboard"><section><h4>源内容</h4>${s.mode==='text'?area('sourceText','源文本',s.sourceText,s.sleeping?'disabled':''):s.sourceFile?`<p class="core-file-token ${s.cut?'core-cut':''}">笔记.txt</p><p>C:\\资料</p>`:'<p>源文件已移走</p>'}</section><section><h4>当前剪贴板</h4><p data-clipboard>${buffer}</p></section><section><h4>目标位置</h4>${s.mode==='text'?area('targetText','目标文本',s.targetText,s.sleeping?'disabled':''):`<p>D:\\复习</p><p>${s.targetFile?'笔记.txt':'没有文件'}</p>`}</section></div>`+
-      controls(btn(s.mode==='text'?'复制整段文本':'复制文件','copy','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'剪切整段文本':'剪切文件','cut','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'粘贴到目标末尾':'粘贴到目标文件夹','paste','',s.sleeping?'disabled':'')+btn(s.sleeping?'唤醒':'模拟正常睡眠','sleep')+btn('清空当前剪贴板','clear'))+
+      controls(btn(s.mode==='text'?'复制整段文本':'复制文件','copy','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'剪切整段文本':'剪切文件','cut','',s.sleeping?'disabled':'')+btn(s.mode==='text'?'粘贴到目标末尾':'粘贴到目标文件夹','paste','',s.sleeping?'disabled':'')+btn(s.sleeping?'唤醒':'模拟正常睡眠','sleep')+btn('清空当前剪贴板','clear','',s.sleeping?'disabled':''))+
       output(s.message)+coach('文件剪切先标记待移动，粘贴成功才移走源文件。本卡片的文件目标已有同名文件时会阻止重复复制；不会静默新增副本。这里只观察当前剪贴板，Windows历史与Office剪贴板的规则见正文。');
   },(s,a)=>{
     if(a==='sleep'){s.sleeping=!s.sleeping;s.message=s.sleeping?'进入正常睡眠，当前会话的剪贴板内容保留。':'已唤醒，可继续使用之前的当前剪贴板内容。';return;}
-    if(a==='clear'){s.buffer=null;s.cut=false;s.message='已清空当前剪贴板；源文件或目标内容不会因此被删除。';return;}
     if(s.sleeping)return;
+    if(a==='clear'){s.buffer=null;s.cut=false;s.message='已清空当前剪贴板；源文件或目标内容不会因此被删除。';return;}
     if(a==='copy'||a==='cut'){
       s.cut=false;
       if(s.mode==='text'){if(!s.sourceText){s.message='源文本为空，没有可复制的文字。';return;}s.buffer={kind:'text',value:s.sourceText};if(a==='cut')s.sourceText='';s.message=a==='cut'?'所选整段文字已离开源位置，内容保存在剪贴板中。':'文本已复制，源文字保留。';}
@@ -197,6 +197,10 @@ register(['y2025q33'],'粘贴文本与移动文件，不是同一条规则','先
       else if(s.targetFile){s.message='目标已有同名文件，本次未执行。';}
       else{s.targetFile=true;if(s.buffer.op==='cut'){s.sourceFile=false;s.cut=false;s.buffer=null;s.message='粘贴成功，文件已移动到D盘，待移动操作完成。';}else s.message='目标建立文件副本，源文件保留。';}
     }
+  },(s,k,v)=>{
+    if(s.sleeping)return;
+    if(k==='mode'&&['file','text'].includes(v))s.mode=v;
+    if(k==='sourceText'||k==='targetText')s[k]=String(v);
   });
 register(['y2020q2'],'切换窗口状态，核对文本与运行状态','先输入文字，再最小化、还原或关闭；B置顶时仍可把键盘焦点送到A。',{
     active:'A',top:true,textA:'A中的笔记',textB:'B中的笔记',savedA:'A中的笔记',savedB:'B中的笔记',stateA:'normal',stateB:'normal',beforeA:'normal',beforeB:'normal',closing:null,focusWindow:null,message:'B当前置顶；置顶和活动是两个维度。'
@@ -258,11 +262,11 @@ registry.y2020q2.afterRender=(s,root)=>{
   const windowBox=(title,body)=>`<div class="lab-browser"><header>Windows 10 · ${title}</header><div class="lab-browser-page">${body}</div></div>`;
 
   register(['y2026q33'],'还原系统状态，保留个人文档','先改变示例驱动和个人文档，再选择还原点；比较系统状态与个人文件。',{
-    enabled:true,quota:6,points:[{id:1,label:'安装驱动前',size:1.2,driver:'1.0'},{id:2,label:'更新前',size:.8,driver:'1.1'}],next:3,confirm:false,restore:false,target:'1',driver:'2.0',personal:'今天补写的复习笔记',message:'系统盘100 GB；点大小与驱动版本均为教学示例。'
+    enabled:true,quota:6,quotaDraft:'6',points:[{id:1,label:'安装驱动前',size:1.2,driver:'1.0'},{id:2,label:'更新前',size:.8,driver:'1.1'}],next:3,confirm:false,restore:false,target:'1',driver:'2.0',personal:'今天补写的复习笔记',message:'系统盘100 GB；点大小与驱动版本均为教学示例。'
   },s=>{
     const used=s.points.reduce((sum,p)=>sum+p.size,0);
     return windowBox('系统保护与系统还原',`<p>保护状态：<b>${s.enabled?'已启用':'已关闭'}</b></p>`+
-      controls(field('quota','最大用量（GB）',s.quota,'number','min="1" max="20" step="1"')+btn(s.enabled?'关闭系统保护…':'启用系统保护','toggle')+btn('创建还原点','create','',s.enabled?'':'disabled'))+
+      controls(field('quota','新上限（1–20 GB）',s.quotaDraft,'number','min="1" max="20" step="1"')+btn('应用上限','applyQuota')+btn(s.enabled?'关闭系统保护…':'启用系统保护','toggle')+btn('创建还原点','create','',s.enabled?'':'disabled'))+
       `<p>当前占用 <b>${used.toFixed(1)} GB</b> / 最大用量 <b>${s.quota} GB</b></p><progress max="${s.quota}" value="${used}"></progress>`+
       table(['还原点','占用','该点的示例驱动'],s.points.map(p=>[esc(p.label),p.size.toFixed(1)+' GB',esc(p.driver)]))+(!s.points.length?'<p class="lab-empty">没有可用还原点</p>':'')+
       `<p>当前系统驱动：<b data-current-driver>${esc(s.driver)}</b></p>`+field('personal','当前个人文档',s.personal)+controls(btn('安装示例驱动3.0','install')+btn('系统还原…','restore','',s.points.length?'':'disabled')+btn('删除所有还原点','delete','',s.points.length?'':'disabled'))+
@@ -276,11 +280,26 @@ registry.y2020q2.afterRender=(s,root)=>{
     if(a==='confirm'){s.enabled=false;s.points=[];s.confirm=false;s.message='保护已关闭，还原点已删除，当前系统驱动未回退。';}
     if(a==='cancel')s.confirm=false;
     if(a==='delete'){s.points=[];s.message='还原点已删除，最大用量与当前驱动保持不变。';}
-    if(a==='create'&&s.enabled){s.points.push({id:s.next,label:'手动创建 #'+s.next++,size:1,driver:s.driver});trim(s);s.message='保存当前示例驱动快照；超出最大用量时移除最旧的点。';}
+    if(a==='applyQuota'){
+      const value=Number(s.quotaDraft);
+      if(!Number.isInteger(value)||value<1||value>20){s.message='请填 1 到 20 的整数。当前上限和还原点未改变。';return;}
+      const old=s.quota;
+      s.quota=value;
+      s.message=`上限从 ${old} GB 调到 ${value} GB。`+trim(s);
+    }
+    if(a==='create'&&s.enabled){
+      s.points.push({id:s.next,label:'手动创建 #'+s.next++,size:1,driver:s.driver});
+      s.message='已保存当前示例驱动快照。'+trim(s);
+    }
     if(a==='install'){s.driver='3.0';s.message='当前驱动改为3.0；已有还原点的快照保持不变。';}
     if(a==='restore'&&s.points.length){s.target=String(s.points[0].id);s.restore=true;}
-  },(s,k,v)=>{if(s.confirm)return;if(s.restore){if(k==='target'&&s.points.some(p=>String(p.id)===v))s.target=v;return;}if(k==='personal')s.personal=String(v);if(k==='quota'){s.quota=Math.round(number(v,1,20));trim(s);s.message='只调整空间上限；没有创造还原点或回退系统状态。';}});
-  function trim(s){while(s.points.reduce((sum,p)=>sum+p.size,0)>s.quota)s.points.shift();}
+  },(s,k,v)=>{if(s.confirm)return;if(s.restore){if(k==='target'&&s.points.some(p=>String(p.id)===v))s.target=v;return;}if(k==='personal')s.personal=String(v);if(k==='quota'){s.quotaDraft=String(v);s.message='上限尚未应用。若超出新上限，将从最旧的还原点开始清理。';}});
+  function trim(s){
+    const count=s.points.length,removed=[];
+    while(s.points.reduce((sum,p)=>sum+p.size,0)>s.quota)removed.push(s.points.shift().label);
+    const effect=removed.length?`因超出上限，已移除“${removed.join('”“')}”。还原点从 ${count} 个减至 ${s.points.length} 个。`:'未移除还原点。';
+    return effect+'当前驱动和个人文档未改变。';
+  }
 
   register(['y2026q35'],'快速访问入口与原文件夹分别变化','取消固定后检查原位置，再删除原文件夹，比较两种结果。',{
     exists:true,pinned:true,opened:false,message:'“复习资料”位于 D:\\资料；快速访问只保存导航入口。'
@@ -313,7 +332,7 @@ registry.y2020q2.afterRender=(s,root)=>{
   const {btn,field,select,table,output,coach,esc}=ui;
   const controls=html=>`<div class="lab-controls">${html}</div>`;
   const shell=(title,body)=>`<div class="lab-explorer lab-file-management"><header>${title}</header>${body}</div>`;
-  const validName=name=>!!name.trim()&&name.length<=255&&!/[\\/:*?"<>|\u0000-\u001f]/.test(name)&&!/[ .]$/.test(name)&&!/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name);
+  const validName=name=>!!name.trim()&&name.length<=255&&!/[\\/:*?"<>|\u0000-\u001f]/.test(name)&&!/[ .]$/.test(name)&&!/^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(name);
   const nameTaken=(files,name,except)=>files.some(f=>f.id!==except&&f.name.toLowerCase()===name.toLowerCase());
 
   const folders={
@@ -364,7 +383,7 @@ registry.y2020q2.afterRender=(s,root)=>{
       if(['all','invert','clear'].includes(a)){s.message='已更新选择，共 '+s.selected.length+' 项。';return;}
       if(a==='rename'||a==='new'){
         const target=chosen(s)[0];if(a==='rename'&&s.selected.length!==1)return;
-        if(!validName(s.name)){s.message='名称无效：检查空名称、禁用字符、保留名、末尾空格/句点与长度。';return;}
+        if(!validName(s.name)){s.message='名称无效：检查空名称、禁用字符、保留名（含 COM¹ 等带扩展名形式）、末尾空格/句点与长度。';return;}
         if(nameTaken(s.files,s.name,a==='rename'?target.id:null)){s.message='当前目录已有同名项目；原列表未改变。';return;}
         if(a==='new'){const id=s.nextId++;s.files.push({id,name:s.name,folder:true});s.selected=[id];s.anchor=id;s.message='已在 C:\\课程 新建文件夹，未创建文档。';}
         else{target.name=s.name;s.message='已改变选中项目的名称；其类型和内容未转换。';}

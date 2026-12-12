@@ -1,0 +1,602 @@
+[
+  {
+    "title": "信息技术基础与多媒体",
+    "items": [
+      {
+        "code": "一（一）",
+        "page": 15,
+        "summary": "掌握数据、信息、技术与社会的联系",
+        "targets": [
+          "y2025q23--point-0"
+        ]
+      },
+      {
+        "code": "一（二）",
+        "page": 15,
+        "summary": "掌握计算机概念、发展和应用，了解技术史、代表企业与国产计算机",
+        "targets": [
+          "y2026q1--point-8",
+          "y2025q21--point-4",
+          "y2026q18--point-4"
+        ]
+      },
+      {
+        "code": "一（三）",
+        "page": 15,
+        "summary": "掌握进制互换、编码及存储单位",
+        "targets": [
+          "y2026q41--point-0",
+          "merged-3--point-0",
+          "y2025q2--point-3"
+        ]
+      },
+      {
+        "code": "一（四）",
+        "page": 15,
+        "summary": "掌握系统组成、工作原理、微机分类与性能",
+        "targets": [
+          "merged-1",
+          "y2020q1",
+          "y2025q1"
+        ]
+      },
+      {
+        "code": "一（五）",
+        "page": 15,
+        "summary": "掌握多媒体要素、处理和系统组成，了解应用与编辑工具",
+        "targets": [
+          "y2026q4",
+          "y2024q32",
+          "syllabus-media-edit-export",
+          "syllabus-image-editing"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "计算思维",
+    "items": [
+      {
+        "code": "二（一）",
+        "page": 15,
+        "summary": "掌握计算思维的含义，了解日常应用",
+        "targets": [
+          "y2025q4--point-7"
+        ]
+      },
+      {
+        "code": "二（二）",
+        "page": 16,
+        "summary": "了解解题流程，掌握简单计算问题的求解",
+        "targets": [
+          "y2025q4--point-8",
+          "y2022q43",
+          "y2023q69"
+        ]
+      },
+      {
+        "code": "二（三）",
+        "page": 16,
+        "summary": "掌握算法基础及枚举、贪心和分治，了解复杂度和时空优化",
+        "targets": [
+          "syllabus-algorithm-strategies--point-8",
+          "y2026q6",
+          "y2022q33"
+        ]
+      },
+      {
+        "code": "二（四）",
+        "page": 16,
+        "summary": "掌握程序结构、流程图与伪代码，了解面向对象",
+        "targets": [
+          "y2026q5",
+          "y2026q42",
+          "y2025q24"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "操作系统与 Windows 10",
+    "items": [
+      {
+        "code": "三（一）",
+        "page": 16,
+        "summary": "掌握操作系统功能和分类，了解国产系统",
+        "targets": [
+          "y2024q6",
+          "y2026q7"
+        ]
+      },
+      {
+        "code": "三（二）",
+        "page": 16,
+        "summary": "掌握桌面、窗口、对话框、剪贴板与任务管理器操作",
+        "targets": [
+          "y2020q2",
+          "y2022q34",
+          "y2026q25",
+          "y2025q33",
+          "y2026q34"
+        ]
+      },
+      {
+        "code": "三（三）",
+        "page": 16,
+        "summary": "掌握文件与文件夹的概念和操作",
+        "targets": [
+          "syllabus-windows-paths",
+          "syllabus-windows-selection",
+          "syllabus-windows-search",
+          "y2020q3"
+        ]
+      },
+      {
+        "code": "三（四）",
+        "page": 16,
+        "summary": "掌握常用设置，了解画图、截图与录音",
+        "targets": [
+          "y2025q26",
+          "y2026q26",
+          "y2025q34"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "文档处理与 Word 2016",
+    "items": [
+      {
+        "code": "四（一）",
+        "page": 16,
+        "summary": "了解文档格式、处理工具及 WPS Office",
+        "targets": [
+          "syllabus-office-exchange"
+        ]
+      },
+      {
+        "code": "四（二）",
+        "page": 16,
+        "summary": "掌握编辑、视图、替换与多窗口操作",
+        "targets": [
+          "merged-5--point-9",
+          "syllabus-word-text-editing",
+          "y2025q48"
+        ]
+      },
+      {
+        "code": "四（三）",
+        "page": 16,
+        "summary": "掌握字符、段落、列表、分节、样式与页面排版",
+        "targets": [
+          "merged-7",
+          "syllabus-word-paragraph-spacing",
+          "y2020q61",
+          "y2023q52",
+          "y2021q56",
+          "y2022q70--point-4"
+        ]
+      },
+      {
+        "code": "四（四）",
+        "page": 16,
+        "summary": "掌握表格创建、排版、转换与计算",
+        "targets": [
+          "y2024q8",
+          "y2020q63",
+          "y2020q62"
+        ]
+      },
+      {
+        "code": "四（五）",
+        "page": 16,
+        "summary": "掌握图片、形状、截图、艺术字、SmartArt 与公式操作",
+        "targets": [
+          "merged-9",
+          "syllabus-word-screen-clipping",
+          "y2026q36",
+          "syllabus-word-smartart",
+          "y2023q7"
+        ]
+      },
+      {
+        "code": "四（六）",
+        "page": 17,
+        "summary": "掌握保护、打印、邮件合并、引用与审阅",
+        "targets": [
+          "y2022q71",
+          "syllabus-word-print-controls",
+          "y2025q36",
+          "merged-6",
+          "y2023q56"
+        ]
+      },
+      {
+        "code": "四（七）",
+        "page": 17,
+        "summary": "掌握协同编辑方法",
+        "targets": [
+          "syllabus-document-coauthor"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "电子表格与 Excel 2016",
+    "items": [
+      {
+        "code": "五（一）",
+        "page": 17,
+        "summary": "了解常用电子表格软件",
+        "targets": [
+          "syllabus-office-exchange--point-2",
+          "y2020q8--point-0"
+        ]
+      },
+      {
+        "code": "五（二）",
+        "page": 17,
+        "summary": "掌握工作簿、工作表、单元格、区域和数据清单",
+        "targets": [
+          "y2020q8",
+          "y2024q59"
+        ]
+      },
+      {
+        "code": "五（三）",
+        "page": 17,
+        "summary": "掌握工作表管理、行列、区域、输入、填充与批注",
+        "targets": [
+          "y2023q11",
+          "y2024q11",
+          "y2020q48",
+          "syllabus-worksheet-protection",
+          "y2022q61"
+        ]
+      },
+      {
+        "code": "五（四）",
+        "page": 17,
+        "summary": "掌握地址引用、公式输入与常见函数",
+        "targets": [
+          "merged-10",
+          "y2021q9",
+          "y2021q51",
+          "y2021q50",
+          "y2020q57"
+        ]
+      },
+      {
+        "code": "五（五）",
+        "page": 17,
+        "summary": "掌握数据与单元格格式、行列尺寸、套用和条件格式",
+        "targets": [
+          "y2020q47",
+          "y2022q66",
+          "y2024q59",
+          "y2020q52"
+        ]
+      },
+      {
+        "code": "五（六）",
+        "page": 17,
+        "summary": "掌握排序、筛选、分类汇总、合并计算、数据透视、导入及模拟分析",
+        "targets": [
+          "syllabus-excel-multikey-sort",
+          "y2026q51",
+          "y2020q58",
+          "y2023q57",
+          "y2024q67",
+          "y2021q47--point-7",
+          "syllabus-excel-whatif-table",
+          "y2021q58"
+        ]
+      },
+      {
+        "code": "五（七）",
+        "page": 17,
+        "summary": "掌握图表、迷你图的数据源与格式",
+        "targets": [
+          "y2020q59",
+          "y2025q51",
+          "syllabus-sparkline"
+        ]
+      },
+      {
+        "code": "五（八）",
+        "page": 17,
+        "summary": "掌握页面与打印设置",
+        "targets": [
+          "y2023q10"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "演示文稿与 PowerPoint 2016",
+    "items": [
+      {
+        "code": "六（一）",
+        "page": 17,
+        "summary": "了解演示文稿软件",
+        "targets": [
+          "y2020q10--point-5",
+          "syllabus-office-exchange--point-2"
+        ]
+      },
+      {
+        "code": "六（二）",
+        "page": 17,
+        "summary": "掌握视图和外观设置",
+        "targets": [
+          "y2020q10",
+          "y2020q53",
+          "y2020q11",
+          "y2020q54"
+        ]
+      },
+      {
+        "code": "六（三）",
+        "page": 17,
+        "summary": "掌握幻灯片与页内对象编辑、SmartArt 操作",
+        "targets": [
+          "y2024q12",
+          "y2020q12",
+          "y2021q10",
+          "y2025q53",
+          "y2022q72"
+        ]
+      },
+      {
+        "code": "六（四）",
+        "page": 17,
+        "summary": "掌握动画、链接、动作、切换与放映设置",
+        "targets": [
+          "merged-11",
+          "merged-12",
+          "y2023q13",
+          "y2026q55",
+          "y2023q35"
+        ]
+      },
+      {
+        "code": "六（五）",
+        "page": 18,
+        "summary": "掌握打印、共享、导出和选项设置",
+        "targets": [
+          "y2024q65",
+          "syllabus-ppt-output",
+          "y2024q46"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "数据库",
+    "items": [
+      {
+        "code": "七（一）",
+        "page": 18,
+        "summary": "掌握数据库系统、模型和关系运算，了解发展与常见产品",
+        "targets": [
+          "y2020q13",
+          "y2023q14",
+          "merged-20"
+        ]
+      },
+      {
+        "code": "七（二）",
+        "page": 18,
+        "summary": "掌握表操作和 SQL，了解数据库设计",
+        "targets": [
+          "merged-21",
+          "y2024q47",
+          "y2024q36",
+          "y2025q11"
+        ]
+      },
+      {
+        "code": "七（三）",
+        "page": 18,
+        "summary": "了解键值、列族、文档和图数据库",
+        "targets": [
+          "y2026q12"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "计算机网络与信息检索",
+    "items": [
+      {
+        "code": "八（一）",
+        "page": 18,
+        "summary": "掌握网络基础与体系结构，了解新技术和趋势",
+        "targets": [
+          "y2026q13",
+          "y2020q15",
+          "y2020q26",
+          "y2021q15",
+          "y2025q13",
+          "merged-13",
+          "syllabus-mobile-communication"
+        ]
+      },
+      {
+        "code": "八（二）",
+        "page": 18,
+        "summary": "了解互联网发展与接入，掌握地址、域名、Web 服务、浏览器和邮件",
+        "targets": [
+          "y2024q48",
+          "y2023q17",
+          "y2021q28",
+          "y2026q14",
+          "y2023q16",
+          "y2024q16"
+        ]
+      },
+      {
+        "code": "八（三）",
+        "page": 18,
+        "summary": "了解文件传输、远程登录、即时通信、影音与下载",
+        "targets": [
+          "y2022q15",
+          "y2023q18"
+        ]
+      },
+      {
+        "code": "八（四）",
+        "page": 18,
+        "summary": "了解网站、网页、制作工具、常见 HTML 标记和语法",
+        "targets": [
+          "y2020q16",
+          "y2026q38",
+          "y2020q36"
+        ]
+      },
+      {
+        "code": "八（五）",
+        "page": 18,
+        "summary": "掌握信息检索概念，了解基本流程",
+        "targets": [
+          "y2024q28",
+          "y2024q17"
+        ]
+      },
+      {
+        "code": "八（六）",
+        "page": 18,
+        "summary": "掌握自定义搜索、布尔、截词、位置和限制检索",
+        "targets": [
+          "y2026q28",
+          "y2024q17--point-4"
+        ]
+      },
+      {
+        "code": "八（七）",
+        "page": 18,
+        "summary": "掌握网页和社交媒体检索",
+        "targets": [
+          "y2024q17",
+          "y2025q38",
+          "y2021q18"
+        ]
+      },
+      {
+        "code": "八（八）",
+        "page": 18,
+        "summary": "掌握期刊、论文、专利、商标及数字资源平台检索",
+        "targets": [
+          "y2025q37",
+          "y2025q38"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "信息安全与伦理",
+    "items": [
+      {
+        "code": "九（一）",
+        "page": 19,
+        "summary": "掌握信息安全基础",
+        "targets": [
+          "y2026q16",
+          "y2024q49"
+        ]
+      },
+      {
+        "code": "九（二）",
+        "page": 19,
+        "summary": "了解常见应用，掌握密码、防火墙与反病毒概念",
+        "targets": [
+          "y2025q30",
+          "merged-15",
+          "y2020q28",
+          "merged-16",
+          "syllabus-windows-security"
+        ]
+      },
+      {
+        "code": "九（三）",
+        "page": 19,
+        "summary": "掌握网络礼仪、信息伦理、隐私保护与虚假信息辨别",
+        "targets": [
+          "y2020q20--point-8",
+          "y2026q30",
+          "y2021q18"
+        ]
+      },
+      {
+        "code": "九（四）",
+        "page": 19,
+        "summary": "了解法规和职业自律要求",
+        "targets": [
+          "y2020q20--point-4",
+          "y2026q30--point-2"
+        ]
+      },
+      {
+        "code": "九（五）",
+        "page": 19,
+        "summary": "了解自主可控要求及国产安全产品",
+        "targets": [
+          "y2025q30--point-6",
+          "y2026q18"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "新一代信息技术",
+    "items": [
+      {
+        "code": "十（一）",
+        "page": 19,
+        "summary": "掌握云、大数据、物联网、移动通信、AI、区块链、量子信息与元宇宙的概念",
+        "targets": [
+          "y2026q39",
+          "y2025q18",
+          "merged-19",
+          "syllabus-mobile-communication",
+          "y2020q30",
+          "merged-17",
+          "syllabus-quantum-basics",
+          "y2024q20"
+        ]
+      },
+      {
+        "code": "十（二）",
+        "page": 19,
+        "summary": "掌握技术特点，了解自然语言处理与计算机视觉的典型应用",
+        "targets": [
+          "y2020q30--point-7",
+          "y2025q20",
+          "merged-18",
+          "y2026q39",
+          "merged-17"
+        ]
+      },
+      {
+        "code": "十（三）",
+        "page": 19,
+        "summary": "了解数字经济、智能制造、智慧城市的应用、影响与趋势",
+        "targets": [
+          "y2025q18--point-9",
+          "merged-19--point-12",
+          "y2024q20--point-7"
+        ]
+      },
+      {
+        "code": "十（四）",
+        "page": 19,
+        "summary": "了解代表技术之间的关系",
+        "targets": [
+          "y2026q39--point-10",
+          "merged-19--point-2",
+          "y2024q20--point-4"
+        ]
+      }
+    ]
+  }
+]

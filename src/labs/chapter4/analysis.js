@@ -8,7 +8,7 @@
     first:'group',descending:true,rows:sortRows,message:'源记录还未排序。'
   },s=>office('Excel','数据 · 排序',select('first','主要关键字',s.first,[['group','班级优先'],['score','成绩优先']])+select('descending','成绩次序',String(s.descending),[['true','降序'],['false','升序']])+btn('确定排序','sort'),
     table(['学号','班级','成绩'],s.rows.map(row=>[row.id,row.group,row.score])))+output(esc(s.message))+
-    '<p class="core-caption">班级按一班、二班排列；主次条件均相同后，按学号升序打破同分。</p>',
+    '<p class="core-caption">班级按自定义序列“一班、二班”排列。主次条件均相同后，按学号升序打破同分。</p>',
     (s,a)=>{if(a!=='sort')return;const compare={group:(a,b)=>a.group===b.group?0:a.group==='一班'?-1:1,score:(a,b)=>(a.score-b.score)*(s.descending?-1:1)};const order=s.first==='group'?['group','score']:['score','group'];s.rows.sort((a,b)=>compare[order[0]](a,b)||compare[order[1]](a,b)||Number(a.id)-Number(b.id));s.message='已按'+(s.first==='group'?'班级→成绩':'成绩→班级')+'→学号排序，整条记录一起移动。';},(s,k,v)=>{s[k]=k==='descending'?v==='true':v;});
 
   register(['syllabus-excel-whatif-table'],'试代销量与单价，计算一组结果','B4=B2×B3；单变量只改变销量，双变量同时比较单价和销量。',{

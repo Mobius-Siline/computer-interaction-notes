@@ -5,7 +5,7 @@
   const {btn,field,select,table,output,coach,esc}=ui;
   const controls=html=>`<div class="lab-controls">${html}</div>`;
   const shell=(title,body)=>`<div class="lab-explorer lab-file-management"><header>${title}</header>${body}</div>`;
-  const validName=name=>!!name.trim()&&name.length<=255&&!/[\\/:*?"<>|\u0000-\u001f]/.test(name)&&!/[ .]$/.test(name)&&!/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name);
+  const validName=name=>!!name.trim()&&name.length<=255&&!/[\\/:*?"<>|\u0000-\u001f]/.test(name)&&!/[ .]$/.test(name)&&!/^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(name);
   const nameTaken=(files,name,except)=>files.some(f=>f.id!==except&&f.name.toLowerCase()===name.toLowerCase());
 
   const folders={
@@ -56,7 +56,7 @@
       if(['all','invert','clear'].includes(a)){s.message='已更新选择，共 '+s.selected.length+' 项。';return;}
       if(a==='rename'||a==='new'){
         const target=chosen(s)[0];if(a==='rename'&&s.selected.length!==1)return;
-        if(!validName(s.name)){s.message='名称无效：检查空名称、禁用字符、保留名、末尾空格/句点与长度。';return;}
+        if(!validName(s.name)){s.message='名称无效：检查空名称、禁用字符、保留名（含 COM¹ 等带扩展名形式）、末尾空格/句点与长度。';return;}
         if(nameTaken(s.files,s.name,a==='rename'?target.id:null)){s.message='当前目录已有同名项目；原列表未改变。';return;}
         if(a==='new'){const id=s.nextId++;s.files.push({id,name:s.name,folder:true});s.selected=[id];s.anchor=id;s.message='已在 C:\\课程 新建文件夹，未创建文档。';}
         else{target.name=s.name;s.message='已改变选中项目的名称；其类型和内容未转换。';}

@@ -88,8 +88,31 @@ const {btn,field,select,table,coach,output,esc}=ui;
 const controls=x=>`<div class="lab-controls">${x}</div>`;
 const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:3});
 const number=(v,min,max)=>String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max;
-function pcm(s){if(!number(s.rate,1,192000)||!number(s.duration,0.001,86400))return null;const bits=Number(s.depth),channels=Number(s.channels);if(![8,16,24,32].includes(bits)||![1,2].includes(channels))return null;if(!Number.isInteger(Number(s.rate)*Number(s.duration)))return null;return {bitrate:Number(s.rate)*bits*channels,bytes:Number(s.rate)*bits*channels*Number(s.duration)/8};}
-function samples(s){const rate=Number(s.sample),depth=Number(s.quant),frequency=Number(s.frequency),levels=2**depth;return Array.from({length:rate+1},(_,i)=>{const t=i/rate,raw=Math.sin(2*Math.PI*frequency*t),q=Math.round((raw+1)/2*(levels-1))/(levels-1)*2-1;return {t,raw,q};});}
+// Interpret the decimal interval before testing divisibility. A binary product
+// such as 44100 * 0.07 can otherwise be slightly greater than a whole sample.
+function pcm(s) {
+  const rate=String(s.rate).trim(),seconds=String(s.duration).trim();
+  if(!/^\d{1,6}$/.test(rate)||Number(rate)<1||Number(rate)>192000)return null;
+  if(!/^(?:\d{1,5}(?:\.\d{1,6})?|\.\d{1,6})$/.test(seconds))return null;
+  const [whole,fraction='']=seconds.split('.');
+  const micros=BigInt(whole||'0')*1000000n+BigInt(fraction.padEnd(6,'0'));
+  if(micros<1000n||micros>86400000000n)return null;
+  const bits=Number(s.depth),channels=Number(s.channels);
+  if(![8,16,24,32].includes(bits)||![1,2].includes(channels))return null;
+  const product=BigInt(rate)*micros;
+  if(product%1000000n!==0n)return null;
+  const frames=Number(product/1000000n);
+  return {bitrate:Number(rate)*bits*channels,bytes:frames*bits*channels/8,frames};
+}
+function samples(s){
+  const rate=Number(s.sample),depth=Number(s.quant),frequency=Number(s.frequency),levels=2**depth;
+  return Array.from({length:rate+1},(_,i)=>{
+    const t=i/rate;
+    const raw=(2*frequency*i)%rate===0?0:Math.sin(2*Math.PI*frequency*t);
+    const q=Math.round((raw+1)/2*(levels-1))/(levels-1)*2-1;
+    return {t,raw,q};
+  });
+}
 register(['y2024q32'],'采样取时间点，量化分幅度档，再计算PCM大小','拖动采样率和位深，看同一条波形如何被记录；另页计算真题中的音频数据量。',{
     mode:'wave',frequency:'3',sample:'16',quant:'3',rate:'44100',depth:'16',channels:'1',duration:'120'
   },s=>{
@@ -98,10 +121,10 @@ register(['y2024q32'],'采样取时间点，量化分幅度档，再计算PCM大
       body=controls(field('frequency',`原波频率：${s.frequency} Hz`,s.frequency,'range','min="1" max="12" step="1"')+select('sample','每秒采样点数',s.sample,[8,16,32,64].map(n=>[n,n+' 次/秒']))+select('quant','每个样本的量化位数',s.quant,[2,3,4,8].map(n=>[n,n+' bit：'+2**n+' 档'])))+
       `<svg class="ext-wave" viewBox="0 0 640 200" role="img" aria-label="1秒波形：平滑曲线是原波，圆点是量化样本，连线仅辅助观察"><path d="M20 100H620 M20 30V170" fill="none" stroke="#b8a9c0"/><polyline points="${line}" fill="none" stroke="#92759e" stroke-width="2"/><polyline points="${quant}" fill="none" stroke="#c34b91" stroke-width="2" stroke-dasharray="4 3"/>${dots.map(p=>`<circle cx="${20+p.t*600}" cy="${100-p.q*70}" r="3.5" fill="#a63877"/>`).join('')}</svg><p>横轴：0—1秒；纵轴：归一化幅度 −1—1。紫线为原波，粉点为样本，虚线仅连接样本帮助观察。</p>`+
       output(`每秒采样 ${s.sample} 次；每个样本 ${s.quant} bit，共 ${2**Number(s.quant)} 个量化档。${Number(s.sample)<=2*Number(s.frequency)?'本次采样率未高于信号最高频率的2倍，可能发生混叠，不能保证重建。':'对本例单频且带限的信号，采样率高于2倍信号频率；真实采集仍需抗混叠滤波等条件。'}`)+
-      table(['前6个样本时刻（秒）','采样幅度','量化后幅度'],dots.slice(0,6).map(p=>[p.t.toFixed(3),p.raw.toFixed(3),p.q.toFixed(3)]))+coach('为了看清差别，图中使用教学低频、少量样本和简化均匀量化；不是声卡真实ADC。增加采样率主要改变时间取点密度，增加位深主要细化幅度档位。末端t=1点用于画图，不重复计入“每秒采样点数”。');
+      table(['前6个样本时刻（秒）','采样幅度','量化后幅度'],dots.slice(0,6).map(p=>[p.t.toFixed(3),p.raw.toFixed(3),p.q.toFixed(3)]))+coach('本例在 −1 到 1 之间均匀分档，含两端。恰在中点时取较高档，所以三位量化的零值统一落在 +1/7，约 0.143。采用低频示意，实际转换器的档位约定可能不同。增加采样率主要改变时间取点密度，增加位深主要细化幅度档位。末端t=1点用于画图，不重复计入“每秒采样点数”。');
     }else{
-      const x=pcm(s);body=controls(field('rate','采样率（Hz）',s.rate,'number','min="1" max="192000"')+select('depth','每样本位数',s.depth,[8,16,24,32].map(n=>[n,n+' bit']))+select('channels','声道数',s.channels,[[1,'单声道：1'],[2,'双声道：2']])+field('duration','时长（秒）',s.duration,'number','min="0.001" max="86400"'))+
-      (x?`<div class="ext-metrics"><div><b>PCM数据码率</b><span>${fmt(x.bitrate)} bit/s</span></div><div><b>音频数据量</b><span>${fmt(x.bytes)} B</span></div><div><b>二进制容量</b><span>${fmt(x.bytes/1048576)} MiB</span></div></div>`+table(['计算步骤','本次代入'],[['每秒数据量',`${s.rate} × ${s.depth} × ${s.channels} = ${fmt(x.bitrate)} bit/s`],['乘以时间',`${fmt(x.bitrate)} × ${s.duration} = ${fmt(x.bytes*8)} bit`],['位换为字节',`${fmt(x.bytes*8)} ÷ 8 = ${fmt(x.bytes)} B`]]):output('请输入规定范围内的采样率与时长，时长应对应整数个采样点。'))+coach('计算固定样本宽度、未压缩PCM的音频数据，不计文件头等封装开销。kHz先乘1000换Hz，分钟先乘60换秒；不要直接用于MP3码率或MIDI事件文件。');
+      const x=pcm(s);body=controls(field('rate','采样率（Hz）',s.rate,'number','min="1" max="192000"')+select('depth','每样值存储位数',s.depth,[8,16,24,32].map(n=>[n,n+' bit']))+select('channels','声道数',s.channels,[[1,'单声道：1'],[2,'双声道：2']])+field('duration','时长（秒，最多六位小数）',s.duration,'number','min="0.001" max="86400" step="0.000001"'))+
+      (x?`<div class="ext-metrics"><div><b>PCM数据码率</b><span>${fmt(x.bitrate)} bit/s</span></div><div><b>音频数据量</b><span>${fmt(x.bytes)} B</span></div><div><b>二进制容量</b><span>${fmt(x.bytes/1048576)} MiB</span></div></div>`+table(['计算步骤','本次代入'],[['每声道样值数',`${fmt(x.frames)} 个`],['每秒数据量',`${esc(s.rate)} × ${Number(s.depth)} × ${Number(s.channels)} = ${fmt(x.bitrate)} bit/s`],['乘以时间',`${fmt(x.bitrate)} × ${esc(s.duration)} = ${fmt(x.bytes*8)} bit`],['位换为字节',`${fmt(x.bytes*8)} ÷ 8 = ${fmt(x.bytes)} B`]]):output('采样率填 1 到 192000 的整数。时长为 0.001 到 86400 秒，最多六位小数，需对应整数个采样点。'))+coach('计算固定样本宽度、未压缩PCM的音频数据，不计文件头等封装开销。kHz先乘1000换Hz，分钟先乘60换秒；不要直接用于MP3码率或MIDI事件文件。');
     }
     return controls(select('mode','观察内容',s.mode,[['wave','看采样与量化'],['pcm','计算PCM音频大小']]))+body;
   },()=>{});
@@ -146,12 +169,16 @@ window.NOTE_LABS.mediaMath={pcm,samples,parsePixels,runLength};
     const buffer=Math.max(0,s.downloaded-s.position),waiting=s.playing&&s.position>=s.downloaded&&s.position<30;
     return controls(select('rate','示例下载速度',s.rate,[[0,'0：断网'],[.5,'0.5：慢于播放'],[1,'1：等于播放'],[2,'2：快于播放']]))+
       `<div class="lab-stream-track"><div style="width:${s.downloaded/30*100}%"></div><i style="left:${s.position/30*100}%"></i></div>`+
-      controls(field('position','拖动播放头（秒）',s.position,'range','min="0" max="30" step="0.5"')+btn(s.playing?'暂停播放':'播放','play')+btn('推进1秒','tick'))+
+      controls(field('position','拖动播放头（秒）',s.position,'range','min="0" max="30" step="0.5"')+btn(s.position===30?'重新播放':s.playing?'暂停播放':'播放','play')+btn('推进1秒','tick'))+
       table(['状态','秒'],[['已下载到',s.downloaded.toFixed(1)],['播放到',s.position.toFixed(1)],['前方已缓冲',buffer.toFixed(1)]])+
-      output(`${s.position===30?'播放完毕':waiting?'等待下载':s.playing?'正在播放':'已暂停'}。${esc(s.message)}`)+
+      output(`${s.position===30?(s.skipped?'已定位到结尾':'播放完毕'):waiting?'等待下载':s.playing?'正在播放':'已暂停'}。${esc(s.message)}`)+
       '<p class="core-caption">本例只模拟从开头顺序下载；真实流媒体还可分段请求、切换码率。HTTPS保护传输，不能保证带宽充足或消除卡顿。</p>';
-  },(s,a)=>{if(a==='play'){if(s.position===30)s.position=0;s.playing=!s.playing;}if(a==='tick'){s.downloaded=Math.min(30,s.downloaded+s.rate);if(s.playing)s.position=Math.min(30,Math.max(s.position,Math.min(s.position+1,s.downloaded)));if(s.position===30)s.playing=false;s.message='位置、填充长度与缓冲均由同一时间状态计算。';}},
-    (s,k,v)=>{s[k]=k==='position'?number(v,0,30):Number(v);if(k==='position')s.message='播放头已移动；超过已下载位置时，前方可播放缓冲为0。';});
+  },(s,a)=>{if(a==='play'){if(s.position===30){s.position=0;s.playing=true;s.skipped=false;s.message='从头重新播放。';}else s.playing=!s.playing;}if(a==='tick'){s.downloaded=Math.min(30,s.downloaded+s.rate);if(s.playing)s.position=Math.min(30,Math.max(s.position,Math.min(s.position+1,s.downloaded)));if(s.position===30)s.playing=false;s.message='位置、填充长度与缓冲均由同一时间状态计算。';}},
+    (s,k,v)=>{s[k]=k==='position'?number(v,0,30):Number(v);if(k==='position'){
+      s.skipped=s.position===30;
+      if(s.skipped)s.playing=false;
+      s.message=s.skipped?'已停止。可从头重播。':'播放头已移动。超过下载位置时，前方可播放缓冲为 0。';
+    }});
 })();
 
 /* Focused image models: raw pixels and editing scope, not a file encoder or Photoshop. */

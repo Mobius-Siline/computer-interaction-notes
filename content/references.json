@@ -37,6 +37,18 @@
     [
       "Unicode：GB18030支持的编码范围（2001年资料，仅用于基础编码区别）",
       "https://www.unicode.org/L2/L2001/01314-FAQ-GB18030.htm"
+    ],
+    [
+      "成都信息工程大学 · GB2312 编码表",
+      "https://jszx.cuit.edu.cn/NewsCont.asp?id=20566&type=1009"
+    ],
+    [
+      "IETF · RFC 3629 UTF-8",
+      "https://www.rfc-editor.org/rfc/rfc3629.html"
+    ],
+    [
+      "Microsoft · Excel 函数的兼容版本",
+      "https://support.microsoft.com/en-gb/excel/compatibility-versions"
     ]
   ],
   "y2026q41": [
@@ -127,6 +139,10 @@
     [
       "Microsoft：Keyboard Input Overview",
       "https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input"
+    ],
+    [
+      "Microsoft · 菜单的选中状态与单选项",
+      "https://learn.microsoft.com/en-us/windows/win32/menurc/about-menus"
     ]
   ],
   "y2020q3": [
@@ -305,7 +321,7 @@
       "https://support.microsoft.com/en-us/word/training/find-and-replace-text-in-word"
     ],
     [
-      "find and replace text within an email message or item",
+      "Outlook 邮件 · 查找替换概念对照，不作 Word 命令依据",
       "https://support.microsoft.com/en-us/outlook/find-and-replace-text-within-an-email-message-or-item"
     ],
     [
@@ -435,7 +451,7 @@
       "https://support.microsoft.com/en-us/word/save-a-word-document-as-a-template"
     ],
     [
-      "file formats for saving documents",
+      "Word for Mac · 格式名称对照，Windows 版步骤见模板帮助",
       "https://support.microsoft.com/en-us/word/file-formats-for-saving-documents"
     ],
     [
@@ -843,16 +859,16 @@
   ],
   "y2020q48": [
     [
-      "Fill series",
-      "https://support.microsoft.com/en-us/excel/enter-a-series-of-numbers-dates-or-other-items"
-    ],
-    [
       "自动填充：数值样本与填充选项（含2016）",
       "https://support.microsoft.com/en-us/excel/get-started/fill-data-automatically-in-worksheet-cells"
     ],
     [
       "自定义序列：列表内容、建立和导入（含2016）",
       "https://support.microsoft.com/en-us/excel/create-or-delete-a-custom-list-for-sorting-and-filling-data"
+    ],
+    [
+      "新版与 Mac 版对照 · 序列概念，Windows 2016 步骤见前两项",
+      "https://support.microsoft.com/en-us/excel/enter-a-series-of-numbers-dates-or-other-items"
     ]
   ],
   "y2022q58": [
@@ -913,6 +929,10 @@
     [
       "MID function",
       "https://support.microsoft.com/en-us/excel/functions/mid-function"
+    ],
+    [
+      "Microsoft · 文本函数与兼容版本",
+      "https://support.microsoft.com/en-gb/excel/compatibility-versions"
     ]
   ],
   "y2020q57": [
@@ -943,6 +963,10 @@
     [
       "Microsoft：COUNTA计入空字符串与错误值",
       "https://support.microsoft.com/en-us/excel/functions/counta-function"
+    ],
+    [
+      "Microsoft · COUNTA 对空文本的计数",
+      "https://support.microsoft.com/en-gb/excel/functions/counta-function"
     ]
   ],
   "y2026q50": [
@@ -977,6 +1001,10 @@
     [
       "微软对象模型：Across表示逐行合并",
       "https://learn.microsoft.com/en-us/office/vba/api/excel.range.merge"
+    ],
+    [
+      "Microsoft · Excel 拆分与取消合并的区别",
+      "https://support.microsoft.com/en-us/excel/split-a-cell-in-excel"
     ]
   ],
   "y2020q52": [
@@ -1129,6 +1157,10 @@
     [
       "Microsoft：模板与母版分别解决什么问题（按正文所述版本条件使用）",
       "https://support.microsoft.com/en-us/powerpoint/understand-the-difference-between-powerpoint-templates-and-themes"
+    ],
+    [
+      "Microsoft · 保存当前主题",
+      "https://support.microsoft.com/en-us/powerpoint/create-your-own-theme-in-powerpoint"
     ]
   ],
   "y2020q54": [
@@ -1287,6 +1319,10 @@
     [
       "RFC5321 §§4.1.4、4.3：命令顺序与应答时序示例",
       "https://www.rfc-editor.org/rfc/rfc5321.html"
+    ],
+    [
+      "ISO · 7498:1984 出版记录",
+      "https://www.iso.org/standard/14252.html"
     ]
   ],
   "y2023q17": [
@@ -1313,6 +1349,14 @@
     [
       "IANA：IPv4地址空间的组播与保留范围",
       "https://www.iana.org/assignments/ipv4-address-space/"
+    ],
+    [
+      "RFC 1112 · IP 组播地址",
+      "https://www.rfc-editor.org/rfc/rfc1112.html"
+    ],
+    [
+      "RFC 919 · 受限广播",
+      "https://www.rfc-editor.org/rfc/rfc919.html"
     ]
   ],
   "y2023q47": [
@@ -1349,6 +1393,14 @@
     [
       "RFC1034 §§3、3.6：域名层级、记录集合与缓存",
       "https://www.rfc-editor.org/rfc/rfc1034.html"
+    ],
+    [
+      "WHATWG · URL 中的 IPv4 数值解析",
+      "https://url.spec.whatwg.org/#concept-ipv4-parser"
+    ],
+    [
+      "RFC 3986 · URI 主机语法",
+      "https://www.rfc-editor.org/rfc/rfc3986.html"
     ]
   ],
   "y2026q28": [
@@ -1371,6 +1423,14 @@
     [
       "Introduction to Information Retrieval：查准率与查全率",
       "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html"
+    ],
+    [
+      "Web of Science · 截词和通配符",
+      "https://webofscience.zendesk.com/hc/en-us/articles/25350084904721-Search-Rules"
+    ],
+    [
+      "EBSCO · 检索策略与位置运算符",
+      "https://about.ebsco.com/sites/default/files/acquiadam-assets/Top-Five-Searching-Strategies-Handout.pdf"
     ]
   ],
   "merged-14": [
@@ -1529,6 +1589,14 @@
     [
       "NIST：SHA-1与现代摘要算法适用边界",
       "https://csrc.nist.gov/projects/hash-functions/nist-policy-on-hash-functions"
+    ],
+    [
+      "NIST · 消息认证码",
+      "https://csrc.nist.gov/glossary/term/message_authentication_code"
+    ],
+    [
+      "NIST · DES 标准撤销公告",
+      "https://csrc.nist.gov/News/2005/Withdrawal-of-FIPS-46-3-FIPS-74-and-FIPS-81"
     ]
   ],
   "merged-16": [
@@ -1584,7 +1652,7 @@
     ],
     [
       "PostgreSQL 18 SELECT",
-      "https://www.postgresql.org/docs/current/sql-select.html"
+      "https://www.postgresql.org/docs/18/sql-select.html"
     ]
   ],
   "y2023q14": [
@@ -1667,6 +1735,22 @@
     [
       "司法部现行法规库：计算机软件保护条例2013修订",
       "https://xzfg.moj.gov.cn/front/law/detail?LawID=581"
+    ],
+    [
+      "民法典 · 第一千零三十二至一千零三十四条",
+      "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    ],
+    [
+      "网络安全法 · 2025 年修正，第十二至十三条",
+      "https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
+    ],
+    [
+      "省考试院 2027 年公告",
+      "https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&CID=1133&NewsID=7445"
+    ],
+    [
+      "省考试院 2026 年公告",
+      "https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&CID=1133&NewsID=7081"
     ]
   ],
   "y2026q18": [
@@ -1901,6 +1985,10 @@
     [
       "Microsoft：选择页眉中的背景图片",
       "https://support.microsoft.com/en-us/office/graphics-visuals/replace-or-delete-a-picture-in-microsoft-office"
+    ],
+    [
+      "Microsoft · 给指定节添加页面边框",
+      "https://support.microsoft.com/en-us/word/training/add-a-border-to-a-page"
     ]
   ],
   "y2023q7": [
@@ -1993,6 +2081,10 @@
     [
       "Microsoft：视频标牌框架与播放画面",
       "https://support.microsoft.com/en-us/powerpoint/training/add-format-and-record-video-in-powerpoint"
+    ],
+    [
+      "Microsoft · 开始方式和单击顺序的版本差异",
+      "https://support.microsoft.com/en-us/powerpoint/play-music-or-other-sounds-automatically-when-a-slide-appears"
     ]
   ],
   "merged-8": [
@@ -2025,7 +2117,7 @@
       "https://www.rfc-editor.org/rfc/rfc826.html"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2043,6 +2135,14 @@
     [
       "RFC9110 §3.3：客户与服务器角色随连接而定",
       "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3"
+    ],
+    [
+      "RFC 4291 · 地址与网络接口",
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ],
+    [
+      "RFC 1918 · 私有地址空间",
+      "https://www.rfc-editor.org/rfc/rfc1918.html"
     ]
   ],
   "y2025q13": [
@@ -2063,7 +2163,7 @@
       "https://www.cisco.com/site/us/en/learn/topics/small-business/what-is-an-access-point.html"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2411,6 +2511,10 @@
     [
       "Microsoft：打印工作表、选区或工作簿",
       "https://support.microsoft.com/en-us/excel/get-started/print-a-worksheet-or-workbook"
+    ],
+    [
+      "Microsoft · Excel 工作表的批注打印",
+      "https://support.microsoft.com/en-gb/excel/print-comments-and-notes-in-excel"
     ]
   ],
   "y2024q68": [
@@ -2439,7 +2543,7 @@
   ],
   "syllabus-document-coauthor": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2453,7 +2557,7 @@
   ],
   "syllabus-sparkline": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2461,13 +2565,13 @@
       "https://support.microsoft.com/en-us/excel/get-started/use-sparklines-to-show-data-trends"
     ],
     [
-      "Microsoft：迷你图范围、编辑和坐标轴；当前页版本列表不含2016，细项保留原生核验",
+      "Microsoft · 迷你图范围与坐标轴（2026-12-12 核对，列表含 Excel 2016，旧构建界面需另核）",
       "https://support.microsoft.com/en-us/excel/analyze-trends-in-data-using-sparklines"
     ]
   ],
   "syllabus-quantum-basics": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2489,11 +2593,15 @@
     [
       "NIST：纠缠不允许超光速可控通信（§2.9）",
       "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51022"
+    ],
+    [
+      "IBM Quantum · 量子信息的限制与不可克隆",
+      "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information"
     ]
   ],
   "syllabus-mobile-communication": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2503,7 +2611,7 @@
   ],
   "syllabus-office-exchange": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2521,11 +2629,15 @@
     [
       "Microsoft：Word键盘快捷方式",
       "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+    ],
+    [
+      "Microsoft · 恢复较早版本的 Word 文档",
+      "https://support.microsoft.com/en-us/word/recover-an-earlier-version-of-a-word-file"
     ]
   ],
   "syllabus-ppt-output": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2549,13 +2661,25 @@
       "https://support.microsoft.com/en-us/powerpoint/package-a-presentation-for-cd-or-usb-flash-drive"
     ],
     [
-      "Microsoft：PDF转换编辑及版式限制（含2016）",
+      "Microsoft · 在 Word 中打开 PDF 的转换限制，仅作后续编辑旁证",
       "https://support.microsoft.com/en-us/word/training/edit-a-pdf"
+    ],
+    [
+      "Microsoft · 创建并在 Word 中编辑讲义",
+      "https://support.microsoft.com/en-us/powerpoint/edit-or-print-powerpoint-handouts-in-word"
+    ],
+    [
+      "Microsoft · 标记为最终状态的作用",
+      "https://support.microsoft.com/en-us/office/collab-files/help-prevent-changes-to-a-final-version-of-a-file"
+    ],
+    [
+      "Microsoft · Office 连接云服务的支持周期",
+      "https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/microsoft-365-services-connectivity"
     ]
   ],
   "syllabus-worksheet-protection": [
     [
-      "山东省2026年专升本公共基础课考试要求",
+      "历史对照 · 山东省2026年专升本公共基础课考试要求",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2635,7 +2759,7 @@
       "https://support.microsoft.com/en-us/excel/calculate-multiple-results-by-using-a-data-table"
     ],
     [
-      "微软：方案切换机制与两输入示例（当前页面标注2021及以后；沿用传统桌面机制）",
+      "Microsoft · 方案切换与两输入示例（2026-12-12 核对，适用列表含 Excel 2016）",
       "https://support.microsoft.com/en-us/excel/switch-between-various-sets-of-values-by-using-scenarios"
     ]
   ],
@@ -2709,8 +2833,20 @@
       "https://html.spec.whatwg.org/multipage/tables.html"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
+    ],
+    [
+      "WHATWG · 不符合现行规范的元素",
+      "https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features"
+    ],
+    [
+      "WHATWG · 表题与单元格",
+      "https://html.spec.whatwg.org/multipage/tables.html#the-caption-element"
+    ],
+    [
+      "WHATWG · 表单",
+      "https://html.spec.whatwg.org/multipage/forms.html#the-form-element"
     ]
   ],
   "y2025q4": [
@@ -2743,7 +2879,7 @@
   ],
   "syllabus-windows-paths": [
     [
-      "山东省2026年考试要求：计算机部分，第15—19页",
+      "历史对照 · 山东省2026年考试要求：计算机部分，第15—19页",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2777,7 +2913,7 @@
   ],
   "syllabus-windows-selection": [
     [
-      "山东省2026年考试要求：计算机部分，第15—19页",
+      "历史对照 · 山东省2026年考试要求：计算机部分，第15—19页",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -2795,7 +2931,7 @@
   ],
   "syllabus-windows-search": [
     [
-      "山东省2026年考试要求：计算机部分，第15—19页",
+      "历史对照 · 山东省2026年考试要求：计算机部分，第15—19页",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3033,6 +3169,10 @@
     [
       "Microsoft：Add or delete bookmarks in a Word document or Outlook message",
       "https://support.microsoft.com/en-us/word/add-or-delete-bookmarks-in-a-word-document-or-outlook-message"
+    ],
+    [
+      "Microsoft · 题注中包含章节号",
+      "https://support.microsoft.com/en-gb/word/add-chapter-numbers-to-captions-in-word"
     ]
   ],
   "y2022q55": [
@@ -3163,6 +3303,14 @@
     [
       "Microsoft：SmartArt逐个动画及效果选项（含2016）",
       "https://support.microsoft.com/en-us/powerpoint/animate-your-smartart-graphic"
+    ],
+    [
+      "Microsoft · SmartArt 转形状后的编辑限制",
+      "https://support.microsoft.com/en-gb/powerpoint/convert-your-smartart-graphic-into-shapes"
+    ],
+    [
+      "Microsoft · PowerPoint 表格局部动画",
+      "https://support.microsoft.com/en-us/powerpoint/i-want-to-animate-individual-cells-rows-or-columns-in-my-table"
     ]
   ],
   "merged-12": [
@@ -3173,7 +3321,7 @@
   ],
   "y2026q13": [
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3187,7 +3335,7 @@
   ],
   "y2020q15": [
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3205,7 +3353,7 @@
       "https://www.internetsociety.org/internet/history-internet/brief-history-internet/"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3243,7 +3391,7 @@
   ],
   "y2022q15": [
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3265,6 +3413,10 @@
     [
       "MDN：媒体缓冲、跳转与时间范围",
       "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges"
+    ],
+    [
+      "RFC 1939 · POP3 事务与更新阶段",
+      "https://www.rfc-editor.org/rfc/rfc1939.html"
     ]
   ],
   "y2024q16": [
@@ -3273,7 +3425,7 @@
       "https://www.rfc-editor.org/rfc/rfc5321.html"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3289,6 +3441,10 @@
     [
       "WHATWG URL Standard：绝对/相对地址和主机",
       "https://url.spec.whatwg.org/"
+    ],
+    [
+      "WHATWG · 图像映射",
+      "https://html.spec.whatwg.org/multipage/image-maps.html#image-maps"
     ]
   ],
   "y2026q38": [
@@ -3315,7 +3471,7 @@
       "https://help.x.com/en/using-x/x-advanced-search"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3325,7 +3481,7 @@
   ],
   "y2025q37": [
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3343,7 +3499,7 @@
       "https://www.wipo.int/en/web/global-brand-database"
     ],
     [
-      "山东省2026年专升本考试要求：计算机网络与信息检索",
+      "历史对照 · 山东省2026年专升本考试要求：计算机网络与信息检索",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ]
   ],
@@ -3355,7 +3511,7 @@
   ],
   "y2026q4": [
     [
-      "2026山东专升本考试要求：计算机一（五）多媒体范围",
+      "历史对照 · 2026山东专升本考试要求：计算机一（五）多媒体范围",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ]
   ],
@@ -3433,7 +3589,7 @@
       "https://csrc.nist.gov/glossary/term/intrusion_prevention_system"
     ],
     [
-      "2026山东专升本官方考纲：信息安全与社会责任第五项",
+      "历史对照 · 2026山东专升本官方考纲：信息安全与社会责任第五项",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3481,6 +3637,10 @@
     [
       "Microsoft：备份与恢复应对勒索",
       "https://learn.microsoft.com/en-us/security/ransomware/protect-against-ransomware-phase1"
+    ],
+    [
+      "Microsoft Defender · 行为监测",
+      "https://learn.microsoft.com/en-us/defender-endpoint/behavior-monitor"
     ]
   ],
   "syllabus-windows-security": [
@@ -3507,6 +3667,14 @@
     [
       "Microsoft：Windows更新及支持条件",
       "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-update-faq"
+    ],
+    [
+      "NIST SP 800-63B-4 · 密码要求 3.1.1.2",
+      "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ],
+    [
+      "Microsoft · IE11 桌面应用支持范围",
+      "https://learn.microsoft.com/en-us/lifecycle/announcements/internet-explorer-11-end-of-support"
     ]
   ],
   "y2026q30": [
@@ -3517,6 +3685,10 @@
     [
       "网信办：标识办法适用范围及规则解读",
       "https://www.cac.gov.cn/2025-03/14/c_1743654685896173.htm"
+    ],
+    [
+      "省考试院 2027 年公告",
+      "https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&CID=1133&NewsID=7445"
     ]
   ],
   "merged-18": [
@@ -3527,6 +3699,10 @@
     [
       "Azuma原论文：AR的经典技术定义（§1.2）",
       "https://www.ronaldazuma.com/papers/ARpresence.pdf"
+    ],
+    [
+      "Microsoft · 混合现实与虚实连续谱",
+      "https://learn.microsoft.com/en-us/windows/mixed-reality/discover/mixed-reality"
     ]
   ],
   "y2025q18": [
@@ -3537,6 +3713,10 @@
     [
       "NIST大数据工作组参考架构：采集、准备、分析与可视化",
       "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-6r2.pdf"
+    ],
+    [
+      "NIST · 大数据特征与分析要求",
+      "https://csrc.nist.gov/glossary/term/big_data"
     ]
   ],
   "merged-17": [
@@ -3553,6 +3733,14 @@
     [
       "OECD 2024说明：知识驱动方法及训练与推断",
       "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf"
+    ],
+    [
+      "Microsoft · 检测图中物体并定位",
+      "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-object-detection"
+    ],
+    [
+      "Microsoft · 自然语言处理的应用",
+      "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing"
     ]
   ],
   "y2026q45": [
@@ -3625,30 +3813,42 @@
     [
       "Microsoft SQL Server：列存储索引的定义（关系数据的物理列存）",
       "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview?view=sql-server-ver17"
+    ],
+    [
+      "MongoDB · 多文档事务的范围与读写配置",
+      "https://www.mongodb.com/docs/manual/core/transactions/"
+    ],
+    [
+      "Neo4j · 关系、遍历与事务",
+      "https://neo4j.com/docs/getting-started/whats-neo4j/"
     ]
   ],
   "y2024q47": [
     [
       "PostgreSQL 18 CREATE TABLE",
-      "https://www.postgresql.org/docs/current/sql-createtable.html"
+      "https://www.postgresql.org/docs/18/sql-createtable.html"
     ],
     [
       "PostgreSQL 18 Character Types",
-      "https://www.postgresql.org/docs/current/datatype-character.html"
+      "https://www.postgresql.org/docs/18/datatype-character.html"
     ],
     [
       "Microsoft SQL Server Add Columns to a Table",
       "https://learn.microsoft.com/en-us/sql/relational-databases/tables/add-columns-to-a-table-database-engine?view=sql-server-ver17"
+    ],
+    [
+      "SQLite · 类型亲和性与类型名括号中的数字",
+      "https://www.sqlite.org/datatype3.html#determination_of_column_affinity"
     ]
   ],
   "y2025q12": [
     [
       "PostgreSQL 18 INSERT",
-      "https://www.postgresql.org/docs/current/sql-insert.html"
+      "https://www.postgresql.org/docs/18/sql-insert.html"
     ],
     [
       "PostgreSQL 18 Lexical Structure",
-      "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+      "https://www.postgresql.org/docs/18/sql-syntax-lexical.html"
     ]
   ],
   "y2026q42": [
@@ -3679,7 +3879,7 @@
   ],
   "syllabus-algorithm-strategies": [
     [
-      "山东省教育招生考试院：2026计算机考试要求（二、计算思维；典型策略为概括要求）",
+      "历史对照 · 山东省教育招生考试院：2026计算机考试要求（二、计算思维；典型策略为概括要求）",
       "https://www.sdzk.cn/Floadup/file/20251129/6389999945835892448300421.pdf"
     ],
     [
@@ -3711,6 +3911,32 @@
     [
       "微软：文本分列向导（含Excel 2016）",
       "https://support.microsoft.com/en-us/excel/get-started/split-text-into-different-columns-with-the-convert-text-to-columns-wizard"
+    ],
+    [
+      "Microsoft · 导入外部数据",
+      "https://support.microsoft.com/en-us/excel/connect-to-import-external-data"
+    ],
+    [
+      "Microsoft · 管理数据连接",
+      "https://support.microsoft.com/en-us/excel/create-edit-and-manage-connections-to-external-data"
+    ]
+  ],
+  "y2022q39": [
+    [
+      "中央网信办 · 2002 年电子政务建设指导意见",
+      "https://www.cac.gov.cn/2002-08/06/c_1112139134.htm"
+    ]
+  ],
+  "y2026q1": [
+    [
+      "西安科技大学 · 辅助教学与管理教学",
+      "https://cfd.xust.edu.cn/info/1013/1466.htm"
+    ]
+  ],
+  "y2022q59": [
+    [
+      "Microsoft · Excel 的 1900 年日期兼容处理",
+      "https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year"
     ]
   ]
 }

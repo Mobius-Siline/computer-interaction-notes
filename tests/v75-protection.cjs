@@ -1,7 +1,8 @@
 // Exact v75 -> formal v74 inverse for historical guards only. Complete approved
 // values must match; unknown fields/entries remain live for baseline assertions.
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const base=require('./network-v74-protection.json'),root=path.resolve(__dirname,'..');
+const assert=require('node:assert/strict');
+const {fileToV75}=require('./v77-protection.cjs');
+const base=require('./network-v74-protection.json');
 const hash=value=>require('node:crypto').createHash('sha256').update(JSON.stringify(value)).digest('hex');
 function restore(value,change,label){
  assert.equal(hash(value),change.afterHash,'v75 '+label+' after');
@@ -49,6 +50,6 @@ function projectFileToV74(file,bytes){
  if(file==='site.config.json'){assert.equal(value.version,75,'v75 exact release');result=restore(value,base.delta.config,'config');assert.equal(result.version,74);}
  return file==='content/chapter6.json'?chapter6Bytes(result):JSON.stringify(result,null,2)+'\n';
 }
-const fileToV74=file=>projectFileToV74(file,fs.readFileSync(path.join(root,file)));
-const searchToV74=()=>searchEntriesToV74(JSON.parse(fs.readFileSync(path.join(root,'generated/search-index.json'))));
+const fileToV74=file=>projectFileToV74(file,fileToV75(file));
+const searchToV74=()=>searchEntriesToV74(JSON.parse(fileToV75('generated/search-index.json')));
 module.exports={base,noteToV74,fileToV74,searchToV74,projectFileToV74,searchEntriesToV74,chapter6Bytes};

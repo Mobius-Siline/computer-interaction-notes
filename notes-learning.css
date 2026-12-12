@@ -96,3 +96,100 @@
 .note-demo-limits .note-prose-block { margin:6px 0; }
 .boundary .note-prose-block { margin:6px 0 0; }
 .note-lab .lab-demo-limits b { display:block; font-size:15px; margin-bottom:6px; color:#654b68; }
+
+/* Syllabus order and textbook order serve different reading paths. */
+.home-page .home-intro { padding: 30px 32px 24px; border-radius: 16px; }
+.home-page .home-intro h1 { font-size: clamp(32px,7vw,54px); }
+.home-intro .chapter-meta, .chapter-intro .chapter-meta, .brand-copy small { color: #626a79; }
+.home-intro .chapter-meta { margin-top: 14px; padding-top: 12px; }
+.home-page .discovery-search { margin: 14px 0; }
+.home-page .home-catalogue { border-radius: 16px; }
+.exam-guide { margin: 14px 0; padding: 20px 22px 8px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.guide-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.guide-heading h2 { font-size: 22px; }
+.guide-heading a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; color: var(--accent); }
+.guide-highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin: 10px 0; }
+.guide-highlights a { display: grid; align-content: start; gap: 6px; padding: 14px 12px; border-radius: 10px; line-height: 1.5; background: #f3f1fc; color: #5242a0; }
+.guide-highlights a:nth-child(2) { background: #edf8f4; color: #1b644e; }
+.guide-highlights a:nth-child(3) { background: #fcf0f4; color: #953b59; }
+.guide-highlights small { font-size: 12px; font-weight: 650; }
+.guide-highlights strong { font-size: 15px; color: var(--ink); }
+.guide-highlights span { font-size: 13px; color: #525b68; }
+.guide-highlights a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.exam-guide a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#syllabus summary { font-size: 15px; font-weight: 650; cursor: pointer; padding: 12px 0; min-height: 46px; line-height: 1.6; }
+#syllabus summary small { color: #665774; font-weight: 500; margin-left: .6em; white-space: nowrap; }
+#syllabus > summary { color: var(--accent); }
+#syllabus p { margin: 0 0 6px; color: #555e6d; font-size: 14px; line-height: 1.75; }
+#syllabus details { border-top: 1px solid var(--line); }
+#syllabus ol { list-style: none; padding: 0; margin: 0; }
+#syllabus li { background: #f8f8fb; border-radius: 10px; padding: .75rem 1rem; margin: 0 0 .9rem; }
+#syllabus li p { font-size: 15px; color: var(--ink); }
+#syllabus li a { display: block; color: #504696; padding: 8px 0; line-height: 1.6; font-size: 14px; overflow-wrap: anywhere; }
+#syllabus li a span { color: #586174; font-size: 12px; margin-right: .65em; white-space: nowrap; }
+.anchor-notice { padding: .7rem; margin: 0 0 12px; background: var(--warm-soft); color: #744000; line-height: 1.6; }
+.learning-toolbar a { display: inline-flex; min-height: 44px; align-items: center; }
+.learning-toolbar { row-gap: 0; }
+.note-structured-point .note-prose-block, .note-structured-point [data-source-field] { overflow-wrap: anywhere; }
+[data-strategy-result] { display: block; }
+@media(max-width:670px) {
+  .home-page .home-intro { padding: 22px 18px 16px; }
+  .home-page .home-intro > p:not(.chapter-kicker) { margin-top: 12px; line-height: 1.7; font-size: 14px; }
+  .home-page .chapter-meta { gap: 6px 10px; }
+  .home-page .chapter-meta span::before { margin-right: 3px; }
+  .guide-highlights { grid-template-columns: minmax(0,1fr); margin: 7px 0 2px; gap: 6px; }
+  .guide-highlights a { grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 6px; padding: 9px 12px; }
+  .guide-highlights small { grid-area: 1 / 2 / 2 / 3; }
+  .guide-highlights span { grid-column: 1/-1; }
+  .guide-heading h2 { font-size: 18px; }
+  .guide-heading a { font-size: 12px; }
+  .exam-guide { padding: 10px 12px 4px; }
+  .guide-highlights strong { font-size: 14px; }
+  #syllabus li { padding: .7rem; }
+  #syllabus li a { min-height: 44px; padding: 10px 0; }
+  .home-page .home-catalogue { padding: 18px 14px; }
+}
+@media(max-width:355px) {
+  .site-header { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-copy strong { font-size: 13px; }
+  .guide-highlights a { display: flex; align-items: flex-start; flex-direction: column; }
+}
+
+[data-lab="y2025q2"] .lab-glyph{display:block;height:auto;min-height:1.6em;padding:.3em;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
+[data-preview-value] .lab-output{overflow-wrap:anywhere}
+[data-lab="y2026q41"] .lab-radix :is(code,strong){white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+.word-window-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;padding:.8rem;background:#e9edf4;color:#22384e}
+.word-window-guide section,.tab-example,.width-example{padding:.9rem;background:#fff;border:1px solid #c5d0dc;border-radius:10px;overflow-wrap:anywhere}
+.word-window-guide section.is-current{border:2px solid #36699e}
+.word-window-guide section p{margin:.5rem 0;padding:.5rem;background:#eef4fb}
+.word-window-guide section[data-word-snapshot] p{background:#fbf0df}
+.tab-steps{padding:.8rem;background:#f4f6fb;color:#253b57}
+.tab-steps p{display:grid;grid-template-columns:6em auto 1fr;margin:0;font-variant-numeric:tabular-nums;line-height:2}
+.tab-steps.decimal p{grid-template-columns:6em 3em 1fr}
+.tab-steps.decimal span:nth-child(2){text-align:right}
+.tab-steps.with-bar span:first-child{border-right:2px solid #29445b}
+.width-example div{width:4em;font-size:1.4rem;line-height:1.8;background:#e8effa;color:#284363;margin:.4rem 0}
+.width-example .spread{display:flex;justify-content:space-between}
+
+/* Keep every thumbnail visible while comparing discontiguous selections. */
+.note-lab .core-thumbnails {flex-wrap:wrap}
+.note-lab .core-thumbnails button {flex:1 1 115px;min-width:0;max-width:175px;white-space:normal;overflow-wrap:anywhere}
+
+.home-page .brand-copy{display:grid}
+.home-page .chapter-meta a{font-weight:700;color:#5046a2;text-decoration:underline;text-underline-offset:4px}
+#browse-notes,.exam-guide,#browse-comparisons{scroll-margin-top:1rem}
+@media(max-width:700px){
+  .home-page .brand-copy strong{font-size:13px}
+  .home-page .brand-copy small{display:none}
+  .home-page .brand{gap:7px}
+  .home-page .site-header{gap:8px}
+  .home-page .chapter-meta{gap:8px 12px}
+  .home-page .chapter-meta a{padding-block:10px;margin-block:-10px}
+}
+@media(max-width:349px){
+  .home-page .brand-mark{display:none}
+  .home-page .chapter-meta{gap:8px}
+}

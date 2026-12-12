@@ -28,7 +28,7 @@ module.exports = function discovery(notes, chapters, topics, demos={}, reference
   const learningText=(note,field)=>text(presentation.parts(note,field).filter(part=>part.role!=='demo').map(part=>part.text).join(''));
   const demoText=note=>text([...note.points.map((_,i)=>'point-'+i),'boundary','trigger'].flatMap(field=>presentation.parts(note,field).filter(part=>part.role==='demo').map(part=>part.text)).join(' '));
   const groupTitle=(note,i)=>(note.pointGroups||[]).find(group=>group.indices.includes(i))?.title||'';
-  const index=notes.map(note=>({id:note.id,kind:'note',chapter:note.chapter,chapterTitle:chapters.find(c=>c.number===note.chapter).title,title:note.title,aliases:note.searchAliases||[],fields:[
+  const index=notes.map(note=>({id:note.id,kind:'note',sourceKeys:note.sources.map(s=>`${s.year}-${s.q}`),chapter:note.chapter,chapterTitle:chapters.find(c=>c.number===note.chapter).title,title:note.title,aliases:note.searchAliases||[],fields:[
     {anchor:`${note.id}--conclusion`,title:'核心结论',text:text(note.conclusion)},
     ...note.points.map((p,i)=>({anchor:`${note.id}--point-${i}`,title:presentation.pointMeta(note,i).title||groupTitle(note,i)||'相关内容',aliases:[presentation.pointMeta(note,i).navigationLabel||'',groupTitle(note,i)].filter(Boolean),text:learningText(note,'point-'+i)})),
     ...(learningText(note,'boundary')?[{anchor:`${note.id}--boundary`,title:'易错边界',text:learningText(note,'boundary')}]:[]),
@@ -39,5 +39,12 @@ module.exports = function discovery(notes, chapters, topics, demos={}, reference
     ...(demos[note.id]?[{anchor:`${note.id}--demo`,title:demos[note.id].title,text:demos[note.id].task}]:[])
   ]}));
   index.push(...topics.map(t=>({id:t.id,kind:'comparison',title:t.title,aliases:t.tags||[],fields:[{anchor:`compare-${t.id}`,text:[t.intro,...t.rows.flatMap(r=>r.cells)].join(' ')}]})));
+  // Keep only alternate labels. The title is already indexed and displayed.
+  for(const entry of index)for(const field of entry.fields){
+    if(!field.aliases)continue;
+    const other=[...new Set(field.aliases)].filter(a=>a!==field.title);
+    if(other.length)field.aliases=other;
+    else delete field.aliases;
+  }
   return {comparisons,navigation,index};
 };

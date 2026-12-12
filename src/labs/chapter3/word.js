@@ -12,9 +12,32 @@ register(['y2022q54'],'把邀请语变成弧形艺术字','修改文字、弯曲
 register(['y2022q55'],'插入脚注，看引用标记与说明对应','选择正文位置插入脚注，删引用标记后观察自动重编号。',{active:0,refs:[],selectedRef:null},s=>
     office('Word','引用',btn('插入脚注','insert'),paper([0,1,2].map(n=>`<p>${btn(['数字化将信息编码。','压缩可减少数据量。','传输需要考虑时序。'][n],'select',n,`class="lab-text-select ${s.active===n?'lab-selected':''}"`)}${s.refs.includes(n)?`<sup>${btn(String(s.refs.indexOf(n)+1),'selectRef',n,`aria-label="选择脚注引用标记${s.refs.indexOf(n)+1}" aria-pressed="${s.selectedRef===n}"`)}</sup>`:''}</p>`).join('')+`<div class="lab-footnotes">${s.refs.map((n,i)=>`<p>${i+1}　${['信息表示为离散的编码数据。','无损可精确恢复，有损不保证。','实时媒体需要控制时延与抖动。'][n]}</p>`).join('')||'页底说明区'}</div>`))+`<div class="lab-controls">${btn('模拟键盘：Delete 删除所选引用','deleteRef','',s.selectedRef===null?'disabled':'')}</div>`+coach('先点正文确定插入位置。单击上标只选择引用标记，再按Delete删除对应脚注，其余编号重新排列。'),
     (s,a,v)=>{if(a==='select')s.active=Number(v);if(a==='insert'&&!s.refs.includes(s.active))s.refs.push(s.active);if(a==='selectRef')s.selectedRef=Number(v);if(a==='deleteRef'&&s.selectedRef!==null){s.refs=s.refs.filter(n=>n!==s.selectedRef);s.selectedRef=null;}s.refs.sort((a,b)=>a-b);});
-register(['y2022q69'],'源表改了，Word会不会跟着变','切换链接与嵌入，修改Excel源值后刷新Word中的数据。',{source:898,word:898,mode:'link',path:true},s=>
-    `<div class="lab-linked-apps">${office('Excel','数据','<span>销售汇总.xlsx</span>',field('source','产品1 · 总销量',s.source,'number','min="0" max="99999"'))}${office('Word','链接的Excel对象','<span>年度销售报告</span>',paper(`<h4>年度销售报告</h4>${table(['产品','销量'],[['产品1',s.word]])}<small>${s.mode==='link'?'链接对象':'嵌入副本'}</small>`))}</div><div class="lab-controls">${btn('模拟对象右键：更新链接','refresh')}${select('mode','粘贴方式',s.mode,[['link','粘贴链接'],['embed','嵌入副本']])}${btn(s.path?'模拟源文件移走':'恢复源文件','path')}</div>${output(!s.path&&s.mode==='link'?'源路径失效，无法取得新数据。':s.mode==='embed'?'这是独立副本；修改源表不会同步。':'链接已建立。修改源值后点“更新链接”；真实Word也可能提示允许更新。')}`,
-    (s,a)=>{if(a==='path')s.path=!s.path;if(a==='refresh'&&s.path&&s.mode==='link')s.word=s.source;},(s,k,v)=>{s[k]=k==='source'?number(v,0,99999):v;if(k==='mode')s.word=s.source;});
+const validSales=v=>String(v).trim()!==''&&Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=99999;
+register(['y2022q69'],'源表改了，Word会不会跟着变','切换链接与嵌入，修改 Excel 源销量后刷新 Word。切换方式表示重新粘贴一次。',{
+  source:'898',word:898,mode:'link',path:true,message:'修改销量后更新链接，观察 Word 中的缓存。'
+},s=>
+  `<div class="lab-linked-apps">${office('Excel','数据','<span>销售汇总.xlsx</span>',field('source','产品1 · 总销量',s.source,'number','min="0" max="99999" step="1"'))}${office('Word',s.mode==='link'?'链接的 Excel 对象':'嵌入的 Excel 副本','<span>年度销售报告</span>',paper(`<h4>年度销售报告</h4>${table(['产品','销量'],[['产品1',s.word]])}<small>${s.mode==='link'?'链接对象':'嵌入副本'}</small>`))}</div>
+   <div class="lab-controls">${btn('模拟对象右键：更新链接','refresh')}${select('mode','粘贴方式',s.mode,[['link','粘贴链接'],['embed','嵌入副本']])}${btn(s.path?'模拟源文件移走':'恢复源文件','path')}</div>${output(esc(s.message))}`,
+  (s,a)=>{
+    if(a==='path'){
+      s.path=!s.path;
+      s.message=s.path?'源路径已恢复，原显示值仍在。':'源文件已移走，链接不能更新，嵌入副本独立保留。';
+    }
+    if(a!=='refresh')return;
+    if(s.mode==='embed'){s.message='此处是独立副本，更新链接不会同步它。';return;}
+    if(!s.path){s.message='源路径失效，无法取得新数据。保留旧缓存。';return;}
+    if(!validSales(s.source)){s.message='请先填写 0 到 99999 的整数销量。未更新，旧缓存保留。';return;}
+    s.word=Number(s.source);s.message='已根据源销量更新。本例只比较数值，实际更新方式和格式取决于对象与设置。';
+  },(s,k,v)=>{
+    if(k==='source'){
+      s.source=String(v);
+      s.message=validSales(v)?'已编辑源表，Word 显示值暂时保留。':'销量须为 0 到 99999 的整数。空白不当作零。';
+    }
+    if(k!=='mode'||!['link','embed'].includes(v))return;
+    if(!s.path||!validSales(s.source)){s.message='要重新粘贴，须能访问源文件并填写有效销量。原对象不变。';return;}
+    s.mode=v;s.word=Number(s.source);
+    s.message=v==='embed'?'已粘贴独立副本，源表的后续修改不会同步。':'已重新粘贴链接，可以手动更新。';
+  });
 register(['y2022q70'],'给报告加淡化Logo背景','比较图片水印、普通衬底图片和页面边框的实际范围。',{mode:'none',page:1},s=>
     `<div class="lab-controls">${select('mode','比较不同设置',s.mode,[['none','无'],['watermark','图片水印'],['behind','普通图片：衬于文字下方'],['border','页面边框']])}</div>`+office('Word',s.mode==='behind'?'图片工具 · 格式':'设计',`<span>${s.mode==='behind'?'环绕文字 → 衬于文字下方':s.mode==='watermark'?'水印 → 自定义水印 → 图片水印':s.mode==='border'?'页面边框':'页面背景'}</span>`,paper(`<div class="lab-bg-page ${s.mode==='border'?'bordered':''}">${s.mode==='watermark'||s.mode==='behind'&&s.page===1?'<div class="lab-watermark" aria-label="背景Logo">M<br><small>研究中心</small></div>':''}<h4>年度报告 · 第${s.page}页</h4><p>背景应辅助辨认，不妨碍阅读。</p><p>正文与数据保持清晰。</p></div>`))+`<div class="lab-controls">${btn('上一页','page',1)}${btn('下一页','page',2)}</div>${output(s.mode==='behind'?'本例普通图片只放在第1页；切到第2页不会自动复制。':s.mode==='watermark'?'图片水印通过页眉层重复显示。':s.mode==='border'?'边框只改变页面边缘，不添加Logo。':'尚未设置背景。')}`,(s,a,v)=>{s.page=Number(v);});
 const protectionCanEdit=(s,key)=>s.opened&&(s.writeAccess||s.mode==='modify')&&!s.auth&&(!s.protected||(key==='body'&&s.exception));
@@ -208,15 +231,21 @@ register(['y2021q56'],'保存模板后，对照新旧文档与模板本身','新
 const {register,registry,ui,clusteredChart,daysBetween}=window.NOTE_LABS;
 const {btn,field,select,table,coach,output,office,dialog,paper,esc,number,money}=ui;
 const controls=x=>`<div class="lab-controls">${x}</div>`;
-register(['y2022q24'],'拖标尺，区分首行、悬挂、左右缩进','抓住不同标记拖动；方块连同两个左侧标记一起移动。',{first:12,rest:0,right:100,margin:8},s=>{
+register(['y2022q24'],'拖标尺，区分首行、悬挂、左右缩进','抓住不同标记拖动；方块连同两个左侧标记一起移动。',{first:12,rest:0,right:100,margin:8,decimal:true,bar:false},s=>{
  const handle=(k,label,pos,shape)=>`<button class="lab-ruler-handle ${shape}" data-lab-drag="ruler" data-key="${k}" style="left:${pos}%" role="slider" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pos}">${shape==='square'?'■':'▼'}</button>`;
- return controls(field('margin','学习调节器：左右页边距（相对单位）',s.margin,'range','min="4" max="16"'))+office('Word','视图','<span>☑ 标尺</span>',`<div class="lab-ruler-page" style="padding-inline:${s.margin}%"><div class="lab-ruler" data-ruler>${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join('')}${handle('first','首行缩进',s.first,'upper')}${handle('rest','悬挂缩进',s.rest,'lower')}${handle('both','左缩进',s.rest,'square')}${handle('right','右缩进边界',s.right,'upper')}</div><div class="lab-indent-area"><p style="margin-left:${s.rest}%;margin-right:${100-s.right}%;text-indent:${s.first-s.rest}cqw">首行缩进控制第一行起点。悬挂缩进控制其余行起点。拖动方块会把两个左侧标记一起移动，保持两者之间的距离。右侧标记限制段落右边界，页边距则限定整页可排版区域。</p></div></div>`)+output(`第一行起点 ${s.first.toFixed(0)}；其余行起点 ${s.rest.toFixed(0)}；右边界 ${s.right.toFixed(0)}。刻度为比例示意。`);
-},()=>{});
-register(['y2026q47'],'只改一种间距，观察对应字符边界','数字和西文字母分别受两个选项控制；实际换行由当前版面计算。',{numbers:true,latin:true,pn:true,pl:true,pane:false},s=>{
+ return controls(field('margin','学习调节器：左右页边距（相对单位）',s.margin,'range','min="4" max="16"'))+office('Word','视图','<span>☑ 标尺</span>',`<div class="lab-ruler-page" style="padding-inline:${s.margin}%"><div class="lab-ruler" data-ruler>${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join('')}${handle('first','首行缩进',s.first,'upper')}${handle('rest','悬挂缩进',s.rest,'lower')}${handle('both','左缩进',s.rest,'square')}${handle('right','右缩进边界',s.right,'upper')}</div><div class="lab-indent-area"><p style="margin-left:${s.rest}%;margin-right:${100-s.right}%;text-indent:${s.first-s.rest}cqw">首行缩进控制第一行起点。悬挂缩进控制其余行起点。拖动方块会把两个左侧标记一起移动，保持两者之间的距离。右侧标记限制段落右边界，页边距则限定整页可排版区域。</p></div></div>`)+output(`第一行起点 ${s.first.toFixed(0)}；其余行起点 ${s.rest.toFixed(0)}；右边界 ${s.right.toFixed(0)}。刻度为比例示意。`)+
+   `<section class="tab-example"><h4>制表位 · 金额对齐</h4>${controls(btn('小数点对齐','decimal','',`aria-pressed="${s.decimal}"`)+btn('竖线制表位','bar','',`aria-pressed="${s.bar}"`))}
+   <div class="tab-steps ${s.decimal?'decimal':''} ${s.bar?'with-bar':''}">${['12.5','3.75','105.06'].map((v,i)=>`<p><span>项目 ${i+1}</span><span>${v.split('.')[0]}</span><span>.${v.split('.')[1]}</span></p>`).join('')}</div>
+   <p>同一组数字。小数点制表位对齐小数点，竖线只画线。这里用网页示意对齐结果。</p></section>`;
+},(s,a)=>{if(a==='bar'||a==='decimal')s[a]=!s[a];});
+register(['y2026q47'],'只改一种间距，观察对应字符边界','数字和西文字母分别受两个选项控制；实际换行由当前版面计算。',{numbers:true,latin:true,pn:true,pl:true,pane:false,wide:false},s=>{
  const text='泰山石经历10亿年到20亿年的形成过程，其中约13亿年的地质变化留下了记录。这里另加Word示例用于对照。';
  const html=[...text].map((c,i,a)=>{const han=x=>/[\u4e00-\u9fff]/.test(x||''),num=x=>/[0-9]/.test(x||''),latin=x=>/[A-Za-z]/.test(x||'');const gap=(s.numbers&&(han(a[i-1])&&num(c)||num(a[i-1])&&han(c)))||(s.latin&&(han(a[i-1])&&latin(c)||latin(a[i-1])&&han(c)));return `<span style="${gap?'margin-left:.24em':''}">${esc(c)}</span>`;}).join('');
- return office('Word','开始 · 段落',btn('段落对话框 ↘','open'),`${s.pane?dialog('段落 · 中文版式',`<label><input data-field="pn" type="checkbox" ${s.pn?'checked':''}>自动调整中文与数字的间距</label><label><input data-field="pl" type="checkbox" ${s.pl?'checked':''}>自动调整中文与西文的间距</label>`,btn('确定','apply')+btn('取消','cancel')):''}${paper(`<p class="lab-cjk-text">${html}</p>`)}`)+output(`中文与数字：${s.numbers?'开':'关'}；中文与西文：${s.latin?'开':'关'}。改变数字选项不会改变“Word”的两侧自动间距。`);
-},(s,a)=>{if(a==='open'){s.pane=true;s.pn=s.numbers;s.pl=s.latin;}if(a==='apply'){s.numbers=s.pn;s.latin=s.pl;s.pane=false;}if(a==='cancel')s.pane=false;});
+ return office('Word','开始 · 段落',btn('段落对话框 ↘','open'),`${s.pane?dialog('段落 · 中文版式',`<label><input data-field="pn" type="checkbox" ${s.pn?'checked':''}>自动调整中文与数字的间距</label><label><input data-field="pl" type="checkbox" ${s.pl?'checked':''}>自动调整中文与西文的间距</label>`,btn('确定','apply')+btn('取消','cancel')):''}${paper(`<p class="lab-cjk-text">${html}</p>`)}`)+output(`中文与数字：${s.numbers?'开':'关'}；中文与西文：${s.latin?'开':'关'}。改变数字选项不会改变“Word”的两侧自动间距。`)+
+   `<section class="width-example"><h4>调整宽度 · 字数不变</h4>
+    <div aria-label="四字参照">教学大楼</div><div data-text-width class="${s.wide?'spread':''}"><span>图</span><span>书</span><span>馆</span></div>
+    ${btn(s.wide?'恢复三字宽':'调到四字宽','widthToggle','',s.pane?'disabled':'')}<p>文字始终为 3 个汉字，未插入空格。</p></section>`;
+},(s,a)=>{if(a==='widthToggle'&&!s.pane)s.wide=!s.wide;if(a==='open'){s.pane=true;s.pn=s.numbers;s.pl=s.latin;}if(a==='apply'){s.numbers=s.pn;s.latin=s.pl;s.pane=false;}if(a==='cancel')s.pane=false;});
 register(['y2024q54'],'设置页眉段落的下边框','进入页眉后调整颜色、线宽和应用范围，比较段落边框与文字边框。',{
  editing:false,border:true,menu:false,color:'#555555',width:1,style:'solid',scope:'paragraph',draft:null
 },s=>{
@@ -278,10 +307,10 @@ function replaceRuns(runs,find,replacement,findFont,replaceFont){
  }
  return{runs:compactRuns(result),count};
 }
-register(['y2025q48'],'先确定查找对象，再设置替换内容与格式','查找跨越格式边界也能匹配；只有明确设置替换字体时才统一字形。',{
+register(['y2025q48'],'先确定查找对象，再设置替换内容与格式','未指定替换格式时，同文逐字保留，异文沿用匹配首字的字形。试试改成等长或更长的文字。',{
  find:'山东',replacement:'山东',pane:false,more:false,fontPane:false,target:'find',findFont:null,replaceFont:null,draftFont:'常规',message:'先打开替换，查看粗体与普通正文。',
  runs:[{text:'山东',font:'加粗'},{text:'专升本资料。',font:'常规'},{text:'山东',font:'加粗'},{text:'省考试信息。其他正文保持原样。',font:'常规'}]
-},s=>office('Word','开始',btn('替换','open'),`${s.pane?dialog('查找和替换',field('find','查找内容',s.find,'text',s.fontPane?'disabled':'')+`<small>查找格式：${s.findFont||'不限'}</small>`+field('replacement','替换为',s.replacement,'text',s.fontPane?'disabled':'')+`<small>替换格式：${s.replaceFont||'未指定，保留匹配文字的格式'}</small>`+btn(s.more?'更少':'更多','more','',s.fontPane?'disabled':'')+(s.more?btn('格式 → 字体…','font','',s.fontPane?'disabled':'')+btn('不限定格式','clearFont','',s.fontPane?'disabled':''):'')+(s.fontPane?dialog(s.fontTarget==='find'?'查找字体':'替换字体',select('draftFont','字形',s.draftFont,[['常规','常规'],['加粗','加粗'],['倾斜','倾斜']]),btn('确定','fontOK')+btn('取消','fontCancel')):''),btn('全部替换','replace','',s.fontPane?'disabled':'')+btn('关闭','close','',s.fontPane?'disabled':'')):''}${paper(`<p>${s.runs.map(r=>`<span style="font-weight:${r.font==='加粗'?700:400};font-style:${r.font==='倾斜'?'italic':'normal'}">${esc(r.text)}</span>`).join('')}</p>`)}`)+output(s.message),
+},s=>office('Word','开始',btn('替换','open'),`${s.pane?dialog('查找和替换',field('find','查找内容',s.find,'text',s.fontPane?'disabled':'')+`<small>查找格式：${s.findFont||'不限'}</small>`+field('replacement','替换为',s.replacement,'text',s.fontPane?'disabled':'')+`<small>替换格式：${s.replaceFont||'未指定，本例同文逐字保留，异文沿用首字'}</small>`+btn(s.more?'更少':'更多','more','',s.fontPane?'disabled':'')+(s.more?btn('格式 → 字体…','font','',s.fontPane?'disabled':'')+btn('不限定格式','clearFont','',s.fontPane?'disabled':''):'')+(s.fontPane?dialog(s.fontTarget==='find'?'查找字体':'替换字体',select('draftFont','字形',s.draftFont,[['常规','常规'],['加粗','加粗'],['倾斜','倾斜']]),btn('确定','fontOK')+btn('取消','fontCancel')):''),btn('全部替换','replace','',s.fontPane?'disabled':'')+btn('关闭','close','',s.fontPane?'disabled':'')):''}${paper(`<p>${s.runs.map(r=>`<span style="font-weight:${r.font==='加粗'?700:400};font-style:${r.font==='倾斜'?'italic':'normal'}">${esc(r.text)}</span>`).join('')}</p>`)}`)+output(s.message),
 (s,a)=>{
  if(a==='open'){s.pane=true;s.target='find';}
  if(a==='close'){s.pane=false;s.fontPane=false;}
@@ -290,7 +319,7 @@ register(['y2025q48'],'先确定查找对象，再设置替换内容与格式','
  if(a==='fontOK'){s[s.fontTarget==='find'?'findFont':'replaceFont']=s.draftFont;s.fontPane=false;s.message=(s.fontTarget==='find'?'查找':'替换为')+'格式已设为'+s.draftFont+'。';}
  if(a==='fontCancel'){s.fontPane=false;s.message='字体设置已取消，已应用的查找/替换条件不变。';}
  if(a==='clearFont'){s[s.target==='find'?'findFont':'replaceFont']=null;s.message='已清除'+(s.target==='find'?'查找':'替换为')+'的格式条件。';}
- if(a==='replace'&&!s.fontPane){if(!s.find){s.message='本演示请先输入要查找的文字。';return;}const r=replaceRuns(s.runs,s.find,s.replacement,s.findFont,s.replaceFont);s.runs=r.runs;s.message=`实际替换 ${r.count} 处。`+(s.replaceFont?'匹配文字的字形改为'+s.replaceFont+'。':'未指定替换字体，保留原有字形。');}
+ if(a==='replace'&&!s.fontPane){if(!s.find){s.message='本演示请先输入要查找的文字。';return;}const r=replaceRuns(s.runs,s.find,s.replacement,s.findFont,s.replaceFont);s.runs=r.runs;s.message=`实际替换 ${r.count} 处。`+(s.replaceFont?'匹配文字的字形改为'+s.replaceFont+'。':s.replacement===s.find?'同文替换，逐字保留原有字形。':s.replacement?'本例异文替换，沿用每处匹配首字的字形。':'已删除匹配文字。');}
 });
 registry.y2025q48.focus=(s,k)=>{if(k==='find'||k==='replacement')s.target=k;};
 registry.y2025q48.replaceRuns=replaceRuns;
@@ -518,7 +547,7 @@ old.change=(s,k,v)=>{
  else if(k==='raw'){s.raw=v;s.converted=null;}
  else if(original.change)original.change(s,k,v);else s[k]=v;
 };
-register(['merged-5'],'标题结构决定导航与目录，视图决定如何查看','切换五种视图；应用标题样式后插入自动目录，再比较更新页码和更新整个目录。',{view:'print',tab:'view',nav:true,headings:[{id:0,level:1,title:'第一章 信息技术',body:'数据是信息的符号化表示。',styled:false},{id:1,level:1,title:'第二章 操作系统',body:'操作系统管理硬件和软件资源。',styled:false}],selected:0,collapsed:[],cover:false,toc:null,tocPane:false,tocMode:'all',message:'标题只有大号粗体外观。先选标题，再在开始中应用标题1。'},s=>{
+register(['merged-5'],'标题结构决定导航与目录，视图决定如何查看','切换五种视图；应用标题样式后插入自动目录，再比较更新页码和更新整个目录。',{second:false,arranged:false,splitAt:0,activeWindow:1,savedTitles:null,view:'print',tab:'view',nav:true,headings:[{id:0,level:1,title:'第一章 信息技术',body:'数据是信息的符号化表示。',styled:false},{id:1,level:1,title:'第二章 操作系统',body:'操作系统管理硬件和软件资源。',styled:false}],selected:0,collapsed:[],cover:false,toc:null,tocPane:false,tocMode:'all',message:'标题只有大号粗体外观。先选标题，再在开始中应用标题1。'},s=>{
  const h=s.headings,viewNames={print:'打印布局',outline:'大纲',read:'阅读模式',draft:'草稿',web:'Web版式'};
  const navigation=s.nav?`<aside style="padding:12px;background:#f5edf7"><b>导航 · 标题</b>${h.some(x=>x.styled)?h.map((p,i)=>p.styled?btn(esc(p.title),'select',i):'').join(''):'<p>此文档不包含标题。</p>'}</aside>`:'';
  const toc=s.toc?`<section class="lab-auto-toc" style="padding:16px;background:#fff"><h4>目录</h4>${s.toc.length?s.toc.map(e=>`<p style="display:flex;justify-content:space-between;gap:12px"><span>${esc(e.title)}</span><b>${e.page}</b></p>`).join(''):'<p>未找到目录项。为正文标题应用标题样式后，更新整个目录。</p>'}</section>`:'';
@@ -529,10 +558,28 @@ register(['merged-5'],'标题结构决定导航与目录，视图决定如何查
  else if(s.view==='read')doc=h.map(p=>`<section style="padding:18px;background:#fff"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${illustration}</section>`).join('');
  else if(s.view==='draft'||s.view==='web')doc=`<div style="padding:${s.view==='web'?'10px':'20px'};background:#fff">${h.map((p,i)=>`${title(p,i)}<p>${esc(p.body)}</p>${s.view==='web'?illustration:''}`).join(s.view==='draft'?'<hr style="border:0;border-top:1px dotted #aaa">':'')}</div>`;
  else doc=(s.cover?paper('<h3>封面</h3><p>计算机学习文档</p>'):'')+h.map((p,i)=>paper(`<header style="font-size:12px">计算机学习文档</header>${title(p,i)}<p>${esc(p.body)}</p>${illustration}<footer>第 ${i+1+(s.cover?1:0)} 页</footer>`)).join('');
- const commands=s.tab==='view'?Object.entries(viewNames).map(([key,name])=>btn(name,'view',key)).join('')+btn(s.nav?'隐藏导航窗格':'导航窗格','nav'):s.tab==='home'?btn('标题 1','style')+btn('正文','plain'):btn('目录 → 自动目录1','tocInsert')+btn('更新目录…','tocOpen','',s.toc?'':'disabled');
- return office('Word',{view:'视图',home:'开始',references:'引用'}[s.tab],commands,`${navigation}${s.tocPane?dialog('更新目录',select('tocMode','更新方式',s.tocMode,[['pages','只更新页码'],['all','更新整个目录']]),btn('确定','tocApply')+btn('取消','tocCancel')):''}${toc}${doc}`,ui.tabs('tab',s.tab,[['view','视图'],['home','开始'],['references','引用']]))+(s.view==='outline'?controls(btn('上移标题及正文','move','up',s.selected===0?'disabled':'')+btn('下移标题及正文','move','down',s.selected===h.length-1?'disabled':'')):'')+controls(field('title','学习编辑器：修改所选标题',h[s.selected].title,'text',s.view==='read'?'disabled':'')+btn(s.cover?'移除前置封面':'在文档前增加一页封面','cover'))+output(esc(s.message));
+ const windows=btn('新建窗口','newWindow','',s.second?'disabled':'')+
+   btn('全部重排','arrange','',s.second?'':'disabled')+
+   btn('切换窗口','switchWindow','',s.second?'':'disabled')+
+   btn(s.splitAt===s.activeWindow?'取消拆分':'拆分','splitWindow')+
+   btn('另存副本（模拟）','snapshot');
+ const miniView=n=>{
+   const shown=s.splitAt===n?h:[n===1?h[0]:h.at(-1)];
+   return `<section data-word-window="${n}" class="${n===s.activeWindow?'is-current':''}"><strong>报告.docx · 窗口 ${n}${s.activeWindow===n?'（当前）':''}</strong>${shown.map((p,j)=>`<p>${s.splitAt===n?(j?'下窗格 · ':'上窗格 · '):''}${esc(p.title)}</p>`).join('')}<small>同一文档首标题 · ${esc(h[0].title)}</small></section>`;
+ };
+ const overview=(s.second||s.splitAt||s.savedTitles)?
+   `<div class="word-window-guide">${s.second&&s.arranged?miniView(1)+miniView(2):miniView(s.activeWindow)}
+     ${s.savedTitles?`<section data-word-snapshot><strong>独立副本 · 保存时的标题</strong>${s.savedTitles.map(t=>`<p>${esc(t)}</p>`).join('')}</section>`:''}</div>
+     <p class="core-caption">这是窗口位置与标题快照示意。下方为同一文档的编辑区。选中标题后修改，观察两个窗口与独立副本的差异。练习最多开两个窗口。</p>`:'';
+ const commands=s.tab==='view'?windows+Object.entries(viewNames).map(([key,name])=>btn(name,'view',key)).join('')+btn(s.nav?'隐藏导航窗格':'导航窗格','nav'):s.tab==='home'?btn('标题 1','style')+btn('正文','plain'):btn('目录 → 自动目录1','tocInsert')+btn('更新目录…','tocOpen','',s.toc?'':'disabled');
+ return office('Word',{view:'视图',home:'开始',references:'引用'}[s.tab],commands,`${overview}${navigation}${s.tocPane?dialog('更新目录',select('tocMode','更新方式',s.tocMode,[['pages','只更新页码'],['all','更新整个目录']]),btn('确定','tocApply')+btn('取消','tocCancel')):''}${toc}${doc}`,ui.tabs('tab',s.tab,[['view','视图'],['home','开始'],['references','引用']]))+(s.view==='outline'?controls(btn('上移标题及正文','move','up',s.selected===0?'disabled':'')+btn('下移标题及正文','move','down',s.selected===h.length-1?'disabled':'')):'')+controls(field('title','学习编辑器：修改所选标题',h[s.selected].title,'text',s.view==='read'?'disabled':'')+btn(s.cover?'移除前置封面':'在文档前增加一页封面','cover'))+output(esc(s.message));
 },(s,a,v)=>{
  if(a==='view'){s.view=v;s.message={print:'显示打印分页与页眉页脚。',outline:'按标题结构显示层级；展开/折叠不删除正文。',read:'简化界面，集中阅读文档。',draft:'草稿不显示图片、页眉页脚，侧重连续文字编辑；切回打印布局可恢复查看。',web:'Web版式仍可编辑并显示图片，适应显示区宽度，不以打印纸张分页。'}[v];}
+ if(a==='newWindow'&&!s.second){s.second=true;s.activeWindow=2;s.message='已打开同一份报告的第二个窗口。选择全部重排，可同时看首尾。';}
+ if(a==='arrange'&&s.second){s.arranged=true;s.message='两个窗口显示位置不同，编辑的是同一份文档。';}
+ if(a==='switchWindow'&&s.second){s.activeWindow=3-s.activeWindow;s.message='当前窗口已切换，文档内容保持。';}
+ if(a==='splitWindow'){s.splitAt=s.splitAt===s.activeWindow?0:s.activeWindow;s.message=s.splitAt?'当前窗口分为两个窗格，可对看同一文档首尾。':'已取消拆分，文档没有变化。';}
+ if(a==='snapshot'){s.savedTitles=s.headings.map(p=>p.title);s.message='已独立保存此刻的标题。继续修改原文，副本不再跟随。';}
  if(a==='nav')s.nav=!s.nav;
  if(a==='select'){s.selected=Number(v);s.message='当前所选标题：'+s.headings[s.selected].title+'。';}
  if(a==='style'){s.headings[s.selected].styled=true;s.headings[s.selected].level=1;s.message='所选段落应用标题1，导航立即识别。已有目录需要更新。';}

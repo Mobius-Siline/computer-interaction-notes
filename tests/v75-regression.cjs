@@ -1,5 +1,6 @@
-// Real v75 content/DOM tests. Historical projections are used only in the
-// dedicated inverse tests, never as the input to rendering or interaction.
+// The exact v75 snapshot and inverse cases still assert the original bytes.
+// Behavior, rendering, keyword searches and technical boundaries run against v77.
+const {fileToV75,digestToV75}=require('./v77-protection.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
 const base=require('./network-v74-protection.json');
@@ -8,6 +9,7 @@ const hash=v=>require('node:crypto').createHash('sha256').update(v).digest('hex'
 const cases=[['merged-13',7,'语法'],['merged-13',8,'协议族'],['merged-13',9,'去重'],['y2024q48',7,'CHINAGBN'],['y2024q48',8,'ADSL'],['y2024q48',9,'FTTB+LAN'],['y2023q17',7,'192.168.0.10'],['y2021q28',6,'PTR'],['y2021q28',7,'example.com.cn'],['y2021q28',8,'九类'],['y2022q15',6,'RealAudio'],['y2022q15',7,'VOD'],['y2024q16',6,'可执行文件'],['y2024q17',7,'Google Search']];
 module.exports=({env,open,click,change,allNotes})=>{
 test('v75 fourteen appended points preserve all 156 identities and exact approved metadata',()=>{
+ const read=fileToV75,json=file=>JSON.parse(read(file));
  const notes=json('content/chapter6.json');assert.equal(notes.length,26);assert.equal(notes.reduce((sum,n)=>sum+n.points.length,0),170);assert.deepEqual(notes.map(n=>n.id),base.chapter6.map(n=>n.id));
  let added=0;
  for(const [i,n]of notes.entries()){
@@ -24,7 +26,7 @@ test('v75 fourteen appended points preserve all 156 identities and exact approve
  assert.equal(added,14);const services=notes.find(n=>n.id==='y2022q15');assert.equal(services.related.at(-1).id,'y2023q18');assert.ok(allNotes().find(n=>n.id==='y2023q18').related.some(r=>r.id==='merged-14'),'two-step media-format path');
  const dns=notes.find(n=>n.id==='y2021q28');assert.equal(objHash(dns.comparison),base.expected.comparisonHash);assert.equal(dns.comparison.rows.length,6);
  for(const [file,expected]of Object.entries(base.expected.controlledAfterHashes))assert.equal(hash(read(file)),expected,file+' reviewed bytes');
- for(const [file,expected]of Object.entries(base.protectedFiles))assert.equal(hash(read(file)),expected,file+' unchanged');
+ for(const [file,expected]of Object.entries(base.protectedFiles))assert.equal(digestToV75(file),expected,file+' unchanged');
  for(const [file,expected]of Object.entries(base.labBundleHashes))assert.equal(hash(read(file)),expected,file+' unchanged models');
  assert.deepEqual(json('src/labs/manifest.json'),base.manifest);assert.equal(base.manifest.chapters[6].models,15);
  const refs=json('content/references.json');assert.deepEqual(Object.keys(refs),Object.keys(base.referencePrefixes));for(const [id,rows]of Object.entries(base.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' old references');if(!base.delta.references[id])assert.deepEqual(refs[id],rows);}
@@ -42,7 +44,7 @@ test('v75 new network explanations retain technical and historical boundaries',(
 });
 test('v75 all fourteen new points render navigate focus and search with live mail state',()=>{
  const e=env(6),index=json('generated/search-index.json'),mail=open(e,'y2022q15');change(e,mail,'service','SMTP');change(e,mail,'subject','v75状态保留');click(mail,'send');const lab=mail.querySelector('[data-lab]');
- assert.equal(e.w.NOTES.version,75);
+ assert.equal(e.w.NOTES.version,77);
  for(const [id,i,keyword]of cases){
   const anchor=`${id}--point-${i}`,p=e.d.getElementById(anchor),n=e.w.NOTES.notes.find(n=>n.id===id),title=base.expected.additions[id].find(x=>x.index===i).title;
   assert.ok(p,anchor);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i]);assert.ok(p.textContent.includes(title));
@@ -65,6 +67,7 @@ test('v75 retained DNS cache IPv4 validation and point-to-point host exceptions 
  const ip=open(e,'y2023q17');for(const invalid of ['300.1.1.1','192.168.1','192.168.x.1']){change(e,ip,'ip',invalid);assert.equal(ip.querySelector('.lab-ip-bits'),null);assert.match(ip.querySelector('.lab-output').textContent,/4组0—255/);}change(e,ip,'ip','192.168.0.10');change(e,ip,'prefix','24');assert.equal(ip.querySelectorAll('.lab-ip-bits span').length,32);assert.match(ip.querySelector('.lab-registers').textContent,/255\.255\.255\.0.*192\.168\.0\.0/);assert.match(e.d.getElementById('y2023q17--boundary').textContent,/\/31.*\/32/);e.dom.window.close();
 });
 test('v75 exact inverse restores formal v74 raw bytes and rejects field presence and content tampering',()=>{
+ const read=fileToV75,json=file=>JSON.parse(read(file));
  assert.ok(fs.existsSync(path.join(__dirname,'v75-protection.cjs')),'v75 inverse implementation exists');const p=require('./v75-protection.cjs'),notes=json('content/chapter6.json');
  const validate=n=>{const old=p.noteToV74(n),b=base.chapter6.find(b=>b.id===n.id);assert.equal(objHash(old),b.noteHash);return old;};for(const n of notes)validate(n);
  const dns=notes.find(n=>n.id==='y2021q28'),services=notes.find(n=>n.id==='y2022q15');assert.equal(Object.hasOwn(validate(dns),'comparison'),false);
@@ -78,6 +81,7 @@ test('v75 exact inverse restores formal v74 raw bytes and rejects field presence
  const untouched=Buffer.from('arbitrary bytes\n');assert.equal(p.projectFileToV74('unrelated.file',untouched),untouched);
 });
 test('v75 exact inverse validates complete reference arrays search entries and fixture before hashes',()=>{
+ const read=fileToV75,json=file=>JSON.parse(read(file));
  assert.ok(fs.existsSync(path.join(__dirname,'v75-protection.cjs')),'v75 inverse implementation exists');const p=require('./v75-protection.cjs'),refs=json('content/references.json'),index=json('generated/search-index.json');
  const checkRefs=r=>assert.deepEqual(JSON.parse(p.projectFileToV74('content/references.json',JSON.stringify(r,null,2)+'\n')),base.referencePrefixes),checkSearch=x=>assert.equal(objHash(p.searchEntriesToV74(x)),base.searchHash);checkRefs(refs);checkSearch(index);
  for(const id of Object.keys(base.expected.additions))for(const i of [0,refs[id].length-1]){const x=structuredClone(refs);x[id][i][1]+='changed';assert.throws(()=>checkRefs(x));}

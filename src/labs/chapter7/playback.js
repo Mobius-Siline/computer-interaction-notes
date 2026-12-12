@@ -26,10 +26,14 @@
     const buffer=Math.max(0,s.downloaded-s.position),waiting=s.playing&&s.position>=s.downloaded&&s.position<30;
     return controls(select('rate','示例下载速度',s.rate,[[0,'0：断网'],[.5,'0.5：慢于播放'],[1,'1：等于播放'],[2,'2：快于播放']]))+
       `<div class="lab-stream-track"><div style="width:${s.downloaded/30*100}%"></div><i style="left:${s.position/30*100}%"></i></div>`+
-      controls(field('position','拖动播放头（秒）',s.position,'range','min="0" max="30" step="0.5"')+btn(s.playing?'暂停播放':'播放','play')+btn('推进1秒','tick'))+
+      controls(field('position','拖动播放头（秒）',s.position,'range','min="0" max="30" step="0.5"')+btn(s.position===30?'重新播放':s.playing?'暂停播放':'播放','play')+btn('推进1秒','tick'))+
       table(['状态','秒'],[['已下载到',s.downloaded.toFixed(1)],['播放到',s.position.toFixed(1)],['前方已缓冲',buffer.toFixed(1)]])+
-      output(`${s.position===30?'播放完毕':waiting?'等待下载':s.playing?'正在播放':'已暂停'}。${esc(s.message)}`)+
+      output(`${s.position===30?(s.skipped?'已定位到结尾':'播放完毕'):waiting?'等待下载':s.playing?'正在播放':'已暂停'}。${esc(s.message)}`)+
       '<p class="core-caption">本例只模拟从开头顺序下载；真实流媒体还可分段请求、切换码率。HTTPS保护传输，不能保证带宽充足或消除卡顿。</p>';
-  },(s,a)=>{if(a==='play'){if(s.position===30)s.position=0;s.playing=!s.playing;}if(a==='tick'){s.downloaded=Math.min(30,s.downloaded+s.rate);if(s.playing)s.position=Math.min(30,Math.max(s.position,Math.min(s.position+1,s.downloaded)));if(s.position===30)s.playing=false;s.message='位置、填充长度与缓冲均由同一时间状态计算。';}},
-    (s,k,v)=>{s[k]=k==='position'?number(v,0,30):Number(v);if(k==='position')s.message='播放头已移动；超过已下载位置时，前方可播放缓冲为0。';});
+  },(s,a)=>{if(a==='play'){if(s.position===30){s.position=0;s.playing=true;s.skipped=false;s.message='从头重新播放。';}else s.playing=!s.playing;}if(a==='tick'){s.downloaded=Math.min(30,s.downloaded+s.rate);if(s.playing)s.position=Math.min(30,Math.max(s.position,Math.min(s.position+1,s.downloaded)));if(s.position===30)s.playing=false;s.message='位置、填充长度与缓冲均由同一时间状态计算。';}},
+    (s,k,v)=>{s[k]=k==='position'?number(v,0,30):Number(v);if(k==='position'){
+      s.skipped=s.position===30;
+      if(s.skipped)s.playing=false;
+      s.message=s.skipped?'已停止。可从头重播。':'播放头已移动。超过下载位置时，前方可播放缓冲为 0。';
+    }});
 })();

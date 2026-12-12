@@ -14,6 +14,9 @@
       if(a==='previous'||a==='next'){s.current=number(s.current+(a==='next'?1:-1),1,8);s.preview=null;s.message='当前预览页已改变；选择“打印当前页”后生成预览，观察输出对象。';return;}
       if(a==='selectText'){s.selection=!s.selection;s.preview=null;s.message=s.selection?'已准备第3页的一个段落选区。':'正文选区已清除。';return;}
       if(a!=='preview')return;
+      const count=Number(s.copies);
+      if(!Number.isInteger(count)||count<1||count>5){s.preview=null;s.message='份数须为 1 到 5 的整数，未生成预览。';return;}
+      s.copies=count;
       const chosen=s.scope==='all'?[1,2,3,4,5,6,7,8]:s.scope==='current'?[s.current]:s.scope==='selection'?(s.selection?[3]:null):pages(s.range);
       if(!chosen?.length){s.preview=null;s.message=s.scope==='selection'?'没有正文选区，请先选择示例段落。':'请输入1—8内的页码或升序范围，如2,5-7。';return;}
       if(s.duplex&&!s.collate&&s.copies>1){s.preview=null;s.message='本模型未覆盖双面且不逐份的驱动排纸方式；请改为逐份或单面后比较，不据此判定真实Word不能这样打印。';return;}
@@ -21,5 +24,5 @@
       s.preview={pages:chosen,copies:s.copies,markup:s.markup,selection:s.scope==='selection',duplex:s.duplex,order,sheets:Math.ceil(chosen.length/(s.duplex?2:1))};
       s.message='预览按当前设置生成。不打印标记只影响输出，并未接受或删除修订。';
     },
-    (s,k,v)=>{s[k]=k==='copies'?Math.round(number(v,1,5)):['duplex','markup','collate'].includes(k)?v==='true':v;s.preview=null;s.message='设置已改变，请重新生成预览。';});
+    (s,k,v)=>{s[k]=k==='copies'?String(v):['duplex','markup','collate'].includes(k)?v==='true':v;s.preview=null;s.message='设置已改变，请重新生成预览。';});
 })();

@@ -7,7 +7,9 @@ const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
 const scriptsFor=chapter=>[...fs.readFileSync(path.join(root,`chapter${chapter}.html`),'utf8').matchAll(/<script src="\.\/([^"?]+)/g)].map(m=>m[1]);
 const allNotes=()=>Array.from({length:11},(_,i)=>JSON.parse(fs.readFileSync(path.join(root,`content/chapter${i+1}.json`),'utf8'))).flat();
-const {base:siteV70,historicalFile,historicalNote,historicalSearch}=require('./v71-protection.cjs');
+const {base:siteV70,historicalFile,historicalNote:fromV75ToV70,historicalSearch}=require('./v71-protection.cjs');
+const {noteToV75,fileToV75,digestToV75}=require('./v77-protection.cjs');
+const historicalNote=note=>fromV75ToV70(noteToV75(note));
 const releaseVersion=JSON.parse(fs.readFileSync(path.join(root,'site.config.json'),'utf8')).version;
 // v62 authorizes card/display order, not changing historical point identities.
 // Project ONLY explicitly allowed metadata to v61; old point text is always
@@ -1044,7 +1046,7 @@ test('Word text editing moves the actual selection and keeps clipboard text afte
 test('reading metadata preserves v50 historical point semantics and source identities',()=>{
  const digests=[["syllabus-windows-selection", "0bbdba56a5b90f1aca10a007f4018eefe0f3c86f31e6d58d892a39423f59ebcf"], ["syllabus-windows-search", "2a9d22aca37178caeb0adf24cf39832feea8173195d090bd2678e350bbb0aa4f"], ["merged-4", "f19f447594cff3504e291c464bee5a761203c392d046a66651d56dcc51e4c339"], ["y2022q75", "d1dfb7b5825a4c7d1e45636900fd45ef5d858503ddc037794ef75c747e712527"], ["syllabus-word-text-editing", "4acb50661b47845d2652af32a5f838e83ed9e0e3f02ff6e00f1692b8a9a9d47a"], ["y2023q55", "e5d100571cfaca103bb9a896ea2b4fa9d49aa8577a5513100e7cb62054b24274"], ["syllabus-word-paragraph-spacing", "c179f6c288551d883b4d34408d9870ef98b41b46506cd19bc4a309d4aeae5a58"]];
  const notes=allNotes(),hash=value=>require('node:crypto').createHash('sha256').update(JSON.stringify(value)).digest('hex');
- for(const [id,expected] of digests){const n=notes.find(note=>note.id===id);assert.equal(hash([n.id,n.points,n.sources]),expected,id);}
+ for(const [id,expected] of digests){const n=notes.find(note=>note.id===id);assert.equal(hash([n.id,noteToV75(n).points,n.sources]),expected,id);}
  for(const chapter of [2,3]){
   const e=env(chapter);
   for(const n of e.w.NOTES.notes.filter(n=>n.pointPresentation||n.fieldPresentation)){
@@ -1573,8 +1575,8 @@ test('v64 preserves every old PowerPoint point identity and its rendered semanti
  for(const row of pptV63.chapter5){
   const n=notes.find(n=>n.id===row.id);
   assert.equal(digest(JSON.stringify([n.id,historicalNote(n).points.slice(0,row.count),n.sources,n.keys])),row.prefixHash,n.id);
-  assert.deepEqual(JSON.parse(JSON.stringify(n.searchAliases||[])),row.searchAliases,n.id);
-  for(const link of row.related)assert.ok(n.related?.some(x=>JSON.stringify(x)===JSON.stringify(link)),n.id+' related');
+  assert.deepEqual(JSON.parse(JSON.stringify(noteToV75(n).searchAliases||[])),row.searchAliases,n.id);
+  for(const link of row.related)assert.ok(noteToV75(n).related?.some(x=>JSON.stringify(x)===JSON.stringify(link)),n.id+' related');
   const order=Array.from(e.w.NOTE_PRESENTATION.pointOrder(n));assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:n.points.length},(_,i)=>i));
   const actual=Array.from(e.d.getElementById(n.id).querySelectorAll('[data-note-point]'),p=>Number(p.dataset.notePoint));assert.deepEqual(actual,order,n.id);
   for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i],p.id);}
@@ -1650,8 +1652,8 @@ test('v64 macro-capable show readout never equates file extension with permissio
 test('v65 preserves 26 old identities and semantic point anchors with one documented URL correction',()=>{
  const e=env(6),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter6.json')));
  assert.deepEqual(notes.map(n=>n.id).sort(),networkV64.chapter6.map(n=>n.id).sort());
- for(const row of networkV64.chapter6){const n=notes.find(n=>n.id===row.id);assert.deepEqual(n.sources,row.sources);assert.deepEqual(n.keys||null,row.keys);assert.deepEqual(n.searchAliases||[],row.searchAliases);
-  for(const link of row.related)assert.ok(n.related?.some(x=>JSON.stringify(x)===JSON.stringify(link)),n.id+' related');
+ for(const row of networkV64.chapter6){const n=notes.find(n=>n.id===row.id);assert.deepEqual(n.sources,row.sources);assert.deepEqual(n.keys||null,row.keys);assert.deepEqual(noteToV75(n).searchAliases||[],row.searchAliases);
+  for(const link of row.related)assert.ok(noteToV75(n).related?.some(x=>JSON.stringify(x)===JSON.stringify(link)),n.id+' related');
   row.pointHashes.forEach((hash,i)=>{if(n.id==='y2020q36'&&i===1){assert.equal(n.points[i],'绝对URL包含方案，不一定含域名；例如HTTP(S)的主机也可以写成IP，file地址可指向本地文件。相对地址需要基准URL，通常依据当前文档位置解析。');}else assert.equal(digest(n.points[i]),hash,n.id+' point '+i);});
   const order=Array.from(e.w.NOTE_PRESENTATION.pointOrder(n));assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:n.points.length},(_,i)=>i));
   assert.deepEqual([...e.d.querySelectorAll(`#${n.id} [data-note-point]`)].map(el=>Number(el.dataset.notePoint)),order);
@@ -1721,8 +1723,8 @@ test('v65 model registration and narrow-layout structure use existing scroll con
 
 test('v66 preserves all ten old identities and all 45 semantic point anchors',()=>{
  const e=env(7),notes=e.w.NOTES.notes;assert.equal(notes.length,11);assert.equal(new Set(notes.map(n=>n.id)).size,11);
- for(const row of multimediaV65.chapter7){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.deepEqual(JSON.parse(JSON.stringify(n.sources)),row.sources);assert.deepEqual(JSON.parse(JSON.stringify(n.keys??null)),row.keys);assert.deepEqual(Array.from(n.points.slice(0,row.count),digest),row.pointHashes);
-  assert.deepEqual(JSON.parse(JSON.stringify((n.related||[]).slice(0,row.related.length))),row.related);assert.deepEqual(JSON.parse(JSON.stringify((n.searchAliases||[]).slice(0,row.searchAliases.length))),row.searchAliases);
+ for(const row of multimediaV65.chapter7){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.deepEqual(JSON.parse(JSON.stringify(n.sources)),row.sources);assert.deepEqual(JSON.parse(JSON.stringify(n.keys??null)),row.keys);assert.deepEqual(Array.from(noteToV75(n).points.slice(0,row.count),digest),row.pointHashes);
+  assert.deepEqual(JSON.parse(JSON.stringify((noteToV75(n).related||[]).slice(0,row.related.length))),row.related);assert.deepEqual(JSON.parse(JSON.stringify((n.searchAliases||[]).slice(0,row.searchAliases.length))),row.searchAliases);
   for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`);assert.ok(p);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),n.points[i]);}
   if(n.id!=='syllabus-media-edit-export')assert.equal(n.section,row.section);
  }
@@ -1862,7 +1864,7 @@ test('v67 search deep links expansion and narrow structure preserve real model s
 test('v68 preserves eleven identities and every original semantic paragraph without source drift',()=>{
  const e=env(9),notes=e.w.NOTES.notes;assert.equal(notes.length,11);assert.equal(new Set(notes.map(n=>n.id)).size,11);
  for(const row of frontierV67.chapter9){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.equal(n.section,row.section);assert.deepEqual(JSON.parse(JSON.stringify(n.sources)),row.sources);assert.deepEqual(n.keys?JSON.parse(JSON.stringify(n.keys)):null,row.keys);assert.deepEqual(JSON.parse(JSON.stringify((n.related||[]).slice(0,row.related.length))),row.related);assert.deepEqual(JSON.parse(JSON.stringify((n.searchAliases||[]).slice(0,row.searchAliases.length))),row.searchAliases);
-  for(let i=0;i<row.count;i++)assert.equal(digest(n.points[i]),row.pointHashes[i],`${n.id} point ${i}`);
+  for(let i=0;i<row.count;i++)assert.equal(digest(noteToV75(n).points[i]),row.pointHashes[i],`${n.id} point ${i}`);
   for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`),tmp=e.d.createElement('div');tmp.innerHTML=n.points[i];assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),tmp.textContent);}
  }e.dom.window.close();
 });
@@ -1882,7 +1884,7 @@ test('v68 formal v67 protection freezes other ten chapters all old models search
  const fix=frontierV67.sharedTextCorrection,shared=fs.readFileSync(path.join(root,fix.file),'utf8');assert.equal(shared.split(fix.after).length,2);assert.ok(!shared.includes(fix.before));assert.equal(digest(shared.replace(fix.after,fix.before)),fix.hash);
  const index=historicalSearch().filter(r=>r.chapter!==9&&r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except91011);
  const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(frontierV67.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!frontierIds.has(id)&&!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(frontierV67.referenceRows[id]||frontierIds.has(id)||databaseIds.has(id)||thinkingIds.has(id),id);
- const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json'))),removed=['y2026q39','merged-19','y2025q24'];assert.deepEqual(Object.keys(legacy),Object.keys(frontierV67.legacyRows).filter(id=>!removed.includes(id)));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),frontierV67.legacyRows[id],id);
+ const legacy=JSON.parse(fileToV75('content/legacy-demos.json')),removed=['y2026q39','merged-19','y2025q24'];assert.deepEqual(Object.keys(legacy),Object.keys(frontierV67.legacyRows).filter(id=>!removed.includes(id)));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),frontierV67.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(frontierV67.manifest);assert.deepEqual(manifest.chapters[9].ids.slice(0,2),base.chapters[9].ids);delete manifest.chapters[9];delete base.chapters[9];delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
 test('v68 HPC separately allocates resources and snapshots a hand-computed 40-second task',()=>{
@@ -1939,7 +1941,7 @@ test('v68 uploading a local sample does not silently cancel a local-controller c
 test('v69 preserves twelve identities sixty-one historical point meanings and exactly two sourced corrections',()=>{
  const e=env(10),notes=e.w.NOTES.notes;assert.equal(notes.length,12);assert.equal(new Set(notes.map(n=>n.id)).size,12);
  for(const row of databaseV68.chapter10){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.equal(n.section,row.section);assert.deepEqual(JSON.parse(JSON.stringify(n.sources)),row.sources);assert.deepEqual(JSON.parse(JSON.stringify(n.keys||null)),row.keys);assert.deepEqual(JSON.parse(JSON.stringify((n.related||[]).slice(0,row.related.length))),row.related);assert.deepEqual(JSON.parse(JSON.stringify((n.searchAliases||[]).slice(0,row.searchAliases.length))),row.searchAliases);
-  for(let i=0;i<row.count;i++){const fix=databaseV68.pointCorrections.find(x=>x.id===n.id&&x.index===i);if(fix){assert.equal(digest(fix.before),row.pointHashes[i]);assert.equal(n.points[i],fix.after);}else assert.equal(digest(n.points[i]),row.pointHashes[i],`${n.id} point ${i}`);}
+  for(let i=0;i<row.count;i++){const fix=databaseV68.pointCorrections.find(x=>x.id===n.id&&x.index===i);if(fix){assert.equal(digest(fix.before),row.pointHashes[i]);assert.equal(n.points[i],fix.after);}else assert.equal(digest(noteToV75(n).points[i]),row.pointHashes[i],`${n.id} point ${i}`);}
   for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`),tmp=e.d.createElement('div');tmp.innerHTML=n.points[i];assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),tmp.textContent);}
  }assert.equal(databaseV68.pointCorrections.length,2);e.dom.window.close();
 });
@@ -1957,11 +1959,11 @@ test('v69 actual body directory and subtopics put relational foundations before 
 test('v69 formal v68 protection freezes Chapters1-9 and11 old search manifest and v63 UX outside one scoped NoSQL scene',()=>{
  for(const [file,expected]of Object.entries(databaseV68.protectedFiles))if(!v70Transferred(file))assert.equal(digest(historicalFile(file)),expected,file);
  const fix=databaseV68.sharedScene,shared=historicalFile(fix.file).toString();assert.equal(shared.split(fix.after).length,2);assert.equal(digest(shared.replace(fix.after,fix.before)),fix.hash);
- const update=fs.readFileSync(path.join(root,'src/labs/chapter10/update.js'),'utf8'),u=databaseV68.updateDescription;assert.equal(digest(update.replace(u.after,u.before)),u.hash,'UPDATE logic retained');
+ const update=fileToV75('src/labs/chapter10/update.js').toString(),u=databaseV68.updateDescription;assert.equal(digest(update.replace(u.after,u.before)),u.hash,'UPDATE logic retained');
  const db=fs.readFileSync(path.join(root,'src/labs/chapter10/database.js'),'utf8'),start=db.indexOf("register(['y2020q14']"),end=db.indexOf('\n})();',start);assert.equal(digest(db.slice(start,end)),databaseV68.retainedERHash);
  const index=historicalSearch().filter(r=>r.chapter!==10&&r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.except1011);
  const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(databaseV68.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!databaseIds.has(id)&&!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(databaseV68.referenceRows[id]||databaseIds.has(id)||thinkingIds.has(id),id);
- const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json')));assert.deepEqual(Object.keys(legacy),Object.keys(databaseV68.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),databaseV68.legacyRows[id],id);
+ const legacy=JSON.parse(fileToV75('content/legacy-demos.json'));assert.deepEqual(Object.keys(legacy),Object.keys(databaseV68.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),databaseV68.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(databaseV68.manifest);delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
 test('v69 SELECT executes snapshots and cancellation cannot silently replace confirmed rows',()=>{
@@ -2019,7 +2021,7 @@ test('v70 preserves eleven historical identities and all fifty-three point meani
  const e=env(11),notes=e.w.NOTES.notes;assert.equal(notes.length,12);assert.equal(new Set(notes.map(n=>n.id)).size,12);
  assert.equal(thinkingV69.chapter11.reduce((sum,n)=>sum+n.count,0),53);
  for(const row of thinkingV69.chapter11){const n=notes.find(n=>n.id===row.id);assert.ok(n);assert.equal(n.section,row.section);assert.deepEqual(JSON.parse(JSON.stringify(n.sources)),row.sources);assert.deepEqual(JSON.parse(JSON.stringify(n.keys||null)),row.keys);assert.deepEqual(JSON.parse(JSON.stringify((n.related||[]).slice(0,row.related.length))),row.related);assert.deepEqual(JSON.parse(JSON.stringify((n.searchAliases||[]).slice(0,row.searchAliases.length))),row.searchAliases);
-  for(let i=0;i<row.count;i++)assert.equal(digest(n.points[i]),row.pointHashes[i],`${n.id} point ${i}`);
+  for(let i=0;i<row.count;i++)assert.equal(digest(noteToV75(n).points[i]),row.pointHashes[i],`${n.id} point ${i}`);
  }
  for(const n of notes)for(let i=0;i<n.points.length;i++){const p=e.d.getElementById(`${n.id}--point-${i}`),tmp=e.d.createElement('div');tmp.innerHTML=n.points[i];assert.ok(p);assert.equal(p.closest('details'),null);assert.equal([...p.querySelectorAll(`[data-source-field="point-${i}"]`)].map(x=>x.textContent).join(''),tmp.textContent);}
  const added=notes.filter(n=>!thinkingV69.chapter11.some(row=>row.id===n.id));assert.deepEqual(Array.from(added,n=>n.id),['syllabus-algorithm-strategies']);assert.equal(added[0].origin,'syllabus');assert.equal(added[0].sources.length,0);assert.equal(added[0].keys.length,0);e.dom.window.close();
@@ -2038,7 +2040,7 @@ test('v70 formal v69 protection freezes Chapters1-10 search all shared UX and ot
  for(const [file,expected]of Object.entries(thinkingV69.protectedFiles))assert.equal(digest(historicalFile(file)),expected,file);
  const index=historicalSearch().filter(r=>r.chapter!==11);assert.equal(digest(JSON.stringify(index)),thinkingV69.searchHashes.other);
  const refs=JSON.parse(historicalFile('content/references.json'));for(const [id,row]of Object.entries(thinkingV69.referenceRows)){assert.equal(digest(JSON.stringify(refs[id].slice(0,row.count))),row.hash,id);if(!thinkingIds.has(id))assert.equal(refs[id].length,row.count,id);}for(const id of Object.keys(refs))assert.ok(thinkingV69.referenceRows[id]||thinkingIds.has(id),id);
- const legacy=JSON.parse(fs.readFileSync(path.join(root,'content/legacy-demos.json')));assert.deepEqual(Object.keys(legacy),Object.keys(thinkingV69.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),thinkingV69.legacyRows[id],id);
+ const legacy=JSON.parse(fileToV75('content/legacy-demos.json'));assert.deepEqual(Object.keys(legacy),Object.keys(thinkingV69.legacyRows).filter(id=>id!=='y2025q24'));for(const [id,v]of Object.entries(legacy))assert.equal(digest(JSON.stringify(v)),thinkingV69.legacyRows[id],id);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))),base=structuredClone(thinkingV69.manifest);assert.deepEqual(manifest.chapters[11].ids.slice(0,8),base.chapters[11].ids);assert.deepEqual(manifest.chapters[11].files.slice(0,1),base.chapters[11].files);delete manifest.chapters[11];delete base.chapters[11];assert.deepEqual(manifest,base);
 });
 test('v70 cache builds real prefix data and repeated queries reuse confirmed storage',()=>{
@@ -2210,7 +2212,7 @@ test('v71 task manager service state is distinct from startup type without movin
 const excelV71=require('./v72-protection.cjs');
 test('v72 exact incremental delta preserves formal v71 and all other chapters plus shared visuals',()=>{
  for(const [file,expected]of Object.entries(excelV71.base.protectedFiles))assert.equal(digest(excelV71.fileToV71(file)),expected,file);
- const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter4.json')));
+ const notes=JSON.parse(fileToV75('content/chapter4.json'));
  assert.equal(notes.length,46);assert.equal(notes.reduce((n,x)=>n+x.points.length,0),369);
  assert.deepEqual(notes.map(n=>n.id),excelV71.base.chapter4.map(n=>n.id));
  for(const [i,n]of notes.entries()){
@@ -2220,7 +2222,7 @@ test('v72 exact incremental delta preserves formal v71 and all other chapters pl
  }
  assert.equal(digest(JSON.stringify(excelV71.searchToV71())),excelV71.base.searchHash);
  const tampered=structuredClone(notes.find(n=>n.id==='y2020q58'));tampered.points[0]+='changed';assert.throws(()=>excelV71.noteToV71(tampered),/y2020q58\/points/);
- const refs=JSON.parse(fs.readFileSync(path.join(root,'content/references.json')));
+ const refs=JSON.parse(fileToV75('content/references.json'));
  for(const [id,change]of Object.entries(excelV71.base.references))assert.equal(digest(JSON.stringify(refs[id])),change.afterHash,id+' current evidence');
 });
 test('v72 added subtopics search and navigate to original-index anchors without losing live state',()=>{
@@ -2268,7 +2270,7 @@ const pptV72=require('./powerpoint-v72-protection.json');
 const {fileToV73,searchToV73}=require('./v74-protection.cjs');
 const pptV73Additions={'merged-11':2,'syllabus-ppt-output':2,'y2023q35':2,'y2025q53':1};
 test('v73 seven appended points retain all v72 point identities and unchanged product bytes',()=>{
- const notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter5.json')));
+ const notes=JSON.parse(fileToV75('content/chapter5.json'));
  assert.equal(notes.length,22);assert.deepEqual(notes.map(n=>n.id),pptV72.chapter5.map(n=>n.id));
  for(const [i,n]of notes.entries()){
   const b=pptV72.chapter5[i];assert.equal(n.points.length,b.count+(pptV73Additions[n.id]||0),n.id+' exact increment');
@@ -2295,7 +2297,7 @@ test('v73 all seven appended anchors render and are indexed by their new teachin
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json'))).chapters[5].models,20);e.dom.window.close();
 });
 test('v73 exact inverse rejects altered approved fields and leaves unauthorized changes for historical guards',()=>{
- const projection=require('./v73-protection.cjs'),notes=JSON.parse(fs.readFileSync(path.join(root,'content/chapter5.json')));
+ const projection=require('./v73-protection.cjs'),notes=JSON.parse(fileToV75('content/chapter5.json'));
  const validateNote=n=>{const old=projection.noteToV72(n),row=pptV72.chapter5.find(r=>r.id===n.id);assert.equal(digest(JSON.stringify(old)),row.noteHash,n.id+' exact baseline');};
  for(const n of notes)validateNote(n);
  const target=notes.find(n=>n.id==='merged-11');
@@ -2332,8 +2334,8 @@ test('v74 ten appended points preserve exact v73 identities groups references an
   const groups=n.pointGroups?.flatMap(g=>g.indices)||n.points.map((_,i)=>i);assert.deepEqual([...groups].sort((a,b)=>a-b),n.points.map((_,i)=>i),n.id+' exact coverage');
  }
  assert.equal(added,10);
- for(const [file,hash]of Object.entries(networkV73.protectedFiles))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
- for(const [file,hash]of Object.entries(networkV73.labBundleHashes))assert.equal(digest(fs.readFileSync(path.join(root,file))),hash,file);
+ for(const [file,hash]of Object.entries(networkV73.protectedFiles))assert.equal(digestToV75(file),hash,file);
+ for(const [file,hash]of Object.entries(networkV73.labBundleHashes))assert.equal(digest(fileToV75(file)),hash,file);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/labs/manifest.json')));assert.deepEqual(manifest,networkV73.manifest);assert.equal(manifest.chapters[6].models,15);assert.equal(manifest.chapters[6].ids.length,15);
  const refs=JSON.parse(fileToV74('content/references.json'));assert.deepEqual(Object.keys(refs),Object.keys(networkV73.referencePrefixes));
  for(const [id,rows]of Object.entries(networkV73.referencePrefixes)){assert.deepEqual(refs[id].slice(0,rows.length),rows,id+' reference prefix');if(!networkV74Additions[id])assert.deepEqual(refs[id],rows,id+' unchanged references');}
@@ -2392,5 +2394,8 @@ test('v74 exact inverse rejects target and unrelated tampering malformed bytes w
  const untouched=Buffer.from('arbitrary bytes\n');assert.equal(projection.projectFileToV73('unrelated.file',untouched),untouched,'unrelated bytes pass through');
 });
 
-// Current-release checks consume the real v75 source and generated DOM.
+// The v75 suite keeps its historical file proofs and runs on the current DOM.
 require("./v75-regression.cjs")({env,open,click,change,allNotes});
+
+require('./v77-integrity.cjs');
+require('./v77-regression.cjs')({env,open,click,change,homeEnv,typeGlobal});

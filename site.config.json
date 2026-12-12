@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 77,
   "years": [
     2020,
     2021,
@@ -8,5 +8,12 @@
     2024,
     2025,
     2026
-  ]
+  ],
+  "exam": {
+    "year": 2027,
+    "notice": "https://www.sdzk.cn/NewsInfo.aspx?BCID=1195&CID=1133&NewsID=7445",
+    "pdf": "https://www.sdzk.cn/Floadup/file/20261130/6393165269762486965585401.pdf",
+    "firstPage": 15,
+    "pageOffset": 1
+  }
 }

@@ -83,8 +83,9 @@ register(['y2022q58'],'复制倍率，框选工资，再选择性粘贴','从第
     office('Excel','开始',btn('复制','copy')+btn('选择性粘贴…','paste'),`${field('multiplier','M1 倍率（初始选中）',s.multiplier,'number','step="0.01"')}${salarySheet(s)}${s.paste?dialog('选择性粘贴',select('operation','运算',s.operation,[['multiply','乘'],['add','加'],['subtract','减'],['divide','除'],['none','无（普通覆盖）']])+`<p>已复制：${s.copied??'空'}；目标：${s.start<0?'未选中':`J${Math.min(s.start,s.end)+3}:J${Math.max(s.start,s.end)+3}`}</p>`,btn('确定','apply')+btn('取消','cancel')):''}`)+`<div class="lab-controls">${btn('键盘辅助：选择 J3:J6','all')}</div>${output(s.message)}`,
     (s,a,v)=>{if(a==='copy'){s.copied=s.start<0?s.multiplier:s.values[s.start];s.message=`已复制 ${s.copied}，现在选中目标工资。`;}if(a==='cell')s.start=s.end=Number(v);if(a==='all'){s.start=0;s.end=3;}if(a==='paste')s.paste=true;if(a==='cancel')s.paste=false;if(a==='apply'){if(s.copied===null||s.start<0){s.message='需要先复制倍率并选择目标区域。';return;}if(s.operation==='divide'&&s.copied===0){s.message='本例不执行除以0：请取消后复制非零常数。';return;}s.values=s.values.map((x,i)=>i>=Math.min(s.start,s.end)&&i<=Math.max(s.start,s.end)?Math.round((s.operation==='multiply'?x*s.copied:s.operation==='add'?x+s.copied:s.operation==='subtract'?x-s.copied:s.operation==='divide'?x/s.copied:s.copied)*100)/100:x);s.paste=false;s.message='所选单元格的数值已改变；未选中的单元格保持原值。';}},(s,k,v)=>{s[k]=k==='multiplier'?number(v,0,100):v;if(k==='multiplier')s.start=s.end=-1;});
 register(['y2022q59'],'工龄究竟是取整，还是只改显示','改变日期，看INT、ROUND和显示格式得出的区别。',{start:'2020-09-01',end:'2022-05-07'},s=>{
-    const days=daysBetween(s.start,s.end),years=days/365;const valid=Number.isFinite(days)&&days>=0;
-    return `<div class="lab-controls">${field('start','入职日期',s.start,'date')}${field('end','计算基准日',s.end,'date')}</div>${valid?office('Excel','公式',`<code>=INT((基准日-入职日)/365)</code>`,table(['方法','显示值','实际数值'],[['INT向下取整',Math.floor(years),Math.floor(years)],['ROUND四舍五入',Math.round(years),Math.round(years)],['原值只显示0位小数',Math.round(years),years.toFixed(6)]]))+output(`${days}天 ÷ 365 = ${years.toFixed(6)}。满365天才增加一个整年。`):output('请选择合法日期，且入职日期不得晚于基准日。')}${coach('为了可重复观察，这里手动指定基准日；实际公式TODAY()读取当天日期。')}`;
+    const days=daysBetween(s.start,s.end),years=days/365;const validDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&v>='1900-03-01'&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+    const valid=validDate(s.start)&&validDate(s.end)&&Number.isFinite(days)&&days>=0;
+    return `<div class="lab-controls">${field('start','入职日期',s.start,'date','min="1900-03-01" max="9999-12-31"')}${field('end','计算基准日',s.end,'date','min="1900-03-01" max="9999-12-31"')}</div>${valid?office('Excel','公式',`<code>=INT((基准日-入职日)/365)</code>`,table(['方法','显示值','实际数值'],[['INT向下取整',Math.floor(years),Math.floor(years)],['ROUND四舍五入',Math.round(years),Math.round(years)],['原值只显示0位小数',Math.round(years),years.toFixed(6)]]))+output(`${days}天 ÷ 365 = ${years.toFixed(6)}。满365天才增加一个整年。`):output('请选择 1900-03-01 至 9999-12-31 的合法日期，且入职日期不得晚于基准日。')}${coach('本例避开 1900 日期系统中虚构的 2 月 29 日。基准日可以手动指定，TODAY() 则按当天日期计算。')}`;
   },()=>{});
 register(['y2022q61'],'复制说明，不覆盖证件编号','创建批注后选择多格，用选择性粘贴只复制批注。',{values:salaryRows,comments:['请核对原始证件','','',''],start:0,end:0,clipboard:null,paste:false,kind:'comments',message:'第一格已有批注，其他格没有。'},s=>
     office('Excel','开始 / 审阅',btn('复制','copy')+btn('选择性粘贴…','paste'),`${salarySheet(s,'comments')}${s.start>=0?`<aside class="lab-comment">批注：${esc(s.comments[s.start]||'无')}</aside>`:''}${s.paste?dialog('选择性粘贴',select('kind','粘贴',s.kind,[['comments','批注'],['format','格式']]),btn('确定','apply')+btn('取消','cancel')):''}`)+`<div class="lab-controls">${btn('键盘辅助：选择后3格','all')}</div>${output(s.message)}`,
@@ -223,16 +224,29 @@ function parseCSV(text,delimiter=',') {
   }
 const excelDigits=v=>{const digits=v.replace(/^0+/,'')||'0';return digits.length>15?digits.slice(0,15)+'0'.repeat(digits.length-15):digits;};
 const csvText='职工号,姓名,档案编号\n0012,"王,宁",001234567890123456\n0013,李明,002345678901234567';
-register(['y2021q47'],'导入向导：先分列，再把长编号设为文本','原样显示CSV，再逐页检查分隔符与列类型。',{step:0,delimiter:',',textColumns:true,imported:false,message:'示例编号是虚构文本，不对应真实身份。'},s=>{
-    const rows=parseCSV(csvText,s.delimiter);const type=s.textColumns?'文本':'常规';
-    return office('Excel','数据',btn('自文本','start','',s.step?'disabled':''),s.imported?table(rows[0],rows.slice(1).map(r=>r.map((v,i)=>i!==1&&!s.textColumns?(i===0?String(Number(v)):excelDigits(v)):esc(v)))):s.step?dialog(`文本导入向导 · 第${s.step}步`,s.step===1?'<p>选择分隔符号；文件为UTF-8示例文本。</p><pre class="lab-code">'+esc(csvText)+'</pre>':s.step===2?select('delimiter','分隔符',s.delimiter,[[',','逗号'],[';','分号'],['\t','制表符']])+table(rows[0],rows.slice(1)):select('textColumns','职工号与档案编号列',String(s.textColumns),[['true','文本'],['false','常规']])+`<p>当前类型：${type}。文本可保留前导0和长编号。</p>`,(s.step>1?btn('上一步','back'):'')+btn(s.step===3?'完成':'下一步',s.step===3?'finish':'next')+btn('取消','cancel')):'<p class="lab-empty">工作表尚未导入数据。</p>')+output(s.message);
+register(['y2021q47'],'导入向导：先分列，再把长编号设为文本','原样显示CSV，再逐页检查分隔符与列类型。',{step:0,delimiter:',',textColumns:true,imported:false,sourceVersion:1,loadedVersion:0,destination:'new',connected:true,message:'示例编号是虚构文本，不对应真实身份。'},s=>{
+    const source=version=>version===2?csvText+'\n0014,学生丙,000000123456789012':csvText;
+    const rows=parseCSV(source(s.imported?s.loadedVersion:s.sourceVersion),s.delimiter);const type=s.textColumns?'文本':'常规';
+    return office('Excel','数据',btn('自文本','start','',s.step?'disabled':'')+
+      btn('模拟本地源表增加一行','newRow','',s.step||s.sourceVersion===2?'disabled':'')+
+      btn('刷新已载入的数据','reload','',s.step||!s.imported?'disabled':''),s.imported?table(rows[0],rows.slice(1).map(r=>r.map((v,i)=>i!==1&&!s.textColumns?(i===0?String(Number(v)):excelDigits(v)):esc(v)))):s.step?dialog(`文本导入向导 · 第${s.step}步`,s.step===1?'<p>选择分隔符号；文件为UTF-8示例文本。</p><pre class="lab-code">'+esc(source(s.sourceVersion))+'</pre>':s.step===2?select('delimiter','分隔符',s.delimiter,[[',','逗号'],[';','分号'],['\t','制表符']])+table(rows[0],rows.slice(1)):select('textColumns','职工号与档案编号列',String(s.textColumns),[['true','文本'],['false','常规']])+`<p>当前类型：${type}。文本可保留前导0和长编号。</p>`+
+        select('destination','载入位置',s.destination,[['new','新工作表 A1'],['free','本表空白区 E2'],['busy','本表已用区 A1']])+
+        select('connected','练习方式',String(s.connected),[['true','保留文件连接'],['false','仅保留值']]),(s.step>1?btn('上一步','back'):'')+btn(s.step===3?'完成':'下一步',s.step===3?'finish':'next')+btn('取消','cancel')):'<p class="lab-empty">工作表尚未导入数据。</p>')+
+      `<p data-csv-status>本地样例 · 源表 ${s.sourceVersion+1} 条记录。${s.imported?`${s.destination==='new'?'新工作表 A1':'本表 E2'} · ${s.connected?'保留连接':'静态值'} · 已载入 ${s.loadedVersion+1} 条。`:'本示例不会读取设备文件。'} </p>`+output(esc(s.message));
   },(s,a)=>{
     if(a==='start'){
       if(s.step)return;
-      s.previousImport={imported:s.imported,delimiter:s.delimiter,textColumns:s.textColumns};
+      s.previousImport={imported:s.imported,delimiter:s.delimiter,textColumns:s.textColumns,destination:s.destination,connected:s.connected};
       s.step=1;s.imported=false;return;
     }
-    if(!s.step)return;
+    if(!s.step){
+      if(a==='newRow'&&s.sourceVersion===1){s.sourceVersion=2;s.message='源文件增加一条记录。导入后的工作表不会立即变化。';}
+      if(a==='reload'&&s.imported){
+        if(!s.connected){s.message='只有静态值，没有连接。要读取变化需重新导入。';return;}
+        s.loadedVersion=s.sourceVersion;s.message='已按保留的连接刷新，请对照源表和载入行数。';
+      }
+      return;
+    }
     if(a==='next'&&s.step<3)s.step++;
     if(a==='back'&&s.step>1)s.step--;
     if(a==='cancel'){
@@ -241,10 +255,11 @@ register(['y2021q47'],'导入向导：先分列，再把长编号设为文本','
     }
     if(a==='finish'&&s.step===3){
       if(s.delimiter!==','){s.message='预览仍是一列：应先选择与源文件一致的逗号分隔符。';return;}
-      s.imported=true;s.step=0;s.previousImport=null;
+      if(s.destination==='busy'){s.message='目标区域已有内容，未覆盖。请选择本表示例空白区域或新工作表。';return;}
+      s.loadedVersion=s.sourceVersion;s.imported=true;s.step=0;s.previousImport=null;
       s.message=s.textColumns?'文本列保留了前导0和全部字符；带引号的“王,宁”仍是一格。':'常规数值推断丢掉前导0，超过15位的数字不可靠；应从源文件重新以文本导入。';
     }
-  },(s,k,v)=>{s[k]=k==='textColumns'?v==='true':v;});
+  },(s,k,v)=>{if(s.step)s[k]=['textColumns','connected'].includes(k)?v==='true':v;});
 const phoneData=['13000000001','13000000002','13000000003'];
 register(['y2021q49'],'辅助列脱敏，粘贴值后切断公式依赖','创建公式、向下填充、复制结果，再选择性粘贴为值。',{values:phoneData,names:['王宁','李明','赵敏'],pastedFormulas:false,formatted:false,formula:false,filled:0,copied:null,pane:false,kind:'values',message:'D列为虚构号码，F列尚无公式。'},s=>{
     const masks=s.values.map(v=>v.slice(0,7)+'****');return office('Excel','开始',btn('复制辅助列','copy')+btn('选择性粘贴…','paste'),`${table(['行','B 姓名','D 联系电话','F 辅助列'],s.values.map((v,i)=>[i+2,esc(s.names[i]),`<span data-paste-target style="${s.formatted?'background:#fff0be;font-weight:bold':''}">${esc(v)}</span>`+(s.pastedFormulas?`<small>=LEFT(B${i+2},7)&amp;"****"</small>`:''),`<div class="lab-lookup-cell" data-fill-index="${i}"><span style="background:#fff0be;font-weight:bold">${s.formula&&i<=s.filled?esc(masks[i]):''}</span>${s.formula&&i===0?'<button data-lab-drag="fill" class="lab-fill-handle" aria-label="向下拖动填充柄"></button>':''}</div>`]))}${s.pane?dialog('粘贴到D2:D4',select('kind','粘贴',s.kind,[['values','值'],['formulas','公式'],['formats','格式']]),btn('确定','apply')+btn('取消','cancel')):''}`)+`<div class="lab-controls">${btn('在F2输入 =LEFT(D2,7)&"****"','formula')}${btn('键盘辅助：填充辅助列','fill')}${btn('尝试直接在D2输入引用D2的公式','circular')}</div>${output(s.message)}`;
@@ -376,7 +391,7 @@ function actScholarship(s,a){
  if(a==='subjectsApply'&&s.copy){s.filtered=true;s.subjectsPane=false;s.message='两层条件取交集：先满足总分排名，再要求五科均≥75。高级筛选仅隐藏未达标记录。';}
  if(a==='subjectsClear'){s.filtered=false;s.message='奖学金表恢复已复制的前25%记录；不会变回源表全部8人。';}
 }
-register(['y2020q9','y2026q51'],'设置条件区，再观察高级筛选和清除','条件同一行是AND、不同行是OR；输出可留在原处或复制到旁表。',{scenario:'logic',scholarship:{top:false,copy:null,filtered:false,rankPane:false,subjectsPane:false},mode:'advanced',autoEnabled:true,autoThreshold:80,logic:'and',destination:'inplace',threshold:80,filtered:false,copy:null,applied:{logic:'and',threshold:80}},s=>{
+register(['y2020q9','y2026q51'],'设置条件区，再观察高级筛选和清除','两张筛选卡共用这个高级筛选练习。同一行是 AND，不同行是 OR，结果可原地显示或复制。',{scenario:'logic',scholarship:{top:false,copy:null,filtered:false,rankPane:false,subjectsPane:false},mode:'advanced',autoEnabled:true,autoThreshold:80,logic:'and',destination:'inplace',threshold:80,filtered:false,copy:null,applied:{logic:'and',threshold:80}},s=>{
  const scenario=controls(select('scenario','真题场景',s.scenario,[['logic','条件区AND / OR'],['scholarship','奖学金：前25%再筛五科']]));
  if(s.scenario==='scholarship')return scenario+renderScholarship(s.scholarship);
  const hit=r=>s.logic==='and'?r[1]==='女'&&r[2]>=Number(s.threshold):r[1]==='女'||r[2]>=Number(s.threshold);
@@ -401,9 +416,33 @@ register(['y2025q52'],'跨表按编号查找，再给整行设置条件格式','
  else if(k.startsWith('end'))s.ends[Number(k.slice(3))]=v;
  else s[k]=['full','lockedRow'].includes(k)?v==='true':v;
 });
-register(['y2025q50'],'从日期取月份，再真正向下填充','在E3输入公式，拖动右下角填充柄，逐行读取B列日期。',{dates:['2024-03-15','2024-06-20','2024-11-08'],filled:0,formula:'=MONTH(B3)&"月"'},s=>
- controls(field('formula','E3公式',s.formula)+btn('键盘辅助：向下填充','fill'))+office('Excel','公式','<span>选中E3，将填充柄向下拖</span>',table(['行','B 日期','E 月份'],s.dates.map((v,i)=>{const valid=/^=MONTH\(B3\)&"月"$/i.test(s.formula.trim()),month=v?Number(v.slice(5,7))+'月':'日期为空';return[i+3,field('date'+i,'第'+(i+3)+'行日期',v,'date'),`<div class="lab-lookup-cell" data-fill-index="${i}">${i<=s.filled?(valid?month:'请检查公式'):'—'}<small>${i<=s.filled?esc(s.formula.replace(/B3/gi,'B'+(i+3))):''}</small>${i===0?'<button class="lab-fill-handle" data-lab-drag="fill" aria-label="向下拖动月份填充柄"></button>':''}</div>`];})))+output('MONTH返回1—12的数值，&"月"把它连接成文本。B3是相对引用，下拉后变为B4、B5。'),
- (s,a)=>{if(a==='fill')s.filled=2;},(s,k,v)=>{if(k.startsWith('date'))s.dates[Number(k.slice(4))]=v;else{s.formula=v;s.filled=0;}});
+function monthFill(input){
+  const parsed=/^=\s*MONTH\s*\(\s*(\$?)B(\$?)3\s*\)\s*(&\s*"月")?\s*$/i.exec(input.trim());
+  return parsed&&{col:parsed[1],row:parsed[2],text:!!parsed[3]};
+}
+register(['y2025q50'],'从日期取月份，再真正向下填充','在 E3 输入 MONTH，选择返回数值或连接“月”，再比较固定行和相对行的填充结果。',{
+  dates:['2024-03-15','2024-06-20','2024-11-08'],filled:0,formula:'=MONTH(B3)&"月"'
+},s=>{
+  const config=monthFill(s.formula);
+  const rows=s.dates.map((v,i)=>{
+    const from=config?.row?0:i;
+    const date=s.dates[from];
+    const value=!config?'未支持此写法':!date?'日期待填':Number(date.split('-')[1])+(config.text?'月':'');
+    const ref=config?`=MONTH(${config.col}B${config.row}${3+from})${config.text?'&"月"':''}`:'';
+    return [i+3,field('date'+i,'第'+(i+3)+'行日期',v,'date'),
+      `<div class="lab-lookup-cell" data-fill-index="${i}"><b data-month-value>${i<=s.filled?value:'—'}</b><small>${i<=s.filled?esc(ref):''}</small>${i===0?'<button class="lab-fill-handle" data-lab-drag="fill" aria-label="向下拖动月份填充柄"></button>':''}</div>`];
+  });
+  const detail=config?(config.text?'连接“月”后是文本。':'MONTH 返回数值。')+(config.row?'行号已锁定，三行都读取 B3。':'行号相对，依次读取 B3、B4、B5。'):'本练习只解析 MONTH 引用 B3 的写法，可用 $ 锁行或锁列，也可连接“月”。其他合法公式未模拟。';
+  return controls(field('formula','E3 公式',s.formula)+btn('键盘辅助：向下填充','fill'))+
+    controls(['=MONTH(B3)','=MONTH(B3) & "月"','=MONTH($B$3)&"月"'].map(f=>btn(esc(f),'monthSample',f)).join(''))+
+    office('Excel','公式','<span>选中 E3，将填充柄向下拖</span>',table(['行','B 日期','E 月份'],rows))+output(detail);
+},(s,a,v)=>{
+  if(a==='fill')s.filled=2;
+  if(a==='monthSample'){s.formula=v;s.filled=0;}
+},(s,k,v)=>{
+  if(/^date[012]$/.test(k))s.dates[Number(k.slice(4))]=v;
+  if(k==='formula'){s.formula=String(v);s.filled=0;}
+});
 register(['y2025q51'],'表格排序后，折线图跟着数据顺序改变','按客流量升降序排列完整记录，对照横轴与折线的位置。',{order:'original'},s=>{
  const data=[['景区A',3261],['景区B',2311],['景区C',3261]],rows=s.order==='original'?data:[...data].sort((a,b)=>(a[1]-b[1])*(s.order==='asc'?1:-1));
  const points=rows.map((r,i)=>`${70+i*150},${220-r[1]/4000*160}`).join(' ');
@@ -826,16 +865,19 @@ function extract(s){
     // The exposed fields represent numeric function arguments; missing arguments are not silently supplied.
     if(rawCount===''||(s.fn==='MID'&&rawStart===''))return{pending:true,value:'',indices:[]};
     if(!Number.isFinite(count)||count<0||(s.fn==='MID'&&(!Number.isFinite(start)||start<1)))return{error:true,value:'#VALUE!',indices:[]};
-    const n=Math.floor(count),from=s.fn==='MID'?Math.floor(start)-1:s.fn==='RIGHT'?Math.max(0,text.length-n):0;
-    return{value:text.slice(from,from+n),indices:Array.from({length:text.length},(_,i)=>i).filter(i=>i>=from&&i<from+n)};
+    const units=s.countMode==='modern'?Array.from(text):text.split('');
+    const n=Math.floor(count),from=s.fn==='MID'?Math.floor(start)-1:s.fn==='RIGHT'?Math.max(0,units.length-n):0;
+    return{value:units.slice(from,from+n).join(''),indices:Array.from({length:units.length},(_,i)=>i).filter(i=>i>=from&&i<from+n)};
   }
 register(['y2020q56'],'改动参数，观察真正被提取的字符','从1开始数位置；函数结果和下方字符尺同步变化。',
-    {text:'20210103',fn:'MID',start:'7',count:'2'},s=>{
+    {text:'20210103',fn:'MID',start:'7',count:'2',countMode:'legacy'},s=>{
+      const units=s.countMode==='modern'?Array.from(s.text):s.text.split('');
+      const asText=text=>text.replace(/[\uD800-\uDFFF]/gu,c=>'U+'+c.charCodeAt(0).toString(16).toUpperCase());
       const result=extract(s),formula=`=${s.fn}(A2,${s.fn==='MID'?s.start+',':''}${s.count})`;
-      return controls(field('text','A2 源文本',s.text,'text','maxlength="48"')+select('fn','提取函数',s.fn,[['MID','MID：从指定位置取'],['LEFT','LEFT：从左端取'],['RIGHT','RIGHT：从右端取']])+(s.fn==='MID'?field('start','起始位置 start_num',s.start,'number','step="1"'):'')+field('count','字符数量 num_chars',s.count,'number','step="1"'))+
-        office('Excel','公式',`<code class="lab-formula">${esc(formula)}</code>`,simpleTable(['A 源文本','B 提取结果'],[[esc(s.text),`<strong data-extract-result style="font-size:20px;color:${result.error?'#ad345f':'#5d4678'}">${result.pending?'待输入':result.value===''?'&nbsp;':esc(result.value)}</strong>`]]))+
-        `<div style="margin-top:14px"><b>字符位置尺</b><div aria-label="源文本字符及位置" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${s.text.split('').map((ch,i)=>`<span data-character-index="${i+1}" style="display:grid;min-width:30px;padding:4px 3px;text-align:center;border-radius:5px;background:${result.indices.includes(i)?'#ead6f0':'#f2eff5'};border:1px solid ${result.indices.includes(i)?'#9d6ba8':'transparent'}"><small>${i+1}</small><b style="font-size:18px">${ch===' '?'␠':esc(ch)}</b></span>`).join('')||'<span>源文本为空</span>'}</div></div>`+
-        output(result.pending?'补齐参数后计算；起点和数量可以试填0或负数，观察边界。':result.error?'#VALUE!：MID起点必须至少为1；MID、LEFT、RIGHT的字符数量不能为负。':result.value===''?'结果为空字符串 ""，没有取到字符。它不是数值0。':`结果为文本“${esc(result.value)}”，共取出 ${result.value.length} 个字符。${/^0\d/.test(result.value)?'前导0仍然保留。':''}`);
+      return controls(field('text','A2 源文本',s.text,'text','maxlength="48"')+select('countMode','位置口径',s.countMode,[['legacy','传统方式 · UTF-16 码元'],['modern','兼容版本 2 · 代理对计 1']])+select('fn','提取函数',s.fn,[['MID','MID：从指定位置取'],['LEFT','LEFT：从左端取'],['RIGHT','RIGHT：从右端取']])+(s.fn==='MID'?field('start','起始位置 start_num',s.start,'number','step="1"'):'')+field('count','字符数量 num_chars',s.count,'number','step="1"'))+
+        office('Excel','公式',`<code class="lab-formula">${esc(formula)}</code>`,simpleTable(['A 源文本','B 提取结果'],[[esc(s.text),`<strong data-extract-result style="font-size:20px;color:${result.error?'#ad345f':'#5d4678'}">${result.pending?'待输入':result.value===''?'&nbsp;':esc(asText(result.value))}</strong>`]]))+
+        `<div style="margin-top:14px"><b>字符位置尺</b><p>${units.length} 个计数单位。传统方式中，若只取到半个代理对，示意图以 U+ 编号代替。试输入 A😀B 对照两种口径。</p><div aria-label="源文本字符及位置" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${units.map((ch,i)=>`<span data-character-index="${i+1}" style="display:grid;min-width:30px;padding:4px 3px;text-align:center;border-radius:5px;background:${result.indices.includes(i)?'#ead6f0':'#f2eff5'};border:1px solid ${result.indices.includes(i)?'#9d6ba8':'transparent'}"><small>${i+1}</small><b style="font-size:18px">${ch===' '?'␠':esc(asText(ch))}</b></span>`).join('')||'<span>源文本为空</span>'}</div></div>`+
+        output(result.pending?'补齐参数后计算；起点和数量可以试填0或负数，观察边界。':result.error?'#VALUE!：MID起点必须至少为1；MID、LEFT、RIGHT的字符数量不能为负。':result.value===''?'结果为空字符串 ""，没有取到字符。它不是数值0。':`结果为文本“${esc(asText(result.value))}”，共取出 ${result.indices.length} 个计数单位。${/^0\d/.test(result.value)?'前导0仍然保留。':''}`);
     },()=>{},(s,k,v)=>{s[k]=String(v);});
 registry.y2020q56.extract=extract;
 const dateSerial=(Date.UTC(2026,8,5)-Date.UTC(1899,11,30))/86400000+14.5/24;
@@ -1112,7 +1154,9 @@ register(['y2020q47'],'居中的标题下面，到底还有几个单元格','对
     function primary(){skip();if(text[pos]==='('){pos++;const value=expression();skip();if(text[pos]!==')')fail('缺少右括号');pos++;return value;}const match=text.slice(pos).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);if(!match)fail(pos>=text.length?'这里还需要一个数值':`无法识别“${text[pos]}”`,/[A-Za-z×]/.test(text[pos]||'')?'#NAME?':'公式未完成');pos+=match[0].length;return Number(match[0]);}
     function unary(){skip();if(text[pos]==='+'||text[pos]==='-'){const sign=text[pos++];return (sign==='-'?-1:1)*unary();}return primary();}
     function percent(){let value=unary();skip();while(text[pos]==='%'){pos++;value/=100;skip();}return value;}
-    function power(){let value=percent();skip();while(text[pos]==='^'){pos++;value=Math.pow(value,percent());skip();}return value;}
+    function power(){let value=percent();skip();while(text[pos]==='^'){pos++;const exponent=percent();
+      if(value===0&&exponent===0)fail('0 的 0 次方超出本模型范围，请按指定版本核对','演示未支持');
+      value=Math.pow(value,exponent);skip();}return value;}
     function product(){let value=power();skip();while(text[pos]==='*'||text[pos]==='/'){const op=text[pos++],right=power();if(op==='/'&&right===0)fail('除数为0','#DIV/0!');value=op==='*'?value*right:value/right;skip();}return value;}
     function expression(){let value=product();skip();while(text[pos]==='+'||text[pos]==='-'){const op=text[pos++],right=product();value=op==='+'?value+right:value-right;skip();}return value;}
     try{const value=expression();skip();if(pos!==text.length)fail(`这里的“${text[pos]}”不是本例支持的运算符`,/[A-Za-z×]/.test(text[pos])?'#NAME?':'不支持的表达式');if(!Number.isFinite(value))fail('结果超出本例可表示范围','#NUM!');return {type:'公式',value:String(Number(value.toPrecision(15))),detail:'本例依次处理括号、负号、百分号、乘方、乘除、加减；同级从左向右。'};}catch(error){return {type:'公式',value:error.code||'无法计算',detail:`第${error.position||pos+1}个字符附近：${error.message||'请检查表达式'}。${text.includes('×')?'Excel乘法使用星号 *。':''}`};}
@@ -1128,10 +1172,13 @@ register(['y2020q47'],'居中的标题下面，到底还有几个单元格','对
     return {...value,raw:text,bar:value.type==='数值'?value.value:text};
   }
   const addresses=['A1','B1','A2','B2','A3','B3'];
+  // Round the decimal record for display only; never change the edit bar.
+  const twoDigits=new Intl.NumberFormat('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+  const twoPercent=new Intl.NumberFormat('en-US',{style:'percent',useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
   function shown(cell){
     if(cell.raw==='')return '';
     const r=inputRecord(cell.raw),v=Number(r.value);
-    if(r.type!=='文本'&&Number.isFinite(v))return cell.format==='fixed2'?v.toFixed(2):cell.format==='percent'?(v*100).toFixed(2)+'%':r.value;
+    if(r.type!=='文本'&&Number.isFinite(v))return cell.format==='fixed2'?twoDigits.format(v):cell.format==='percent'?twoPercent.format(v):r.value;
     return r.value;
   }
   function commitInput(s,move=0){
@@ -1149,7 +1196,7 @@ register(['y2020q47'],'居中的标题下面，到底还有几个单元格','对
       window.NOTE_LABS.ui.select('format','当前格的显示格式',cell.format,[['general','常规（本例不按列宽切换科学计数）'],['fixed2','数值：2位小数'],['percent','百分比：2位小数']])+
       `<p>比较示例：${['2*3','=2*3',"'001",'12.857','0.25'].map(x=>btn(esc(x),'example',x)).join('')}</p>`+
       (value?table(['原输入','保存类型','单元格显示'],[[esc(cell.raw),value.type,`<span data-input-display>${esc(shown(cell))}</span>`]]):'<p class="lab-empty">当前格尚无已确认内容。</p>'))+
-      output(esc(s.message)+(value?' '+esc(value.detail):''))+coach('网页仅模拟这6格的短文本、数值、单引号、百分数、科学计数、0 空格分数及无引用的 + - * / % ^ 算术公式。日期地区解析、超过15位数值的精确截断、单元格引用与函数未模拟；不生成Excel文件。选择另一格会先确认当前输入，切换后编辑栏显示该格已保存内容。');
+      output(esc(s.message)+(value?' '+esc(value.detail):''))+coach('两位小数采用十进制舍入显示，单元格保留实际输入，本例不重建 Excel 底层精度处理。网页仅模拟这6格的短文本、数值、单引号、百分数、科学计数、0 空格分数及无引用的 + - * / % ^ 算术公式。日期地区解析、超过15位数值的精确截断、单元格引用与函数未模拟；不生成Excel文件。选择另一格会先确认当前输入，切换后编辑栏显示该格已保存内容。');
   },(s,a,v)=>{
     if(a==='apply')commitInput(s);
     if(a==='cancel'){s.raw=s.cells[s.active].raw;s.message='已取消本次未确认修改，原内容与格式保留。';}
@@ -1213,7 +1260,7 @@ register(['y2020q47'],'居中的标题下面，到底还有几个单元格','对
     first:'group',descending:true,rows:sortRows,message:'源记录还未排序。'
   },s=>office('Excel','数据 · 排序',select('first','主要关键字',s.first,[['group','班级优先'],['score','成绩优先']])+select('descending','成绩次序',String(s.descending),[['true','降序'],['false','升序']])+btn('确定排序','sort'),
     table(['学号','班级','成绩'],s.rows.map(row=>[row.id,row.group,row.score])))+output(esc(s.message))+
-    '<p class="core-caption">班级按一班、二班排列；主次条件均相同后，按学号升序打破同分。</p>',
+    '<p class="core-caption">班级按自定义序列“一班、二班”排列。主次条件均相同后，按学号升序打破同分。</p>',
     (s,a)=>{if(a!=='sort')return;const compare={group:(a,b)=>a.group===b.group?0:a.group==='一班'?-1:1,score:(a,b)=>(a.score-b.score)*(s.descending?-1:1)};const order=s.first==='group'?['group','score']:['score','group'];s.rows.sort((a,b)=>compare[order[0]](a,b)||compare[order[1]](a,b)||Number(a.id)-Number(b.id));s.message='已按'+(s.first==='group'?'班级→成绩':'成绩→班级')+'→学号排序，整条记录一起移动。';},(s,k,v)=>{s[k]=k==='descending'?v==='true':v;});
 
   register(['syllabus-excel-whatif-table'],'试代销量与单价，计算一组结果','B4=B2×B3；单变量只改变销量，双变量同时比较单价和销量。',{
