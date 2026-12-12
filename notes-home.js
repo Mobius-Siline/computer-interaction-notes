@@ -88,6 +88,21 @@
   $('#comparison-grid').addEventListener('click',event=>{
     const link=event.target.closest('a'),topic=link?.closest('.comparison-topic');if(topic)rememberTopic(topic);
   });
+  // Remember the last guide group before leaving. No persistent user data.
+  const guide=$('#syllabus');
+  guide.addEventListener('click',event=>{
+    const link=event.target.closest('a'),group=link?.closest('details');
+    if(group)rememberTopic(group);
+  });
+  guide.addEventListener('toggle',event=>{
+    const group=event.target;
+    if($('#global-search').value.trim()||!group.matches('details'))return;
+    if(group.open){
+      if(group!==guide&&guide.open)rememberTopic(group);
+    }else if(group===guide&&/^#syllabus(?:-\d+)?$/.test(location.hash)){
+      const url=new URL(location.href);url.hash='';history.replaceState(history.state,'',url);
+    }else if(location.hash==='#'+group.id&&guide.open)rememberTopic(guide);
+  },true);
   function restoreFromURL(){
     const params=new URLSearchParams(location.search),requested=Number(params.get('shown'));
     limit=Number.isSafeInteger(requested)&&requested>pageSize?Math.min(maximum,Math.ceil(requested/pageSize)*pageSize):pageSize;

@@ -111,9 +111,13 @@ test('v77 2027 map resolves all 53 requirements and paper references, including 
   assert.equal(config.exam.pdf,'https://www.sdzk.cn/Floadup/file/20261130/6393165269762486965585401.pdf');
   assert.deepEqual(syllabus.map(s=>s.items.length),[5,4,4,7,8,5,3,8,5,4]);
   assert.equal(new Set(items.map(r=>r.code)).size,53);
-  assert.equal(items.flatMap(r=>r.targets).length,179);
+  assert.equal(items.flatMap(r=>r.targets).length,238);
   const html=read('index.html').toString();
-  for(const {code,page,summary,targets}of items){
+  assert.deepEqual(items.filter(x=>x.endPage).map(x=>[x.code,x.page,x.endPage]),[['四（五）',16,17],['六（四）',17,18]]);
+  assert.equal(config.exam.lastPage,19);
+  for(const {code,page,endPage,summary,targets}of items){
+    const range=page+(endPage?'–'+endPage:'');
+    assert.ok(html.includes(`aria-label="${code} 考试院原文，印刷第 ${range} 页（PDF）"`));
     assert.ok(page>=15&&page<=19);
     assert.ok(html.includes(summary)&&html.includes(code));
     for(const target of targets){
@@ -124,13 +128,14 @@ test('v77 2027 map resolves all 53 requirements and paper references, including 
   }
   for(const [code,words,anchor]of [
     ['二（三）',/掌握.*枚举.*贪心.*分治.*了解.*复杂度/,'syllabus-algorithm-strategies--point-8'],
+    ['四（五）',/文本框.*艺术字/,'merged-9'],
     ['九（三）',/掌握.*隐私保护.*虚假信息/,'y2020q20--point-8'],
     ['十（二）',/了解.*自然语言处理.*计算机视觉.*典型应用/,'y2020q30--point-7']
   ]){
     const row=items.find(r=>r.code===code);
     assert.match(row.summary,words);assert.equal(row.targets[0],anchor);
   }
-  for(const invalidate of [r=>r.targets=[],r=>r.targets=['nonexistent'],r=>r.targets.push(r.targets[0]),r=>r.page=14,r=>r.code=items[0].code]){
+  for(const invalidate of [r=>r.targets=[],r=>r.targets=['nonexistent'],r=>r.targets.push(r.targets[0]),r=>r.page=14,r=>r.page=20,r=>r.endPage=14,r=>r.endPage=20,r=>r.labels={nope:"wrong"},r=>r.code=items[0].code]){
     const copy=structuredClone(syllabus);
     invalidate(copy[0].items[1]);
     assert.throws(()=>require('../scripts/syllabus.cjs')(config,copy,notes,{}));

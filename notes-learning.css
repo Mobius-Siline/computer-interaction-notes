@@ -19,7 +19,9 @@
 #search-all{min-height:44px}
 .note-explanation{margin:.8rem 0}
 .note-explanation .points{margin-top:.3rem}.note-point-group h4{line-height:1.65}
-.note-item [id],.comparison-topic{scroll-margin-top:125px}
+/* The root scroll padding already clears the fixed toolbar. Avoid adding it twice. */
+html { scroll-padding-top: calc(var(--header, 58px) + 12px); }
+.note-item, .note-item [id], .comparison-topic { scroll-margin-top: 6px; }
 .note-search-target{outline:2px solid #b18ac3;outline-offset:5px;border-radius:3px;background:#f5eef9}
 .note-related{border-top:1px solid #e9e0ec;margin-top:1.3rem;padding-top:.8rem;font-size:.9rem}
 .note-related p{margin:0 0 .35rem;color:#5e546c;font-size:.8rem}
@@ -126,6 +128,10 @@
 #syllabus li { background: #f8f8fb; border-radius: 10px; padding: .75rem 1rem; margin: 0 0 .9rem; }
 #syllabus li p { font-size: 15px; color: var(--ink); }
 #syllabus li a { display: block; color: #504696; padding: 8px 0; line-height: 1.6; font-size: 14px; overflow-wrap: anywhere; }
+#syllabus li .exam-page { width: fit-content; margin-top: 4px; color: #526274; font-size: 13px; }
+@media (min-width: 800px) {
+  #syllabus li > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 20px; }
+}
 #syllabus li a span { color: #586174; font-size: 12px; margin-right: .65em; white-space: nowrap; }
 .anchor-notice { padding: .7rem; margin: 0 0 12px; background: var(--warm-soft); color: #744000; line-height: 1.6; }
 .learning-toolbar a { display: inline-flex; min-height: 44px; align-items: center; }

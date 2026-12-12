@@ -157,6 +157,28 @@
     const id = card.dataset.simId;
     const demo = simulation.demos[id];
     const previewLink=event.target.closest('[data-preview-link]');if(previewLink){event.preventDefault();updateFeedback(card,previewLink.hasAttribute('href')?'目标是chapter1.html；本卡片只预览目标，不离开笔记。':'当前没有href，点击不会导航。','链接预览');return;}
+    const practice=event.target.closest('a[data-sql-example]');
+    if(practice&&!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+      const target=document.getElementById(practice.hash.slice(1));
+      if(!target?.matches('[data-sim-id]'))return;
+      event.preventDefault();
+      const follow=()=>{
+        const fresh=!target.dataset.mounted;
+        if(location.hash!==practice.hash)history.pushState(null,'',practice.hash);
+        target.querySelector('.simulation-toggle[aria-expanded="false"]')?.click();
+        // First visit may prepare an example. Never replace existing work or execute it.
+        const picker=target.querySelector('select[data-field="example"]');
+        if(fresh&&picker&&[...picker.options].some(o=>o.value===practice.dataset.sqlExample)){
+          picker.value=practice.dataset.sqlExample;
+          picker.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        revealNote(practice.hash,true);
+      };
+      const dialog=practice.closest('dialog[open]');
+      if(dialog){dialog.addEventListener('close',follow,{once:true});dialog.close();}
+      else follow();
+      return;
+    }
     const toggle = event.target.closest('.simulation-toggle');
     if (toggle) {
       const body = $('.simulation-body', card);

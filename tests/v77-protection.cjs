@@ -9,7 +9,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const gitId=(kind,bytes)=>createHash('sha1').update(`${kind} ${bytes.length}\0`).update(bytes).digest('hex');
-const manifestHash='62f90a086e1fa972d60a32d949ebaf22ba1fcff7228a04b3275c54cc9bb504a1';
+const manifestHash='a6dc8d77495745469aa0b4fb50f795fe53a002b773dfdaeccdedc9c7ecb08d30';
 const raw=fs.readFileSync(path.join(__dirname,'site-v75-protection.json'));
 assert.equal(hash(raw),manifestHash,'v75 object identities and the exact reviewed delta');
 function freeze(v){

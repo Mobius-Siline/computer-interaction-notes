@@ -15,7 +15,15 @@ module.exports=({env,open,click,change,homeEnv,typeGlobal})=>{
       assert.equal(e.d.querySelector('.official-link').href,JSON.parse(read('site.config.json')).exam.notice);
       assert.ok(e.d.getElementById('syllabus').open&&e.d.getElementById('syllabus-2').open);
       assert.equal(e.d.querySelectorAll('#syllabus li').length,53);
-      assert.equal(e.d.querySelectorAll('#syllabus li a').length,179);
+      assert.equal(e.d.querySelectorAll('#syllabus li div a').length,238);
+      const paper=[...e.d.querySelectorAll('#syllabus .exam-page')];
+      const guide=JSON.parse(read('content/syllabus.json')).flatMap(g=>g.items);
+      assert.equal(paper.length,53);
+      const {pdf,pageOffset}=JSON.parse(read('site.config.json')).exam;
+      guide.forEach(({page,endPage},i)=>{
+        assert.equal(paper[i].href,pdf+'#page='+(page+pageOffset));
+        assert.ok(paper[i].textContent.includes(page+(endPage?'–'+endPage:'')));
+      });
       const box=e.d.getElementById('global-search');box.focus();
       typeGlobal(e,'２０２３ 年第３２题 数据');await new Promise(setImmediate);
       const hits=e.d.querySelectorAll('.search-result');
@@ -27,7 +35,7 @@ module.exports=({env,open,click,change,homeEnv,typeGlobal})=>{
     }finally{e.dom.window.close();}
   });
 
-  test('v77 all 138 appended points and all 179 guide destinations exist in the live chapter DOM and navigation',()=>{
+  test('v77 all 138 appended points and all 238 guide destinations exist in the live chapter DOM and navigation',()=>{
     const guide=JSON.parse(read('content/syllabus.json')).flatMap(g=>g.items);
     let paragraphs=0,targets=0;
     for(let ch=1;ch<=11;ch++){
@@ -50,13 +58,13 @@ module.exports=({env,open,click,change,homeEnv,typeGlobal})=>{
           for(const item of guide)for(const dest of item.targets){
             if(dest.split('--')[0]!==note.id)continue;
             assert.ok(e.d.getElementById(dest),dest);
-            assert.ok([...source.querySelectorAll('a')].some(a=>a.textContent.includes(item.code)&&a.hash==='#page='+(item.page+1)),dest+' paper link');
+            assert.ok([...source.querySelectorAll('a')].some(a=>a.textContent.includes(item.code)&&a.textContent.includes('印刷第 '+item.page+(item.endPage?'–'+item.endPage:'')+' 页')&&a.hash==='#page='+(item.page+1)),dest+' paper link');
             targets++;
           }
         }
       }finally{e.dom.window.close();}
     }
-    assert.deepEqual([paragraphs,targets],[138,179]);
+    assert.deepEqual([paragraphs,targets],[138,238]);
   });
 
   test('v77 large and fractional units and live code points keep editing in place',()=>{
@@ -259,6 +267,52 @@ module.exports=({env,open,click,change,homeEnv,typeGlobal})=>{
       const a=open(e,'syllabus-algorithm-strategies'),out=()=>a.querySelector('[data-strategy-result]').textContent;
       click(a,'exercise','activity');click(a,'finishTrace');assert.match(out(),/2 场/);
       click(a,'exercise','coin');click(a,'finishTrace');assert.match(out(),/3＋3/);
+    }finally{e.dom.window.close();}
+  });
+  test('v77 SQL practice links open the matching example once and preserve edited SQL and rows',()=>{
+    for(const [source,mode,syntax] of [['y2024q47','alter',/ADD COLUMN remark TEXT/],['y2025q12','insert',/INSERT INTO/]]){
+      const e=env(10);
+      try{
+        const link=open(e,source).querySelector('[data-sql-example]');
+        const sql=e.d.getElementById('y2024q36--demo');
+        assert.equal(link.dataset.sqlExample,mode);
+        link.click();
+        assert.equal(e.w.location.hash,'#y2024q36--demo');
+        assert.equal(e.d.activeElement,sql);
+        assert.equal(sql.querySelector('.simulation-body').hidden,false);
+        assert.equal(sql.querySelector('select[data-field="example"]').value,mode);
+        assert.match(sql.querySelector('[data-field="sql"]').value,syntax);
+        assert.equal(rows(sql.querySelector('table')).length,4);
+        assert.equal(sql.querySelectorAll('table thead th').length,3);
+        click(sql,'execute');
+        const count=mode==='insert'?5:4;
+        assert.equal(rows(sql.querySelector('table')).length,count);
+        assert.equal(sql.querySelectorAll('table thead th').length,mode==='alter'?4:3);
+        const draft='SELECT * FROM students WHERE id = 1;';
+        input(e,sql,'sql',draft);
+        sql.querySelector('.simulation-toggle').click();
+        const other=source==='y2024q47'?'y2025q12':'y2024q47';
+        open(e,other).querySelector('[data-sql-example]').click();
+        link.click();
+        assert.equal(sql.querySelector('.simulation-body').hidden,false);
+        assert.equal(sql.querySelector('[data-field="sql"]').value,draft);
+        assert.equal(rows(sql.querySelector('table')).length,count);
+      }finally{e.dom.window.close();}
+    }
+  });
+  test('v77 an exam section link preserves the relevant group on return',()=>{
+    const e=homeEnv();
+    try{
+      const target=e.d.getElementById('syllabus-4');
+      const link=target.querySelector('a[href$="--point-6"]');
+      link.addEventListener('click',event=>event.preventDefault());
+      link.click();
+      assert.equal(e.w.location.hash,'#syllabus-4');
+      const next=homeEnv(e.w.location.href);
+      try{
+        assert.ok(next.d.getElementById('syllabus').open);
+        assert.ok(next.d.getElementById('syllabus-4').open);
+      }finally{next.dom.window.close();}
     }finally{e.dom.window.close();}
   });
 };
